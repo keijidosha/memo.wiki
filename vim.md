@@ -58,8 +58,10 @@ md
 
 * ステータス行表示  
 (常に表示) (ファイル名、編集状態、読み取り専用、文字コード、改行コード、行番号)  
-  `:set laststatus=2`  
-  `:set statusline=%<%f\ %m%r%{'['.(&fenc!=''?&fenc:&enc).']['.&ff.']'}%=%l/%L,%v`
+  ```
+  :set laststatus=2
+  :set statusline=%<%f\ %m%r%{'['.(&fenc!=''?&fenc:&enc).']['.&ff.']'}%=%l/%L,%v
+  ```
 * カーソル位置にある文字の文字コードを表示  
 ga
 
@@ -417,13 +419,13 @@ colorscheme <スキーマファイル名>
   * Windows用 Kaoriya版 vim の場合  
 ホームディレクトリの _vimrc
 * Undoファイル .*.un~, スワップファイル *.swp を ~/.vim/tmp ディレクトリに作成するように設定  
-  - mkdir ~/.vim/tmp
-  - vi ~/.vimrc  
-`set directory=~/.vim/tmp`  
-`set backupdir=~/.vim/tmp`  
-`set undodir=~/.vim/tmp`
-
-
+  + mkdir ~/.vim/tmp
+  + vi ~/.vimrc  
+  ```
+  set directory=~/.vim/tmp
+  set backupdir=~/.vim/tmp  
+  set undodir=~/.vim/tmp 
+  ```
 
 ## Windows用 Kaoriya版 vim
 
