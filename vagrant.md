@@ -1,3 +1,13 @@
+## ゲストOS構築
+1. mkdir ~/vagrant
+1. cd ~/vagrant
+1. mkdir centos7
+1. cd centos7
+1. vagrant init bento/centos-7.2
+1. 必要に応じて Vagrantfile 編集
+1. vagrant up
+1. vagrant ssh
+
 ## Vagrantfile の書き方
 - ブリッジネットワークを設定する
   - en0 にブリッジする  
