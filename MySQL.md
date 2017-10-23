@@ -270,18 +270,28 @@ http://dev.mysql.com/doc/refman/5.1/ja/replication-formats.html より
 
 ## 管理
 ### バックアップ
-* ダンプ
-  ```
-  mysqldump -u <user> -p<password> -x –all-databases | gzip > / tmp/mysql.dump.gz
-  ```
-* 復元
-  ```
-  mysql -u <root> -p<password> < dumpdata
-  ```
-  または
-  ```
-  gzip -dc /tmp/mysql.dump.gz | mysql -u <root> -p<password>
-  ```
+* DB全体をバックアップ・復元
+  * ダンプ
+    ```
+    mysqldump -u <user> -p<password> -x –all-databases | gzip > / tmp/mysql.dump.gz
+    ```
+  * 復元
+    ```
+    mysql -u <root> -p<password> < dumpdata
+    ```
+    または
+    ```
+    gzip -dc /tmp/mysql.dump.gz | mysql -u <root> -p<password>
+    ```
+* 特定のテーブルだけをバックアップ・復元
+  * ダンプ
+    ```
+    mysqldump -u <user> -p<password> <DB> <table1>[ <table2>]  --single-transaction > tables.dump
+    ```
+  * 復元
+    ```
+    mysql -u <root> -p<password> < tables.dump
+    ```
 * スナップショット
   ```
   mysqlsnapshot -u <user> -p<password> -s /tmp –split -n
