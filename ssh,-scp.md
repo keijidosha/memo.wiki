@@ -31,4 +31,8 @@ ssh経由で標準入力からファイルに書き込み、リネームする�
 ```
 cat hoge.bin | ssh usr@192.168.1.1 'cat - > /tmp/hoge.tmp; mv /tmp/hoge.{tmp,bin}'
 ```
+pv コマンドを挟むと、転送速度の調節(帯域制限)できる
+```
+cat hoge.bin | pv -L 1m | ssh usr@192.168.1.1 'cat - > /tmp/hoge.tmp; mv /tmp/hoge.{tmp,bin}'
+```
 
