@@ -28,3 +28,15 @@ config.vm.network :private_network, virtualbox__intnet: "test_net", :mac => "010
       v.linked_clone = true
     end
     ```
+* よく使う Vagrantfile  
+  ```
+  Vagrant.configure("2") do |config|
+    config.vm.network :public_network, :bridge => "en0: Ethernet", :ip => "192.168.1.1"
+  
+    config.vm.provider "virtualbox" do |v|
+      v.linked_clone = true
+      v.memory = "1024"
+    end
+  
+  end
+  ```
