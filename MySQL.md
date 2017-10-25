@@ -89,6 +89,12 @@
   ```
   GRANT ALL PRIVILEGES ON <データベース名>.* TO <ユーザ名> IDENTIFIED BY '<パスワード>';
   ```
+  全ホストからの接続を許可する
+  ```
+  GRANT ALL PRIVILEGES ON <データベース名>.* TO <ユーザ名>@127.0.0.1 IDENTIFIED BY '<パスワード>';
+  GRANT ALL PRIVILEGES ON <データベース名>.* TO <ユーザ名>@localhost IDENTIFIED BY '<パスワード>';
+  GRANT ALL PRIVILEGES ON <データベース名>.* TO <ユーザ名>@"%" IDENTIFIED BY '<パスワード>';
+  ```
 * ユーザー権限表示
   ```
   SHOW GRANTS FOR <user>;
