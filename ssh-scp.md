@@ -1,0 +1,34 @@
+## Tips
+### 一定時間経過すると自動的にログアウトする。
+環境変数 TMOUT を設定。  
+(例) /etc/profile に
+```
+export TMOUT=300
+```
+を指定すると、5分間操作がなかった時に自動ログアウトされます。
+
+### ネットワークの問題(NATテーブルのタイムアウトなど)により、一定時間操作しないと切断されてしまう。
+    /etc/ssh/sshd_config に ClientAliveInterval 60 を指定する。(60秒間隔で keepalive パケットを送信する。)
+
+### ホストに初めて接続すると時、ホストキーをチェックせず、known_hosts ファイルにも記録しない
+    ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null 192.168.1.1
+* 設定ファイルに記述する  
+  ```
+  vi ~/.ssh/config
+  Host 192.168.1.*
+     StrictHostKeyChecking no
+     UserKnownHostsFile=/dev/null
+  ```
+* 複数ホスト指定する場合はスペースで区切る  
+  ```
+  Host www.hoge.com www.fuga.com
+     StrictHostKeyChecking no
+     UserKnownHostsFile=/dev/null
+  ```
+
+### scpでコピーしたいが、1回の通信でコピー後にリネームまで行いたい
+ssh経由で標準入力からファイルに書き込み、リネームするコマンドを発行する
+```
+cat hoge.bin | ssh usr@192.168.1.1 'cat - > /tmp/hoge.tmp; mv /tmp/hoge.{tmp,bin}'
+```
+
