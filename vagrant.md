@@ -8,7 +8,7 @@
 1. vagrant up
 1. vagrant ssh
 
-利用可能な CentOS を確認  
+bento で利用可能な CentOS を確認  
 https://app.vagrantup.com/bento
 
 ## Vagrantfile の書き方
