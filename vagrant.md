@@ -43,3 +43,15 @@ config.vm.network :private_network, virtualbox__intnet: "test_net", :mac => "010
   
   end
   ```
+## CentOS のタイムゾーンを Asia/Tokyo に設定
+Vagrant でインストールした CentOS は、タイムゾーンが UTC になっているので JST に変更
+
+- CentOS7  
+  sudo timedatectl set-timezone Asia/Tokyo
+- CentOS6  
+  sudo vim /etc/sysconfig/clock
+  ```
+  ZONE="Asia/Tokyo"
+  UTC=fales
+  ```
+  sudo ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
