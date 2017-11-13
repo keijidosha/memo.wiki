@@ -49,3 +49,5 @@ printf '%d\n' 0xff
 * ${parameter##word}    先頭から前方最長一致した位置まで取り除きます
 * ${parameter%word}     末尾から後方最短一致した位置まで取り除きます
 * ${parameter%%word}  末尾から後方最長一致した位置まで取り除きます
+* ${parameter/before/after}  最初に一致した文字列を置換します
+* ${parameter//before/after}  一致した文字列をすべて置換します
