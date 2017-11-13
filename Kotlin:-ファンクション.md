@@ -3,7 +3,7 @@
 * 引数が　1つ  
   `listOf("a", "ab", "abc").map(String::length)`
 * 引数が 2つも OK  
-  `listOf<Int>(1,2,3,4,5).reduce(Int::plus)`
+  `listOf(1,2,3,4,5).reduce(Int::plus)`
 * Koltinドキュメントに記載されていた例
   * その1  
     ```
