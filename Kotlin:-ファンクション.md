@@ -1,3 +1,19 @@
+## 高階関数
+2つの関数を渡す
+```kotlin
+fun main( args: Array<String> ) {
+    // 丸括弧の中に 2つのラムダ式を記述する
+    run( { println( "hoge" ) }, { println( "fuga" ) } )
+    // 名前付き引数を使って渡す
+    run( act2 = { println( "hoge" ) }, act1 = { println( "fuga" ) } )
+}
+
+fun <T> run( act1: () -> Any?, act2: () -> T ): T {
+    act1()
+    return act2()
+}
+```
+
 ## ファンクション参照(Function Reference)
 
 * 引数が　1つ  
