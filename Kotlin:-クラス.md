@@ -1,0 +1,215 @@
+## クラスを扱う
+### this
+#### Java
+```java
+public class Hoge {
+    public Hoge hoge2() {
+        return this;
+    }
+}
+```
+
+#### Kotlin
+「@Hoge」は省略可能。どういう場合に明示的に @Hoge を指定する必要があるのかはわからない。。
+```kotlin
+class Hoge {
+    fun hoge2(): Hoge {
+        return this@Hoge
+    }
+}
+```
+
+### class
+#### Java
+```java
+ObjectMapper mapper = new ObjectMapper();
+Map<String, String> result = mapper.readValue( jsonText, Map.class );
+```
+#### Kotlin
+```kotlin
+val mapper = ObjectMapper()
+val result = mapper.readValue( jsonText, Map::class.java )
+```
+
+### getClass()
+#### java
+```java
+InputStream is = getClass().getResourceAsStream( "/hoge.txt" );
+```
+#### Kotlin
+```kotlin
+InputStream is = this.javaClass.getResourceAsStream( "/hoge.txt" )
+```
+
+### 型チェック
+#### 指定した型、またはその子孫のインスタンスかチェック(java の instanceof に相当)
+```kotlin
+if( "hoge" is String )
+    println( "hoge is String" )
+```
+
+#### 指定した型に完全に一致するかチェック(java の if( "hoge".getClass() == String.class ) に相当)
+```kotlin
+if( "hoge"::class == String::class )
+    println( "hoge is exactly String" )
+```
+
+### コンストラクタ
+#### セカンダリコンストラクタを宣言する
+```kotlin
+class Person(val name: String) {
+    constructor(name: String, parent: Person) : this(name) {
+        parent.children.add(this)
+    }
+}
+```
+※プライマリコンストラクタのパラメータ引数には val/var を指定できるが、セカンダリコンストラクタには指定できない。
+
+#### プライマリコンストラクタを private 宣言する(外からインスタンス化できなくする)
+プライマリコンストラクタであっても明示的に constructor を書くことで、private を指定できる。
+```kotlin
+class Hoge private constructor (val name: String) {}
+```
+
+#### コンストラクタの引数にすべてデフォルト値が設定されている場合、引数なしのコンストラクタを自動的に生成する
+(例) 次のソースをコンパイル
+```kotlin
+class Customer(val customerName: String = ""){}
+```
+jad で逆コンパイルして生成された内容から抜粋
+```java
+public final class Customer {
+    public final String getCustomerName() {
+        return customerName;
+    }
+
+    public Customer(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public Customer(String s, int i, DefaultConstructorMarker defaultconstructormarker) {
+        if((i & 1) != 0) s = "";
+        this(s);
+    }
+
+    public Customer() {
+        this(null, 1, null);
+    }
+
+    private final String customerName;
+}
+```
+
+#### 継承元のオーバーロードされた複数のコンストラクタごとに、継承先でコンストラクタを用意する場合
+プライマリコンストラクタは宣言せず、セカンダリコンストラクタをオーバーロードの数だけ宣言する。
+```kotlin
+class MyException: Exception {
+    constructor( msg: String ): super( msg ){}
+    constructor( msg: String, ex: Exception ): super( msg, ex ) {}
+}
+```
+セカンダリコンストラクタからプライマリコンストラクタに引数を渡しつつ、継承元にも渡そうとしてうまくいかないため。
+```kotlin
+class MyException(msg: String): Exception(msg) {
+    constructor(msg: String, ex: Exception): this(msg): super(msg, ex) {}    // コンパイルエラーになる
+}
+```
+
+### ネスト
+inner を付けると、内部のクラスから外側のクラスのフィールドを参照できる。
+```kotlin
+class hoge {
+    private val name = "hoge"
+    inner class fuga {
+        fun say() {
+            println(name)
+        }
+    }
+}
+```
+
+### enum
+値に応じて enum を取得、enum から値を取得
+```kotlin
+enum class WeekDay( val code: Int ) {
+    SUNDAY(1), MONDAY(2), TUESDAY(3), WEDNESDAY(4), THURSDAY(5), FRIDAY(6), SATURDAY(7), UNKNOWN(-1);
+
+    companion object {
+        fun from( value: Int ): WeekDay = WeekDay.values().firstOrNull { it.code == value } ?: UNKNOWN
+    }
+}
+
+val weekDay = WeekDay.from( 1 )
+println( weekDay )         // ==> SUNDAY
+println( weekDay.code )  // ==> 1
+```
+
+### その他
+#### ファクトリメソッドを実装してみる
+Hoge.kt
+```kotlin
+data class Hoge( val id:Int, val name: String ) {
+    companion object {
+        fun newHoge( parameter: String ): Hoge {
+            val id = parameter.substring( 0..1 ).toInt()
+            val name = parameter.substring( 2..parameter.length-1 )
+            return Hoge( id, name )
+        }
+    }
+}
+
+Hoge.newHoge( "11taro" )    // Hoge(id=11, name=taro)
+```
+
+#### 受け取った可変長引数を、別の可変長引数を要求するメソッドに渡す
+可変長引数を別のメソッドに渡す時、引数の前に * を付ける。
+```kotlin
+fun main( args: Array<String> ) {
+    hoge1( "hello", "Kyoto", "Osaka", "Kobe" )
+}
+
+fun hoge1( msg: String, vararg param: String ) {
+    println( msg )
+    hoge2( *param )
+}
+
+fun hoge2( vararg param: String ) {
+    param.forEach {
+        println( it )
+    }
+}
+```
+
+#### スレッド処理
+* kotlin.concurrent.thread メソッドを使う  
+  ```kotlin
+  kotlin.concurrent.thread{ println( "Hello" ) }
+  ```
+* SAMを利用して Thread#run() を実装  
+  ```kotlin
+  Thread{ println( "hello" ) }.start()
+  ```
+* Runnable を実装した無名クラスを作成  
+  ```kotlin
+  Thread( object: Runnable {
+      override fun run() {
+          println( "hello" )
+      }
+  }).start()
+  ```
+* Runnable を実装したクラスを作成  
+  ```kotlin
+  fun main( args: Array<String> ) {
+      val runner = RunnableImpl()
+      val thread = Thread( runner )
+      thread.start()
+  }
+  
+  class RunnableImpl : Runnable
+  {
+      override fun run() {
+          println( "hello" )
+      }
+  }
+  ```
+
