@@ -129,6 +129,11 @@ class hoge {
 ```
 
 ### enum
+enum を定義
+```kotlin
+enum class WeekDay { SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY }
+```
+
 値に応じて enum を取得、enum から値を取得
 ```kotlin
 enum class WeekDay( val code: Int ) {
