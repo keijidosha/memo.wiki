@@ -185,6 +185,21 @@ fun hoge2( vararg param: String ) {
 }
 ```
 
+#### object宣言したクラス(シングルトン)への参照を、クラス名の文字列で取得する
+```kotlin
+interface Hoge {
+    fun hoge()
+}
+
+object Hoge2: Hoge {
+    override fun hoge() { println( "hoge2" ) }
+}
+...
+val klass: Hoge = Class.forName( "Hoge2" ).kotlin.objectInstance as? Hoge ?: Hoge2
+```
+kotlin-reflect.jar が必要。  
+[https://stackoverflow.com/questions/47675033/how-do-i-use-kotlin-object-by-reflection](https://stackoverflow.com/questions/47675033/how-do-i-use-kotlin-object-by-reflection)
+
 #### スレッド処理
 * kotlin.concurrent.thread メソッドを使う  
   ```kotlin
