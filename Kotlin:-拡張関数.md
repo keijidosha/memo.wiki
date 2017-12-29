@@ -82,3 +82,4 @@ hello hoge
 100
 hello hoge fuga
 ```
+(参考) [http://vividcode.hatenablog.com/entry/kotlin/extension-functions-overridden](http://vividcode.hatenablog.com/entry/kotlin/extension-functions-overridden)
