@@ -1,4 +1,5 @@
 ## 拡張関数を動的に切り替えるサンプル
+### 方法1
 ```kotlin
 // 拡張関数のインターフェースを定義
 interface IntExtension {
@@ -83,3 +84,44 @@ hello hoge
 hello hoge fuga
 ```
 (参考) [http://vividcode.hatenablog.com/entry/kotlin/extension-functions-overridden](http://vividcode.hatenablog.com/entry/kotlin/extension-functions-overridden)
+
+### 方法2
+```kotlin
+interface IntExtension {
+    fun Int.double(): Int
+}
+
+interface IntExtension_1: IntExtension {
+    override fun Int.double(): Int = this * this
+}
+interface IntExtension_2: IntExtension {
+    override fun Int.double(): Int = this * this * this
+}
+
+fun run( id: Int ) {
+    val contextDouble = when( id ) {
+        1 -> object: IntExtension_1 {}
+        2 -> object: IntExtension_2 {}
+        else -> throw Exception( "id $id is out of range" )
+    }
+    contextDouble.run {
+        println( 3.double() )
+        println( 5.double() )
+    }
+}
+
+fun main( args: Array<String> ) {
+    run( 1 )
+    println( "----------" )
+    run( 2 )
+}
+```
+実行結果
+```
+9
+25
+----------
+27
+125
+```
+(参考) [Kotlinの拡張関数のガイドライン ｜ Developers.IO](https://dev.classmethod.jp/smartphone/kotlin-extensions-guideline/)
