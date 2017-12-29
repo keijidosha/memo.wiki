@@ -149,6 +149,33 @@ println( weekDay )         // ==> SUNDAY
 println( weekDay.code )  // ==> 1
 ```
 
+### 分解宣言
+#### dataクラスでないクラスで分解宣言を使う
+componentNメソッドを定義する
+```kotlin
+class Person( val id: Int, val name: String, val age: Int ) {
+    operator fun component1(): Int = id
+    operator fun component2(): String = name
+    operator fun component3(): Int = age
+}
+
+fun main( args: Array<String> ) {
+    val p1 = Person( 1, "hoge", 15 )
+    val p2 = Person( 2, "fuga", 20 )
+
+    val (id1, name1, age1 ) = p1
+    println( "id = $id1, name = $name1, age = $age1" )
+
+    val (id2, name2, age2 ) = p2
+    println( "id = $id2, name = $name2, age = $age2" )
+}
+```
+出力結果
+```
+id = 1, name = hoge, age = 15
+id = 2, name = fuga, age = 20
+```
+
 ### その他
 #### ファクトリメソッドを実装してみる
 Hoge.kt
