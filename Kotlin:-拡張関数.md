@@ -83,7 +83,7 @@ hello hoge
 100
 hello hoge fuga
 ```
-(参考) [http://vividcode.hatenablog.com/entry/kotlin/extension-functions-overridden](http://vividcode.hatenablog.com/entry/kotlin/extension-functions-overridden)
+(参考) [Kotlin で拡張関数をオーバーライドして実装を切り替えられるぞ！](http://vividcode.hatenablog.com/entry/kotlin/extension-functions-overridden)
 
 ### 方法2
 ```kotlin
