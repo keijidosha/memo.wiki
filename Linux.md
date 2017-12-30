@@ -72,3 +72,20 @@ root で行う必要があります。(sudo では実行できません。)
     ```
     mkdir -p ~/rpm/{BUILD,SOURCES,SPECS,SRPMS,RPMS/{i386,i586,i686,noarch}}
     ```
+
+## ラベル
+* ディスクパーティションにラベルを付ける。  
+`e2label <device> <ラベル名>`  
+(例)  
+`e2label /dev/sda3 mydata`
+* パーティションのラベルを表示。  
+`e2label <device>`  
+(例)  
+`e2label /dev/sda3`
+* ラベルを指定してパーティションをマウント  
+`mount -t <fstype> -L <ラベル> <マウント先>`  
+(例)  
+`mount -t ext3 -L data /data`
+* パーティションのバックアップ  
+`dd if=/dev/sda1 bs=8129 | gzip > host1_xvda-sda1.gz`  
+この時は Xen 仮想VM 用に割り当てたパーティションをバックアップしました。
