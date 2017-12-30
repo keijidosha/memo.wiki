@@ -1,0 +1,74 @@
+## 操作
+* シングルユーザモードで起動。
+  1. 起動時に表示されるカウントダウンの画面で何かキーを押す。
+  1. パーティションの一覧が表示されるので e を押す。
+  1. xxxKernelxxx を選択して e(edit)を押す。
+  1. パラメータの最後に single を入力して Enter を押す。
+  1. b(boot)を押して起動する。  
+  この時 /(ルートディレクトリ)はリードオンリーでマウントされています。 そのため、設定ファイルの編集などはできません。 読み書き可能にするためには、再マウントします。
+      ```
+      mount -n -o remount,rw /dev/hda1
+      ```
+* knoppix を使ってメンテナンス目的で起動する場合の、起動パラメータ  
+knoppix 2 noswap vga=normal
+* ps コマンドをコンソールの右端で切れないように表示する。  
+ps axww
+* ps コマンドを環境変数も含めた長い表示形式で、ツリー表示する。  
+ps alefxww
+* 起動時に実行するサービスを設定・確認する。 
+  * TurboLinux の場合  
+  turboservice
+  * RedHat の場合  
+  ntsysv
+* リスンしているポートを表示する。  
+nmap localhost
+* ランレベルごとに実行されるサービスの一覧を表示、設定  
+  * 表示  
+  chkconfig –list
+  * 設定  
+  chkconfig –level <ランレベル> <サービス名(例:ssh)> on|off
+* inode の消費状況を表示  
+df -i
+* sudo で実行するコマンドにリダイレクトを使う。  
+sh -c パラメータを使います。
+    ```
+    sudo sh -c "command xxx > xxx.log"
+    ```
+* USBメモリを使う。  
+    ```
+    mkdir /media/usbfm
+    mount -t vfat /dev/sda1 /media/usbfm
+    ```
+  または  
+    ```
+    mount -t vfat /dev/sda2 /media/usbfm
+    ```
+  デバイス名は USBメモリを挿した直後に dmesg で確認することができます。
+* マウントを解除  
+    ```
+    umount /media/usbfm
+    eject /dev/sda2
+    ```
+* DVD+/-RWをフォーマット  
+    ```
+    dvd+rw-format -full /dev/dvdwriter
+    ```
+  または  
+    ```
+    dvd+rw-format -blank=full /dev/dvdwriter
+    ```
+* DVD+/-RWにデータを追記  
+root で行う必要があります。(sudo では実行できません。)
+    ```
+    growisofs -Z /dev/dvdwriter -R -J <ファイル名> または <ディレクトリ名>
+    ```
+* 複数に分割されたファイルを結合  
+(例) splitedfile.001, splitedfile.002, splitedfile.003 を originalfile.dat に結合
+    ```
+    cat splitedfile.* > originalfile.dat
+    ```
+* 複数のディレクトリを一気に作成する。  
+例えば RPM 作成用ディレクトリを一気に作成する場合。
+    ```
+    mkdir -p ~/rpm/{BUILD,SOURCES,SPECS,SRPMS,RPMS/{i386,i586,i686,noarch}}
+    ```
