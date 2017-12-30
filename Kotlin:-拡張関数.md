@@ -130,6 +130,17 @@ fun main( args: Array<String> ) {
     run2( "IntExtension_1_obj" )
     println( "----------" )
     run2( "IntExtension_2_obj" )
+
+    println( "----------" )
+
+    IntExtension_1_obj.run {
+        // IntExtension_1 で定義された double を実行
+        println( 7.double())
+        IntExtension_2_obj.run {
+            // IntExtension_2 で定義された double を実行
+            println( 7.double())
+        }
+    }
 }
 ```
 実行結果
@@ -139,5 +150,12 @@ fun main( args: Array<String> ) {
 ----------
 27
 125
+----------
+36
+----------
+216
+----------
+49
+343
 ```
 (参考) [Kotlinの拡張関数のガイドライン ｜ Developers.IO](https://dev.classmethod.jp/smartphone/kotlin-extensions-guideline/)
