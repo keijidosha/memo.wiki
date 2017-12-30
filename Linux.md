@@ -94,3 +94,22 @@ root で行う必要があります。(sudo では実行できません。)
 * kshell 等で補完機能を使えるようにする。  
 `set -o emacs`
 
+## 環境/設定
+### 日付・時刻を設定
+* 時刻を設定  
+    ```
+    date -s 18:00
+    ```
+* 2009.04.01 00:00:00 に設定  
+    ```
+    date -s 090401
+    date -s "2009/04/01 00:00:00"
+    ```
+* 2009.04.01 15:30:00 に設定  
+    ```
+    date -s "090401 15:30:00"
+    date -s "2009/04/01 15:30:00"
+    ```
+(参考)  
+http://www.atmarkit.co.jp/flinux/rensai/eeepc01/eeepc01b.html   
+http://itpro.nikkeibp.co.jp/article/COLUMN/20060228/231082/
