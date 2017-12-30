@@ -53,10 +53,38 @@ printf '%d\n' 0xff
 * ${parameter//before/after}  一致した文字列をすべて置換します
 
 ## その他
-#### 条件文
+#### shell script samples
 * find を実行した結果、見つかったファイルの行数が 1行以上の場合だけ、条件が成立し、処理を実行。  
     ```
     if [ `find /tmp/foo -name '*.txt' -type f | wc -l` -gt 0 ] ; then
         # 処理
     fi
     ```
+* ファイル名を正規表現で一括変換する  
+  (例) 年月日の間にピリオドを挿入する。つまり、20100301.txt を 2010.03.01.txt に変換する。
+    ```
+    for file in 20*; do mv $file `echo $file | sed -e "s/\([0-9]\{4\}\)\([0-9]\{2\}\)\([0-9]\{2\}\)/\1\.\2\.\3/"`; done
+    ```
+    echoで実行内容を表示し、正しく変換できているのを確認してから実行すると良い。
+    ```
+    for file in 20*; do echo `echo $file | sed -e "s/\([0-9]\{4\}\)\([0-9]\{2\}\)\([0-9]\{2\}\)/\1\.\2\.\3/"`; done
+    ```
+* 前日を取得  
+`date –date '1 day ago'`  
+  (例) 前日の日付を8桁の数字でシェル変数 yesterday にセット 
+    ````
+    yesterday=`date -d '1 day ago' +%Y%m%d`
+    ````
+* for を使って複数のファイルに対する操作を実行  
+  (例) 拡張子を doc から txt に変更
+    ```
+    for fname in *.doc; do mv $fname ${fname%.doc}.txt; done
+    ```
+  (例) すべての JAR ファイルに署名
+    ```
+    for jar in *.jar; do jarsigner -keystore /mnt/foo.key -storepass passs -keypass passk -signedjar sign/$jar $jar aliasname; done
+    ```
+
+## Java
+* RedHat Linux 9 で JDK 1.3.1 を使う場合。  
+環境変数 LD_ASSUME_KERNEL=2.2.5 を指定。
