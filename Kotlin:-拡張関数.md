@@ -97,7 +97,10 @@ interface IntExtension_1: IntExtension {
 interface IntExtension_2: IntExtension {
     override fun Int.double(): Int = this * this * this
 }
+object IntExtension_1_obj: IntExtension_1
+object IntExtension_2_obj: IntExtension_2
 
+// IntExtension を実装したシングルトンオブジエクトを条件分岐で切替え
 fun run( id: Int ) {
     val contextDouble = when( id ) {
         1 -> object: IntExtension_1 {}
@@ -108,12 +111,25 @@ fun run( id: Int ) {
         println( 3.double() )
         println( 5.double() )
     }
+
+}
+
+// クラス名から IntExtension を実装したシングルトンオブジエクトをインスタンス
+fun run2( interfaceName: String ) {
+    val contextDouble = Class.forName( interfaceName ).kotlin.objectInstance as IntExtension
+    contextDouble.run {
+        println( 6.double())
+    }
 }
 
 fun main( args: Array<String> ) {
     run( 1 )
     println( "----------" )
     run( 2 )
+    println( "----------" )
+    run2( "IntExtension_1_obj" )
+    println( "----------" )
+    run2( "IntExtension_2_obj" )
 }
 ```
 実行結果
