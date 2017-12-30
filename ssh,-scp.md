@@ -36,3 +36,8 @@ pv コマンドを挟むと、転送速度の調節(帯域制限)できる
 cat hoge.bin | pv -L 1m | ssh usr@192.168.1.1 'cat - > /tmp/hoge.tmp; mv /tmp/hoge.{tmp,bin}'
 ```
 
+### ssh-agent を使って、秘密鍵を追加
+```
+eval `ssh-agent`
+ssh-add <秘密鍵のパス>
+```
