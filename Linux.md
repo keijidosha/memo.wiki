@@ -89,3 +89,8 @@ root で行う必要があります。(sudo では実行できません。)
 * パーティションのバックアップ  
 `dd if=/dev/sda1 bs=8129 | gzip > host1_xvda-sda1.gz`  
 この時は Xen 仮想VM 用に割り当てたパーティションをバックアップしました。
+
+## shell
+* kshell 等で補完機能を使えるようにする。  
+`set -o emacs`
+
