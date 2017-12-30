@@ -51,3 +51,12 @@ printf '%d\n' 0xff
 * ${parameter%%word}  末尾から後方最長一致した位置まで取り除きます
 * ${parameter/before/after}  最初に一致した文字列を置換します
 * ${parameter//before/after}  一致した文字列をすべて置換します
+
+## その他
+#### 条件文
+* find を実行した結果、見つかったファイルの行数が 1行以上の場合だけ、条件が成立し、処理を実行。  
+    ```
+    if [ `find /tmp/foo -name '*.txt' -type f | wc -l` -gt 0 ] ; then
+        # 処理
+    fi
+    ```
