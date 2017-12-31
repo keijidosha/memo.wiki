@@ -169,3 +169,16 @@ hwclock –systohc
     ```
     /sbin/swapon swap1 -p 30
     ```
+## service
+* /etc/rc.d/init.d 配下にある、自作の起動/停止用スクリプトを service に登録  
+次の行をスクリプトに記述しておく  
+`chkconfig: 345 99 01`
+* 345  
+on にする runlevel
+* 99  
+on にする時用のシンボリックリンクの番号 ⇒ 起動する順序  
+* 01  
+off にする時用のシンボリックリンクの番号 ⇒ 停止する順序
+* 登録する  
+`chkconfig –add xxx`
+
