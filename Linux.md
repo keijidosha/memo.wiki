@@ -113,3 +113,11 @@ root で行う必要があります。(sudo では実行できません。)
 (参考)  
 http://www.atmarkit.co.jp/flinux/rensai/eeepc01/eeepc01b.html   
 http://itpro.nikkeibp.co.jp/article/COLUMN/20060228/231082/
+
+### ハードウェアクロックをシステムクロックに同期。
+```
+hwclock –systohc
+```
+> Fedora Core で「kernel-headers is needed by xxx」というメッセージが表示されるが、Fedore Core には「kernel-headers」の RPM が含まれていない。  
+> Fedora Core に gcc を入れようとすると、依存関係から kernel-headers が必要となりますが。Fedora Core には kernel-headers の RPM が含まれていません。  
+代わりに glibc-kernheaders を使うとうまくいきます。
