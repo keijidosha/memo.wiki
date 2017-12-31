@@ -114,6 +114,10 @@ root で行う必要があります。(sudo では実行できません。)
 http://www.atmarkit.co.jp/flinux/rensai/eeepc01/eeepc01b.html   
 http://itpro.nikkeibp.co.jp/article/COLUMN/20060228/231082/
 
+### タイムゾーン
+* タイムゾーンを日本(+0900)に設定  
+`ln -s /usr/share/zoneinfo/Japan /etc/localtime`
+
 ### ハードウェアクロックをシステムクロックに同期。
 ```
 hwclock –systohc
