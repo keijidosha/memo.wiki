@@ -125,3 +125,45 @@ hwclock –systohc
 > Fedora Core で「kernel-headers is needed by xxx」というメッセージが表示されるが、Fedore Core には「kernel-headers」の RPM が含まれていない。  
 > Fedora Core に gcc を入れようとすると、依存関係から kernel-headers が必要となりますが。Fedora Core には kernel-headers の RPM が含まれていません。  
 代わりに glibc-kernheaders を使うとうまくいきます。
+
+## swap
+### swap ファイルを 1GB追加。  
+1. swap ファイル用ディレクトリを作成  
+    ```
+    mkdir /var/swap
+    cd /var/swap
+    ```
+1. swap 用ファイルを作成  
+    ```
+    dd if=/dev/zero of=swap1 bs=1024 count=1024000
+    読み込んだブロック数は 1024000+0
+    書き込んだブロック数は 1024000+0
+    ```
+1. 作成したファイルを swap ファイルとして初期化
+    ```
+    /sbin/mkswap swap1
+    Setting up swapspace version 1, size = 104853504 kB
+    ```
+1. 作成した swap ファイルを優先度30でアクティブに設定
+    ```
+    /sbin/swapon swap1 -p 30
+    ```
+1. swap ファイルの状況を表示
+    ```
+    /sbin/swapon -s
+    Filename                                Type            Size    Used    Priority
+    /dev/mapper/VolGroup00-LogVol01         partition       524280  0       -1
+    /var/swap/swap1                         file            599992  0       30
+    ```
+1. swap ファイルをはずしてみる
+    ```
+    /sbin/swapoff -a swap1
+    ```
+1. swap ファイルの状況を表示してみるが、何も表示されない
+    ```
+    /sbin/swapon -s
+    ```
+1. 再び swap ファイルをアクティブに
+    ```
+    /sbin/swapon swap1 -p 30
+    ```
