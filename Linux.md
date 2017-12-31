@@ -273,3 +273,69 @@ off にする時用のシンボリックリンクの番号 ⇒ 停止する順�
     zcat /boot/initrd-2.6.xx-xxx.img | cpio -i -c  
   1. 展開したファイルを編集してブートイメージを作成する場合は  
     find . | cpio --quiet -c -o | gzip -c > /boot/initrd-2.6.xx-xxx_2.img
+
+## トラブルシューティング
+* knoppix の CD から起動して、Volume Group で作成したパーティションを認識させる。  
+  1. knoppix をダウンロード  
+    http://www.ring.gr.jp/archives/linux/knoppix/iso/
+  1. CDイメージから knoppix の CD を作成
+  1. knoppix の CD から起動
+  1. shell を起動
+  1. su - で root になる
+  1. 次のコマンドを実行します。  
+    ```
+    lvm vgscan
+    Reading all physical volumes. This may take a while...
+    Found volume group "VolGroup00" using metadata type lvm2
+    ```
+    ```
+    lvm vgchange -a y
+    2 logical volume(s) in volume group "VolGroup00" now active
+    ```
+    ```
+    mount /dev/VolGroup00/LogVol00 /mnt/sda1
+    ```
+* AMD Athlon 64 X2 に Kernel 2.6.x をセットアップすると、「kernel panic - not syncing:PCI-DMA:high address but no IOMMU.」というエラーが発生。  
+  起動時のカーネルパラメータに次のいずれかを指定すると回避できるかもしれません。  
+    ```
+    -acpi=off~ -iommu=off
+    -iommu=soft
+    ```
+  grub.conf の例
+    ```
+    default=0~ timeout=5
+    splashimage=(hd0,0)/grub/splash.xpm.gz
+    hiddenmenu
+    title CentOS (2.6.18-8.el5)
+    &nbsp;&nbsp;root (hd0,0)
+    &nbsp;&nbsp;kernel /vmlinuz-2.6.18-8.el5 ro root=/dev/VolGroup00/LogVol00 &color(blue){acpi=off};
+    &nbsp;&nbsp;initrd /initrd-2.6.18-8.el5.img
+    ```
+* CentOS, Fedora でシャットダウン後、電源が切れない  
+シャットダウン実行後、最後に電源が切れないままになるため、その後 BIOS の自動起動や WOL による起動ができない。  
+この時コンソールに表示されていたメッセージ~ Shutdown: hdb Power down. acpi_power_off called このメッセージが表示された状態で止まっていました。  
+chkconfig で実行しているデーモンを確認すると、acpid が on になっていましたので、acpid を実行しないようにすると、シャットダウン後、電源が切れるようになりました。  chkconfig acpid off /etc/grub.conf のカーネルパラメータに acpi=off を指定する、という方法もあるらしい。  
+acpi経由で電源を切ろうとしてうまく動いていない?  
+※この時は Dell SC430(Intel Pentium D) + CentOS5.1 の組み合わせでしたが、他のハードや Fedora でも発生している模様。
+* CentOS5.x を yum update すると、起動にかなり時間がかかるようになった。  
+  現象
+  * DHCP設定された eth0 の IPアドレス取得にかなり時間がかかる。
+  * syslog が起動しないため、/var/log/message が出力されてない。  
+  * dmesgを確認すると selinux で権限が不足らしきメッセージが表示される。  
+  何らかのモジュールを update した時に、selinux の設定が enforce になっていたのが原因。/etc/sysconfig/selinux を確認。
+* Windows に建てた HTTP サーバからネットワークインストールすると、パッケージの読み込みエラーが頻発する。  
+DVDドライブのない PC で、ネットワークインストール用 CD を使って起動し、インストール元として Windows に建てた HTTP サーバを指定すると、パッケージ(RPM)の読み込みエラーが頻発する、という現象。  
+Linux に建てた HTTP サーバを指定した場合は発生しないことから、Windows 固有の現象と思われます。 アンチウィルスが邪魔をしているのか?、HTTP サーバを建てている Windows マシンでブラウザを開いて、パッケージ(RPM)をダウンロードしようとした場合も、ダウンロード開始までに 15秒程度時間がかかる。  
+  * 解決策  
+    Linux マシンに HTTP サーバを建て、DVD をマウントし、そのサーバをインストール元として指定する。
+* 起動時に「/dev/hda3 swapon: /dev/hda3: Invalid argument.」というメッセージが表示される  
+スワップフアイルが初期化されていない可能性がありますので、初期化しましょう。
+    ```
+    mkswap /dev/hda3
+    ```
+* du と df の数字が一致しない  
+du で確認したディレクトリ使用量の合計よりも、df で確認したディスク使用量の方がかなり大きい。  
+削除したにもかかわらずプロセスが終了していないため、つかんだままになっているファイルが存在しないかを、次のコマンドで確認します。  
+    ```
+    lsof | grep deleted
+    ```
