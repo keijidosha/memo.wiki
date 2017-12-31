@@ -84,6 +84,12 @@ printf '%d\n' 0xff
     ```
     for jar in *.jar; do jarsigner -keystore /mnt/foo.key -storepass passs -keypass passk -signedjar sign/$jar $jar aliasname; done
     ```
+* 重複したコマンドを実行履歴に格納しない。  
+次の行を ~/.bash_profile に追加  
+`HISTCONTROL=ignoredups`
+* ctrl + r でコマンド履歴を戻りすぎた時、ctrl + s で逆方向に進める設定  
+次の行を ~/.bash_profile に追加  
+`stty stop undef`
 
 ## Java
 * RedHat Linux 9 で JDK 1.3.1 を使う場合。  
