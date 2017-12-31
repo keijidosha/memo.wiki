@@ -113,6 +113,8 @@ root で行う必要があります。(sudo では実行できません。)
 (参考)  
 http://www.atmarkit.co.jp/flinux/rensai/eeepc01/eeepc01b.html   
 http://itpro.nikkeibp.co.jp/article/COLUMN/20060228/231082/
+* 経過秒数を日付・時刻に変換して表示  
+`perl -e '$dt = localtime <経過秒数>; print “$dt\n”;'`
 
 ### タイムゾーン
 * タイムゾーンを日本(+0900)に設定  
