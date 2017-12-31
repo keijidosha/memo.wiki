@@ -263,3 +263,13 @@ off にする時用のシンボリックリンクの番号 ⇒ 停止する順�
 * メモリを占有している順番でプロセスを表示  
   ps -axl –sort -vsize または top を実行して、'M'(大文字のM)をタイプ
 
+## initrd
+* initrd の中身を展開して見る  
+  1. mkdir /tmp/initrd
+  1. cd /tmp/initrd  
+    した後
+  1. gzip -dc /boot/initrd-2.6.xx-xxx.img | cpio -id  
+    または  
+    zcat /boot/initrd-2.6.xx-xxx.img | cpio -i -c  
+  1. 展開したファイルを編集してブートイメージを作成する場合は  
+    find . | cpio --quiet -c -o | gzip -c > /boot/initrd-2.6.xx-xxx_2.img
