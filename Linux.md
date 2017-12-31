@@ -182,3 +182,40 @@ off にする時用のシンボリックリンクの番号 ⇒ 停止する順�
 * 登録する  
 `chkconfig –add xxx`
 
+## プロセス
+* プロセスの優先度を変更  
+プロセスID を指定
+    ```
+    renice <優先度> -p <プロセスID>
+    ```
+* ユーザ名を指定
+    ```
+    renice <優先度> -u <ユーザ名>  
+    ```
+  :優先度|-20(最優先) ～ 19(一番後回し) の間で指定
+
+## ファイル
+* バイナリ(実行)ファイルの依存関係を表示  
+    ```
+    ldd <ファイル名>
+    ```
+
+## メモリ
+* OOM Killer を無効に設定する。  
+    ```
+    echo 0 > /proc/sys/vm/oom-kill
+    ```
+* OOM Killer にこのプロセスは対象外であることを通知する。  
+    ```
+    echo -17 > /proc/〈PID〉/oom_adj
+    ```
+* malloc の overcommit を無効にする。  
+  カーネルパラメータを次のように設定。
+    ```
+    vm.overcommit_memory=2
+    ```
+* overcommit を無効にした時の、全プロセスで malloc 可能なメモリサイズの計算式  
+  swap領域のサイズ[MB] + (物理メモリ量[MB] * overcommit_ratio / 100)
+* メモリを占有している順番でプロセスを表示  
+  ps -axl –sort -vsize または top を実行して、'M'(大文字のM)をタイプ
+
