@@ -4,6 +4,7 @@
 ```
 git checkout -b <新規ブランチ名>
 ```
+(参考) [ブランチを作り忘れた時](https://qiita.com/k6i/items/edc69a806095e4fc489c)
 
 ## タグ
 pushするとエラーになり、「hint: Updates were rejected because the tag already exists in the remote.」というメッセージが出力される。  
