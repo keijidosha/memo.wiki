@@ -1,4 +1,19 @@
-## Mac に git リポジトリを作成し、SourceTree から接続する
+## ブランチ
+### ブランチをし忘れてソースを編集してしまった
+コミット前であれば、-b で編集中のソースを残したまま、ブランチを作成してチェックアウトできる
+```
+git checkout -b <新規ブランチ名>
+```
+
+## タグ
+pushするとエラーになり、「hint: Updates were rejected because the tag already exists in the remote.」というメッセージが出力される。  
+ターミナルから次のコマンドを実行。
+```
+git pull --tags
+```
+
+## その他
+### Mac に git リポジトリを作成し、SourceTree から接続する
 
 ```
 # リポジトリ用ディレクトリを作成
@@ -13,10 +28,3 @@ ssh://user@127.0.0.1/Users/hoge/git/repos/hogeproject
 あとは接続時に指定したローカルディレクトリにファイルを置いていって、コミット、プッシュする
 ```
 
-## タグ
-
-pushするとエラーになり、「hint: Updates were rejected because the tag already exists in the remote.」というメッセージが出力される。  
-ターミナルから次のコマンドを実行。
-```
-git pull --tags
-```
