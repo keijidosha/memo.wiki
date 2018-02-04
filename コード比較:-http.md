@@ -1,6 +1,6 @@
 ## GET
 ### PHP
-```
+```php
 <?php
     echo file_get_contents( "http://www.yahoo.co.jp/" );
 ?>
@@ -8,14 +8,14 @@
 302 Moved に追従する
 
 ### Ruby
-```
+```ruby
 require "net/http"
 puts Net::HTTP.get( URI.parse( "http://www.yahoo.co.jp/" ))
 ```
 302 Moved に追従しない
 
 ### Java
-```
+```java
 import java.io.*;
 import java.net.*;
 
@@ -43,7 +43,7 @@ public class Get {
 302 Moved に追従する
 
 ### Kotlin
-```
+```kotlin
 import java.net.*
 
 fun main( args: Array<String> ) {
@@ -53,7 +53,7 @@ fun main( args: Array<String> ) {
 302 Moved に追従する
 
 ### Go
-```
+```go
 package main
 
 import (
@@ -74,14 +74,12 @@ func main() {
 ```
 302 Moved に追従する
 
-
 ***
-
 
 ## POST
 
 ### PHP
-```
+```php
 <?php
 $data = array(
     "name" => "iPhone",
@@ -98,7 +96,7 @@ echo file_get_contents( "http://localhost:8000/post_server.php", false, stream_c
 ```
 
 ### Ruby
-```
+```ruby
 require "net/http"
 
 puts Net::HTTP.post_form( URI.parse( "http://localhost:8000/post_server.php" ),
@@ -107,7 +105,7 @@ puts Net::HTTP.post_form( URI.parse( "http://localhost:8000/post_server.php" ),
 ```
 
 ### Java
-```
+```java
 import java.io.*;
 import java.net.*;
 
@@ -142,7 +140,7 @@ public class Post {
 ```
 
 ### Kotlin
-```
+```kotlin
 import java.io.*
 import java.net.*
 
@@ -160,7 +158,7 @@ fun main( args: Array<String> ) {
 }
 ```
 ### Go
-```
+```go
 package main
 
 import (
