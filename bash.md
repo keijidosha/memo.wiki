@@ -24,7 +24,7 @@ date -v+1m -v1d -v-1d +%Y%m%d
     now=`date +%Y%m%d%H%M%S.txt`
     echo hoge > ${now}
 
-### 複数のファイルを一括でタイムスタンプを取得し、年月日時分秒形式に変換してファイル名にセットする
+### Mac で複数のファイルを一括でタイムスタンプを取得し、年月日時分秒形式に変換してファイル名にセットする
     for f in *.txt; do ts=`stat -f %m $f`; dt=`date -r $ts +%Y%m%d-%H%M%S`; mv $f $dt.jpg; done
 
 ## 計算する
