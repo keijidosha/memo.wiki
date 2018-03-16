@@ -25,6 +25,12 @@ config.vm.network :private_network, virtualbox__intnet: "test_net", :mac => "010
       v.memory = "2048"
     end
     ```
+- メモリー割り当てとCPU使用率制限を設定する  
+    ```
+    config.vm.provider "virtualbox" do |v|
+      v.customize ["modifyvm", :id, "--cpuexecutioncap", "75", "--memory", "2048"]
+    end
+    ```
 - Linked Clone を指定する  
     ```
     config.vm.provider "virtualbox" do |v|
