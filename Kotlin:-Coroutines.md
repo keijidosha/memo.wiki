@@ -1,6 +1,3 @@
-[[launch|launch]]  
-[[cancel and join|cancel and join]]  
-[[中断関数を実行しないとキャンセルできない|中断関数を実行しないとキャンセルできない]]
 
 ### launch
 ```kotlin
