@@ -211,7 +211,7 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 }
 ```
 
-次のように async ブロック内で呼び出してもよい。(が、生成されるコードは異なるような黄がする。。)
+次のように async ブロック内で呼び出してもよい。(が、生成されるコードは異なるような気がする。。)
 
 ```kotlin
 import kotlinx.coroutines.experimental.runBlocking
