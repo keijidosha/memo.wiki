@@ -16,3 +16,20 @@ suspend fun doWorld() {
     println( "world" )
 }
 ```
+
+### produce
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.channels.produce
+import kotlinx.coroutines.experimental.channels.consumeEach
+
+fun produceDouble() = produce<Int> {
+    for( x in 1..5 ) send( x + x )
+}
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val squares = produceDouble()
+    squares.consumeEach{ println( it ) }
+    println( "Done" )
+}
+```
