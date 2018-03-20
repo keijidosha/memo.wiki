@@ -192,11 +192,11 @@ import kotlinx.coroutines.experimental.delay
 import kotlinx.coroutines.experimental.async
 import kotlin.system.measureTimeMillis
 
-fun doubler( num: Int ) = async {
+suspend fun doubler( num: Int ) = async {
     num + num
 }
 
-fun squre( num: Int ) = async {
+suspend fun squre( num: Int ) = async {
     num * num
 }
 
