@@ -33,4 +33,5 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
     println( "Done" )
 }
 ```
-produce のブロック内で send した値を、produce の戻り値に対する comsumeEach で順次受け取る。
+produce のブロック内で send した値を、produce の戻り値に対する consumeEach で順次受け取る。  
+最後の値を受け取ると consumeEach を抜ける。
