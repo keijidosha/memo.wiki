@@ -253,6 +253,11 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 Channel に対して send でデータを送信し、for で受信。  
 Channel を close すると for を抜ける。
 
+#### 同期パイプライン(coroutineContext)
+#### 非同期パイプライン(commonPool)とキャンセル
+#### Channel を複数の coroutine で受信して処理
+#### Channel に対して複数の coroutine から送信
+
 ### produce
 ```kotlin
 import kotlinx.coroutines.experimental.runBlocking
