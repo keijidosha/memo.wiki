@@ -18,7 +18,7 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 ```
 
 ### cancel and join
-#### 中断関数を実行しないとキャンセルできない
+#### 中断関数を実行していないのでキャンセルできない
 ```kotlin
 import kotlinx.coroutines.experimental.runBlocking
 import kotlinx.coroutines.experimental.launch
