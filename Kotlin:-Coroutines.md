@@ -204,9 +204,30 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
     val time = measureTimeMillis {
         val one = doubler( 10 )
         val two = squre( 10 )
-        runBlocking {
-            println( "The answer is ${one.await() + two.await()}" )
-        }
+        println( "The answer is ${one.await() + two.await()}" )
+    }
+
+    println( "Completed in $time ms" )
+}
+```
+
+次のように async ブロック内で呼び出してもよい。(が、生成されるコードは異なるような黄がする。。)
+
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.async
+import kotlin.system.measureTimeMillis
+
+suspend fun doubler( num: Int ) = num + num
+
+suspend fun squre( num: Int ) = num * num
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val time = measureTimeMillis {
+        val one = async { doubler( 10 ) }
+        val two = async { squre( 10 ) }
+        println( "The answer is ${one.await() + two.await()}" )
     }
 
     println( "Completed in $time ms" )
