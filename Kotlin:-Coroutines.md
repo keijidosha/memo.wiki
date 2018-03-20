@@ -143,6 +143,48 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 キャンセルされると CancellationException がスローされる。  
 try - catch - finally でキャンセル時の処理を記述できる。
 
+#### タイムアウトを設定する
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.withTimeout
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.yield
+import kotlinx.coroutines.experimental.cancelAndJoin
+import kotlinx.coroutines.experimental.CancellationException
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val startTime = System.currentTimeMillis()
+    val job = launch {
+        withTimeout( 1500L ) {
+            var nextPrintTime = startTime
+            var i = 0
+
+            try {
+                while( i < 10 ) {
+                    if( System.currentTimeMillis() > nextPrintTime ) {
+                        println( "*** I'm running ${i++} ..." )
+                        nextPrintTime += 500L
+                    }
+                    yield()
+                }
+            } catch( ex: CancellationException ) {
+                println( "*** job was cancelled" )
+            } finally {
+                println( "*** finally" )
+            }
+        }
+    }
+
+    delay( 300L )
+    println( "main: I'm tired of waiting" )
+    job.join()
+    println( "main: Now I can quit" )
+}
+```
+
+タイムアウトを設定した場合も、yield() などの中断関数を入れておかないとタイムアウトしない。
+
 ### async/await
 ```kotlin
 import kotlinx.coroutines.experimental.runBlocking
