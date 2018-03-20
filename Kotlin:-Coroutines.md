@@ -28,8 +28,9 @@ fun produceDouble() = produce<Int> {
 }
 
 fun main( args: Array<String> ) = runBlocking<Unit> {
-    val squares = produceDouble()
-    squares.consumeEach{ println( it ) }
+    val doubles = produceDouble()
+    doubles.consumeEach{ println( it ) }
     println( "Done" )
 }
 ```
+produce のブロック内で send した値を、produce の戻り値に対して comsumeEach で順次受け取る。
