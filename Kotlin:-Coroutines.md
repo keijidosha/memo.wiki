@@ -17,6 +17,132 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 }
 ```
 
+### cancel and join
+#### 中断関数を実行しないとキャンセルできない
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.cancelAndJoin
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val startTime = System.currentTimeMillis()
+    val job = launch {
+        var nextPrintTime = startTime
+        var i = 0
+
+        while( i < 10 ) {
+            if( System.currentTimeMillis() > nextPrintTime ) {
+                println( "I'm running ${i++} ..." )
+                nextPrintTime += 500L
+            }
+        }
+    }
+
+    delay( 1300L )
+    println( "main: I'm tired of waiting" )
+    job.cancelAndJoin()
+    println( "main: Now I can quit" )
+}
+```
+
+#### isActive をチェックする
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.cancelAndJoin
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val startTime = System.currentTimeMillis()
+    val job = launch {
+        var nextPrintTime = startTime
+        var i = 0
+
+        while( isActive ) {
+            if( System.currentTimeMillis() > nextPrintTime ) {
+                println( "I'm running ${i++} ..." )
+                nextPrintTime += 500L
+            }
+        }
+    }
+
+    delay( 1300L )
+    println( "main: I'm tired of waiting" )
+    job.cancelAndJoin()
+    println( "main: Now I can quit" )
+}
+```
+
+#### delay() を実行する
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.cancelAndJoin
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val startTime = System.currentTimeMillis()
+    val job = launch {
+        var nextPrintTime = startTime
+        var i = 0
+
+        while( i < 10 ) {
+            if( System.currentTimeMillis() > nextPrintTime ) {
+                println( "I'm running ${i++} ..." )
+                nextPrintTime += 500L
+            }
+            delay( 1 )
+        }
+    }
+
+    delay( 1300L )
+    println( "main: I'm tired of waiting" )
+    job.cancelAndJoin()
+    println( "main: Now I can quit" )
+}
+```
+
+#### yield() を実行する
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.yield
+import kotlinx.coroutines.experimental.cancelAndJoin
+import kotlinx.coroutines.experimental.CancellationException
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val startTime = System.currentTimeMillis()
+    val job = launch {
+        var nextPrintTime = startTime
+        var i = 0
+
+        try {
+            while( i < 10 ) {
+                if( System.currentTimeMillis() > nextPrintTime ) {
+                    println( "I'm running ${i++} ..." )
+                    nextPrintTime += 500L
+                }
+                yield()
+            }
+        } catch( ex: CancellationException ) {
+            println( "job was cancelled" )
+        } finally {
+            println( "finally" )
+        }
+    }
+
+    delay( 1300L )
+    println( "main: I'm tired of waiting" )
+    job.cancelAndJoin()
+    println( "main: Now I can quit" )
+}
+```
+
+キャンセルされると CancellationException がスローされる。  
+try - catch - finally でキャンセル時の処理を記述できる。
+
 ### async/await
 ```kotlin
 import kotlinx.coroutines.experimental.runBlocking
