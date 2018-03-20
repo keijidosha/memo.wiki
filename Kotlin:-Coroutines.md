@@ -16,6 +16,24 @@ suspend fun doWorld() {
     println( "world" )
 }
 ```
+### Channel
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.channels.Channel
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val channel = Channel<Int>()
+    launch {
+        for( ii in 1..5 ) channel.send( ii + ii )
+        channel.close()
+    }
+    for( num in channel ) { println( num ) }
+    println( "Done" )
+}
+```
+Channel に対して send でデータを送信し、for で受信。  
+Channel を close すると for を抜ける。
 
 ### produce
 ```kotlin
