@@ -279,6 +279,60 @@ produce のブロック内で send した値を、produce の戻り値に対す�
 最後の値を受け取ると consumeEach を抜ける。
 
 ### actor
+```kotlin
+import kotlin.system.measureTimeMillis
+
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.CompletableDeferred
+import kotlinx.coroutines.experimental.CommonPool
+import kotlinx.coroutines.experimental.channels.actor
+import kotlin.coroutines.experimental.CoroutineContext
+
+suspend fun massiveRun( context: CoroutineContext, action: suspend () -> Unit ) {
+    val n = 1000
+    val k = 1000
+    val time = measureTimeMillis {
+        val jobs = List( n ) {
+            launch( context ) {
+                repeat( k ) { action() }
+            }
+        }
+        jobs.forEach { it.join() }
+    }
+
+    println( "Completed ${n * k} actions in $time ms" )
+}
+
+sealed class CounterMsg
+
+object IncCounter: CounterMsg()
+class GetCounter( val response: CompletableDeferred<Int> ): CounterMsg()
+
+fun counterActor() = actor<CounterMsg> {
+    var counter = 0
+    for( msg in channel ) {
+        when( msg ) {
+            is IncCounter -> counter++
+            is GetCounter -> msg.response.complete( counter )
+        }
+    }
+    println( "counterActor end" )
+}
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val counter = counterActor()
+    massiveRun( CommonPool ) {
+        counter.send( IncCounter )
+    }
+
+    val response = CompletableDeferred<Int>()
+    counter.send( GetCounter( response ))
+    println( "Counter = ${response.await()}" )
+    counter.close()
+}
+```
+
 ### select
 #### receive
 #### send
