@@ -478,7 +478,33 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 ### actor その2
 ```kotlin
 import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.channels.actor
+
+suspend fun doubleActor() = actor<Int> {
+    for( num in channel ) {
+        println( num + num )
+    }
+    println( "doubleActor end" )
+}
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val actor = doubleActor()
+    for( ii in 1..5 ) {
+        actor.send( ii )
+    }
+    actor.close()
+    println( "end" )
+}
+```
+
+actor は close することで終了させることができるが、次のように parent job を渡し、cancel させることで止めることもできる。
+
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
 import kotlinx.coroutines.experimental.Job
+import kotlinx.coroutines.experimental.cancelAndJoin
 import kotlinx.coroutines.experimental.channels.actor
 
 suspend fun doubleActor( parentJob: Job ) = actor<Int>( parent = parentJob ) {
@@ -491,20 +517,26 @@ suspend fun doubleActor( parentJob: Job ) = actor<Int>( parent = parentJob ) {
 fun main( args: Array<String> ) = runBlocking<Unit> {
     val job = Job()
     val actor = doubleActor( job )
-    for( ii in 1..5 ) {
-        actor.send( ii )
+
+    val sendJob = launch {
+        for( ii in 1..1000 ) {
+            delay( 200 )
+            actor.send( ii )
+        }
     }
-    //println( "Job is active?: ${job.isActive}")
-    actor.close()
+
+    delay( 1000 )
+
+    println( "Job is active?: ${job.isActive}")
     job.cancel()
-    //job.join()
-    //println( "Job is active?: ${job.isActive}")
+    job.join()
+    println( "Job is active?: ${job.isActive}")
+
+    sendJob.cancelAndJoin()
     println( "end" )
 }
 ```
-
-actor は close することで終了させることができるが、parent job を渡し、cancel させることで止めることもできる。  
-上記サンプルでは job.cancel() して止めると(actor.close() はせずに)、「doubleActor end」は表示されない。
+上記サンプルでは job.cancel() して止めると、「doubleActor end」は表示されない。
 
 ### select
 #### receive
