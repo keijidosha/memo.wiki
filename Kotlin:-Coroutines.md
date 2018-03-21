@@ -325,9 +325,13 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 
     delay( 1000 )
     jobSend.cancel()
-    jobDouble.cancel()
-    jobRec.cancel()
+    //jobDouble.cancel()
+    //jobRec.cancel()
     jobSend.join()
+
+    chResult.close()
+    chDouble.close()
+
     jobDouble.join()
     jobRec.join()
 }
