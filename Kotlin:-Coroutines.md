@@ -254,13 +254,39 @@ Channel に対して send でデータを送信し、for で受信。
 Channel を close すると for を抜ける。
 
 #### チャネルバッファ
-Channel のコンストラクタにバッファサイズを指定
+Channel のコンストラクタにバッファサイズを指定  
+送信側はバッファサイズまでメッセージを溜めることができる(受信側がメッセージを消化しなくても)
 ```kotlin
 val channel = Channel<Int>(3)
 ```
 
 #### 同期パイプライン(coroutineContext)
+
 #### 非同期パイプライン(commonPool)とキャンセル
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.channels.produce
+import kotlinx.coroutines.experimental.channels.ReceiveChannel
+
+fun produceNumbers() = produce<Int> {
+    var x = 1
+    while( true ) send( x++ )
+}
+
+fun produceDouble( numbers: ReceiveChannel<Int> ) = produce<Int> {
+    for( x in numbers ) send( x + x )
+}
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val numbers = produceNumbers()
+    val squares = produceDouble( numbers )
+    for( i in 1..5 ) { println( squares.receive()) }
+    println( "Done" )
+    squares.cancel()
+    numbers.cancel()
+}
+```
+
 #### Channel を複数の coroutine で受信して処理
 #### Channel に対して複数の coroutine から送信
 #### レスポンス/双方向チャネル
