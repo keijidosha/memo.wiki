@@ -258,7 +258,7 @@ Channel を close すると for を抜ける。
 #### 非同期パイプライン(commonPool)とキャンセル
 #### Channel を複数の coroutine で受信して処理
 #### Channel に対して複数の coroutine から送信
-#### レスポンス
+#### レスポンス/双方向チャネル
 
 ### produce
 ```kotlin
