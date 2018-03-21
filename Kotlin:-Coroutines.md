@@ -451,6 +451,8 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 }
 ```
 
+受信側でタイムアウトした時、Channel.cancel() を呼び出すと、送信側で Channel.isClosedForSend プロパティをチェックして、タイムアウトしたかどうかを判定できる。
+
 ### produce
 ```kotlin
 import kotlinx.coroutines.experimental.runBlocking
