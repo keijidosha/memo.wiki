@@ -317,6 +317,33 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 ```
 
 #### Channel に対して複数の coroutine から送信
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.cancelChildren
+import kotlinx.coroutines.experimental.channels.Channel
+import kotlinx.coroutines.experimental.channels.SendChannel
+import kotlin.coroutines.experimental.coroutineContext
+
+suspend fun sendString( channel: SendChannel<String>, s: String, time: Long ) {
+    while( true ) {
+        delay( time )
+        channel.send( s )
+    }
+}
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val channel = Channel<String>()
+    launch( coroutineContext ) { sendString( channel, "foo", 200L ) }
+    launch( coroutineContext ) { sendString( channel, "bar", 500L ) }
+    repeat( 6 ) {
+        println( channel.receive())
+    }
+    coroutineContext.cancelChildren()
+}
+```
+
 #### レスポンス/双方向チャネル
 #### タイムアウト
 
