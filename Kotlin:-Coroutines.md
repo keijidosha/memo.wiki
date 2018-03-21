@@ -336,6 +336,8 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
     jobRec.join()
 }
 ```
+Channel は SendChannel, ReceiveChannel を拡張している。  
+Channel を SendChannel, ReceiveChannel として渡すことで送信専用、受信専用チャネルとして役割を明確にできる。
 
 #### Channel から複数の consumer coroutine で受信して処理
 ```kotlin
