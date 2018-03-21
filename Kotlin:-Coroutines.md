@@ -291,9 +291,11 @@ import kotlinx.coroutines.experimental.runBlocking
 import kotlinx.coroutines.experimental.launch
 import kotlinx.coroutines.experimental.delay
 import kotlinx.coroutines.experimental.channels.Channel
+import kotlinx.coroutines.experimental.channels.SendChannel
+import kotlinx.coroutines.experimental.channels.ReceiveChannel
 
-suspend fun doubler( chData: Channel<Int>, chRes: Channel<Int> ) {
-    for( num in chData ) {
+suspend fun doubler( chData: ReceiveChannel<Int>, chRes: SendChannel<Int> ) {
+   for( num in chData ) {
         chRes.send( num + num )
     }
     println( "doubler end" )
