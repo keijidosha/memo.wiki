@@ -259,6 +259,7 @@ Channel を close すると for を抜ける。
 #### Channel を複数の coroutine で受信して処理
 #### Channel に対して複数の coroutine から送信
 #### レスポンス/双方向チャネル
+#### タイムアウト
 
 ### produce
 ```kotlin
