@@ -285,6 +285,52 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 }
 ```
 
+#### パイプラインその2
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.channels.Channel
+
+suspend fun doubler( chData: Channel<Int>, chRes: Channel<Int> ) {
+    for( num in chData ) {
+        chRes.send( num + num )
+    }
+    println( "doubler end" )
+}
+
+suspend fun sender( ch: Channel<Int> ) {
+    var ii = 1
+
+    while( true ) {
+        ch.send( ii++ )
+    }
+}
+
+suspend fun receiver( ch: Channel<Int> ) {
+    for( num in ch ) {
+        delay( 100 )
+        println( num )
+    }
+}
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val chDouble = Channel<Int>()
+    val chResult = Channel<Int>()
+    val jobRec    = launch { receiver( chResult ) }
+    val jobDouble = launch { doubler( chDouble, chResult ) }
+    val jobSend   = launch { sender( chDouble ) }
+
+    delay( 1000 )
+    jobSend.cancel()
+    jobDouble.cancel()
+    jobRec.cancel()
+    jobSend.join()
+    jobDouble.join()
+    jobRec.join()
+}
+```
+
 #### Channel から複数の consumer coroutine で受信して処理
 ```kotlin
 import kotlinx.coroutines.experimental.runBlocking
