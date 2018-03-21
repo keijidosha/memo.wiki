@@ -439,7 +439,7 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
     for( ii in 1..10 ) {
         delay( ii * 100 )
         if( ch.isClosedForSend ) {
-            println( "[main] SendChannel was closed" )
+            println( "[main] SendChannel was closed before $ii send" )
             break
         }
         ch.send( ii )
