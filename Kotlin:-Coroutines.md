@@ -260,9 +260,7 @@ Channel のコンストラクタにバッファサイズを指定
 val channel = Channel<Int>(3)
 ```
 
-#### 同期パイプライン(coroutineContext)
-
-#### 非同期パイプライン(commonPool)とキャンセル
+#### パイプライン
 ```kotlin
 import kotlinx.coroutines.experimental.runBlocking
 import kotlinx.coroutines.experimental.channels.produce
@@ -287,7 +285,37 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 }
 ```
 
-#### Channel を複数の coroutine で受信して処理
+#### Channel を複数の consumer coroutine で受信して処理
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.channels.produce
+import kotlinx.coroutines.experimental.channels.ReceiveChannel
+import kotlinx.coroutines.experimental.channels.consumeEach
+
+fun produceNumbers() = produce<Int> {
+    var x = 1
+    while( true ) {
+        send( x++ )
+        delay( 100 )
+    }
+}
+
+fun launchConsumer( id: Int, channel: ReceiveChannel<Int> ) = launch {
+    channel.consumeEach {
+        println( "Consumer #$id received $it" )
+    }
+}
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val producer = produceNumbers()
+    repeat( 5 ) { launchConsumer( it, producer ) }
+    delay( 2000 )
+    producer.cancel()
+}
+```
+
 #### Channel に対して複数の coroutine から送信
 #### レスポンス/双方向チャネル
 #### タイムアウト
