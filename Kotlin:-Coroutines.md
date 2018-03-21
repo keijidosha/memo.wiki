@@ -399,7 +399,57 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 ```
 
 #### レスポンス/双方向チャネル
-#### タイムアウト
+#### チャネル読み込みタイムアウト
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.withTimeout
+import kotlinx.coroutines.experimental.channels.Channel
+import kotlinx.coroutines.experimental.channels.ReceiveChannel
+
+suspend fun consumer( ch: ReceiveChannel<Int> ) {
+    try {
+
+        while( true ) loop@ {
+            withTimeout( 500 ) {
+                val num = ch.receiveOrNull()
+                if( num == null ) {
+                    println( "[consumer] Channel closed" )
+                    return@loop
+                }
+                else {
+                    println( "[consumer] $num received" )
+                }
+            }
+        }
+        println( "[consumer] end" )
+    } catch( ex: Exception ) {
+        println( ex.toString())
+    } finally {
+        println( "[consumer] cancel ReceiveChannel" )
+        ch.cancel()
+    }
+}
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val ch = Channel<Int>()
+    val job = launch { consumer( ch ) }
+
+    for( ii in 1..10 ) {
+        delay( ii * 100 )
+        if( ch.isClosedForSend ) {
+            println( "[main] SendChannel was closed" )
+            break
+        }
+        ch.send( ii )
+        println( "[main] $ii sended" )
+    }
+    ch.close()
+    job.join()
+    println( "[main] end" )
+}
+```
 
 ### produce
 ```kotlin
