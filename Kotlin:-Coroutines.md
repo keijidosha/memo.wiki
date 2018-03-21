@@ -285,7 +285,7 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 }
 ```
 
-#### Channel を複数の consumer coroutine で受信して処理
+#### Channel から複数の consumer coroutine で受信して処理
 ```kotlin
 import kotlinx.coroutines.experimental.runBlocking
 import kotlinx.coroutines.experimental.launch
