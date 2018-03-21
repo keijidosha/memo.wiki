@@ -595,3 +595,6 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 #### send
 #### close
 #### delay
+
+### その他
+#### 処理中に発生した例外により、チャネルに残ったデータを別のコルーチンが処理する
