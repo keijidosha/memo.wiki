@@ -3,7 +3,7 @@
 * IPアドレス表示  
 ip address show, ip a s, ip a  
 ip a s enp1s0  
-* ネットワークデバイストの MACアドレス一覧
+* ネットワークデバイストの MACアドレス一覧  
 ip link, ip l  
 * ルーティングテーブル表示  
 ip route, ip r  
