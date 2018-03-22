@@ -1,0 +1,47 @@
+# CentOS 7 で変わったコマンド
+## ネットワーク系
+* IPアドレス表示  
+ip address show, ip a s, ip a  
+ip a s enp1s0  
+* ネットワークデバイストの MACアドレス一覧
+ip link, ip l  
+* ルーティングテーブル表示  
+ip route, ip r  
+* ネットワークデバイスごとの送受信バイト/パケット数など一覧  
+ip -s l (統計情報)  
+* ARP一覧  
+ip neighbour, ip n (arp)  
+* Listenポート表示  
+ss -tln  (TCP)  
+ss -uln  (UDP)  
+* ESTABLISH なポート表示  
+ss -ntup  
+ss -tan | grep ESTAB  
+* nmcli系  
+デバイス一覧: nmcli d  
+デバイスの詳細情報: nmcli d sh enp1s0  
+接続一覧: nmcli c  
+* ホスト情報(ホスト名、OSバージョン、カーネル情報など)  
+hostnamectl  
+* ホスト名変更  
+hostnamectl set-hostname <新しいホスト名>
+
+## サービス系
+* サービスの一覧を表示  
+systemctl list-unit-files  
+systemctl list-units  
+* サービス起動・停止・再起動
+service httpd start => systemctl start httpd.service  
+service httpd stop => systemctl stop httpd.service  
+service httpd restart => systemctl restart httpd.service  
+* サービスの強制終了  
+systemctl kill -s 9 httpd.service
+* サービス自動起動の確認
+chkconfig --list httpd => systemctl is-enabled httpd.service
+* サービス自動起動の有効化・無効化
+chkconfig httpd on => systemctl enable httpd.service  
+chkconfig httpd off => systemctl disable httpd.service  
+* ログの確認  
+journalctl -u httpd.service  
+* dmesg の確認  
+journalctl --dmesg  
