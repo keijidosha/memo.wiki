@@ -405,8 +405,10 @@ import kotlinx.coroutines.experimental.runBlocking
 import kotlinx.coroutines.experimental.launch
 import kotlinx.coroutines.experimental.delay
 import kotlinx.coroutines.experimental.withTimeout
+import kotlinx.coroutines.experimental.TimeoutCancellationException
 import kotlinx.coroutines.experimental.channels.Channel
 import kotlinx.coroutines.experimental.channels.ReceiveChannel
+import kotlinx.coroutines.experimental.channels.ClosedSendChannelException
 
 suspend fun consumer( ch: ReceiveChannel<Int> ) {
     try {
@@ -424,7 +426,7 @@ suspend fun consumer( ch: ReceiveChannel<Int> ) {
             }
         }
         println( "[consumer] end" )
-    } catch( ex: Exception ) {
+    } catch( ex: TimeoutCancellationException ) {
         println( ex.toString())
     } finally {
         println( "[consumer] cancel ReceiveChannel" )
@@ -438,12 +440,21 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 
     for( ii in 1..10 ) {
         delay( ii * 100 )
-        if( ch.isClosedForSend ) {
+        // チャネルがクローズされた場合、isClosedForSend が true になるが、
+        // このチェックをした直後の送信する直前にチャネルがクローズされる可能性があるため、
+        // ClosedSendChannelException を catch する
+        //if( ch.isClosedForSend ) {
+        //    println( "[main] SendChannel was closed before $ii send" )
+        //    break
+        //}
+        try {
+            ch.send( ii )
+            println( "[main] $ii sended" )
+        }
+        catch( ex: ClosedSendChannelException ) {
             println( "[main] SendChannel was closed before $ii send" )
             break
         }
-        ch.send( ii )
-        println( "[main] $ii sended" )
     }
     ch.close()
     job.join()
