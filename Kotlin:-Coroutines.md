@@ -715,3 +715,7 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
     }
 }
 ```
+
+#### Channel に CompleteDeffered を渡し、結果を受け取るまで待機する
+#### CompleteDeffered を使いまわして再利用する
+#### Channel に xxx を渡し、処理が終わると xxx が走る
