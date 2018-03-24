@@ -628,8 +628,8 @@ suspend fun receiver( ch: Channel<Int>, altCh: Channel<Int>, name: String, delay
         println( "[$name] ** end **" )
     } catch( ex: ReceiveException ) {
         println( ex.toString())
-        altCh.send( ex.num )
-        ch.toChannel( altCh )
+        altCh.send( ex.num )     // 処理できなかったデータを別のチャネルにまわす場合
+        ch.toChannel( altCh )    // <== ココ
     }
 }
 
@@ -697,8 +697,8 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
                     actor.send( ii )
                 } catch( ex: ClosedSendChannelException ) {
                     println( "[main] " + ex.toString())
-                    actor = doubleActor( job, "job2" )
-                    actor.send( ii )
+                    actor = doubleActor( job, "job2" )    // <== ココ
+                    actor.send( ii )                      // 処理できなかったデータを新しい Actor にまわす場合
                 }
             }
             actor.close()
