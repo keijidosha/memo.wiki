@@ -668,6 +668,7 @@ import kotlinx.coroutines.experimental.Job
 import kotlinx.coroutines.experimental.CoroutineName
 import kotlinx.coroutines.experimental.cancelAndJoin
 import kotlinx.coroutines.experimental.channels.actor
+import kotlinx.coroutines.experimental.channels.ClosedSendChannelException
 import kotlin.coroutines.experimental.CoroutineContext
 
 suspend fun doubleActor( parentJob: Job, name: String ) = actor<Int>( parent = parentJob, context = CoroutineName( name ) ) {
@@ -694,7 +695,7 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
                 delay( 200 )
                 try {
                     actor.send( ii )
-                } catch( ex: Exception ) {
+                } catch( ex: ClosedSendChannelException ) {
                     println( "[main] " + ex.toString())
                     actor = doubleActor( job, "job2" )
                     actor.send( ii )
