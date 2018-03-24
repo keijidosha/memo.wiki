@@ -611,3 +611,60 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 #### 処理中に発生した例外により、チャネルに残ったデータを別のコルーチンが処理する
 ReceiveChannel<E>#toChannel( channel: SendChannel<E> )  
 チャネルに残ったエレメントを指定されたチャネルに転送する
+
+#### Actor が落ちたら、新たに Actor を起動して継続
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.Job
+import kotlinx.coroutines.experimental.CoroutineName
+import kotlinx.coroutines.experimental.cancelAndJoin
+import kotlinx.coroutines.experimental.channels.actor
+import kotlin.coroutines.experimental.CoroutineContext
+
+suspend fun doubleActor( parentJob: Job, name: String ) = actor<Int>( parent = parentJob, context = CoroutineName( name ) ) {
+    try {
+        for( num in channel ) {
+            println( "[$name] ${num + num}" )
+            if( num == 5 ) throw Exception( "** exception at No. $num" )
+        }
+        println( "**[$name] doubleActor end" )
+    } catch( ex: Exception ) {
+        println( "[$name] " + ex.toString())
+        channel.cancel()
+        cancel()
+    }
+}
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    try {
+        val job = Job()
+        var actor = doubleActor( job, "job1" )
+
+        val sendJob = launch {
+            for( ii in 1..10 ) {
+                delay( 200 )
+                try {
+                    actor.send( ii )
+                } catch( ex: Exception ) {
+                    println( "[main] " + ex.toString())
+                    actor = doubleActor( job, "job2" )
+                    actor.send( ii )
+                }
+            }
+            actor.close()
+            job.cancel()
+        }
+
+        println( "Job is active?: ${job.isActive}")
+        job.join()
+        println( "Job is active?: ${job.isActive}")
+
+        sendJob.join()
+        println( "end" )
+    } catch( ex: Exception ) {
+        System.err.println( ex.toString())
+    }
+}
+```
