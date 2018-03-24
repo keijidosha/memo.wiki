@@ -609,6 +609,53 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 
 ### その他
 #### 処理中に発生した例外により、チャネルに残ったデータを別のコルーチンが処理する
+```kotlin
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.channels.Channel
+import kotlinx.coroutines.experimental.channels.toChannel
+
+class ReceiveException( val msg: String, val num: Int ): Exception( msg )
+
+suspend fun receiver( ch: Channel<Int>, altCh: Channel<Int>, name: String, delay: Int ) {
+    try {
+        for( num in ch ) {
+            if( name == "receiver1" && num == 5 ) throw ReceiveException( "[$name] num is $num", num )
+            println( "[$name] $num" )
+            delay( delay )
+        }
+        println( "[$name] ** end **" )
+    } catch( ex: ReceiveException ) {
+        println( ex.toString())
+        altCh.send( ex.num )
+        ch.toChannel( altCh )
+    }
+}
+
+suspend fun sender( ch: Channel<Int>, base: Int, name: String, delay: Int ) {
+    for( ii in 1..10 ) {
+        ch.send( base + ii )
+        delay( delay )
+    }
+    println( "[$name] ** end **" )
+    ch.close()
+}
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val ch1 = Channel<Int>( 10 )
+    val ch2 = Channel<Int>( 10 )
+
+    launch { sender  ( ch1, 0, "sender1", 50 ) }
+    val receiver1 = launch { receiver( ch1, ch2, "receiver1", 75 ) }
+
+    val receiver2 = launch { receiver( ch2, ch1, "receiver2", 100 ) }
+    launch { sender  ( ch2, 10, "sender2", 50 ) }
+
+    receiver1.join()
+    receiver2.join()
+}
+```
 ReceiveChannel<E>#toChannel( channel: SendChannel<E> )  
 チャネルに残ったエレメントを指定されたチャネルに転送する
 
