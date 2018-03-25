@@ -717,6 +717,85 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 }
 ```
 
-#### Channel に CompleteDeffered を渡し、結果を受け取るまで待機する
+#### Channel(actor) に CompleteDeffered を渡し、結果を受け取るまで待機する
+```kotlin
+import kotlin.collections.List
+import kotlin.collections.MutableList
+import kotlin.system.measureTimeMillis
+
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.CompletableDeferred
+import kotlinx.coroutines.experimental.channels.actor
+import kotlinx.coroutines.experimental.selects.select
+
+data class Hoge( val num: Int, val result: CompletableDeferred<Int> )
+
+fun doubler( capa: Int = 0 ) = actor<Hoge>( capacity = capa ) {
+    for( hoge in channel ) {
+        delay( 300 )
+        hoge.result.complete( hoge.num + hoge.num )
+    }
+
+    println( "[doubler] end" )
+}
+
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    // 結果が返ってきたら次の処理を投げる
+    println( measureTimeMillis {
+        val doubler = doubler()
+        for( ii in 1..5 ) {
+            val def = CompletableDeferred<Int>()
+            val hoge = Hoge( ii, def )
+            doubler.send( hoge )
+            println( def.await())
+        }
+        doubler.close()
+    })
+
+    // CompletableDeferred を List に格納し、順に結果を表示
+    println( measureTimeMillis {
+        val doubler2 = doubler( 5 )
+        val list = List( 5 ) { idx ->
+            val def = CompletableDeferred<Int>()
+            val hoge = Hoge( idx, def )
+            doubler2.send( hoge )
+            println( "$idx send" )
+            def
+        }
+        doubler2.close()
+
+        list.forEach { ret ->
+            println( ret.await())
+        }
+    })
+
+    // CompletableDeferred を MutableList に格納し、select で処理できた分から結果を表示
+    println( measureTimeMillis {
+        val doubler3 = doubler( 5 )
+        val list = MutableList( 5 ) { idx ->
+            val def = CompletableDeferred<Int>()
+            val hoge = Hoge( idx, def )
+            doubler3.send( hoge )
+            println( "$idx send" )
+            def
+        }
+        doubler3.close()
+
+        repeat( 5 ) {
+            select<Unit> {
+                list.forEach {
+                    def -> def.onAwait {
+                        println( it )
+                        list.remove( def )
+                    }
+                }
+            }
+        }
+    })
+
+}
+```
+
 #### CompleteDeffered を使いまわして再利用する
 #### Channel に xxx を渡し、処理が終わると xxx が走る
