@@ -6,6 +6,16 @@
 |コードブロックの終了位置にジャンプ|command + option + ]|
 |定義にジャンプ|command + B|
 
+#### カーソル移動
+|動作|キー操作|
+|---|-------|
+|右|control + f|
+|左|control + b|
+|行頭|control + a|
+|行末|control + e|
+|上|control + p|
+|下|control + n|
+
 ### 表示系
 |動作|キー操作|
 |---|-------|
