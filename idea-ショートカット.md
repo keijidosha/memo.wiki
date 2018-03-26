@@ -9,12 +9,12 @@
 #### カーソル移動
 |動作|キー操作|
 |---|-------|
-|右|control + f|
-|左|control + b|
-|行頭|control + a|
-|行末|control + e|
-|上|control + p|
-|下|control + n|
+|右|control + F|
+|左|control + B|
+|行頭|control + A|
+|行末|control + E|
+|上|control + P|
+|下|control + N|
 
 ### 表示系
 |動作|キー操作|
@@ -26,4 +26,11 @@
 ### 編集系
 |動作|キー操作|
 |---|-------|
-|行結合|control + shift + j|
+|行末まで削除|control + K|
+|行結合|control + shift + J|
+|カーソル位置のと同じ単語を順次複数選択|control + G|
+
+### その他
+|動作|キー操作|
+|---|-------|
+|リファクタリングメニュー表示|control + T|
