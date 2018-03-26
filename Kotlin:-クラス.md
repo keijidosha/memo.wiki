@@ -55,6 +55,18 @@ if( "hoge"::class == String::class )
 ```
 
 ### コンストラクタ
+#### 初期化処理
+```kotlin
+class Person(val name: String) {
+    val lengthOfName = name.length
+
+    init {
+        println( "initialized by name is $name" )
+    }
+}
+```
+初期処理は init に書く
+
 #### セカンダリコンストラクタを宣言する
 ```kotlin
 class Person(val name: String) {
