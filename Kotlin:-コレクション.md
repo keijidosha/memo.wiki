@@ -132,6 +132,19 @@ IntArray と intArrayOf は int配列(プリミティブ)となり、以外は I
     list.add( "Hello" )    // true
     ```
 
+## reduce, fold を使ってたたみこむ(数値なら合計する)
+* reduce  
+  ```kotlin
+  listOf( 1, 2, 3, 4, 5 ).reduce{ s, ii -> s + ii }
+  ```
+  1回目は s=1, ii=2(1個目と2個目の値), 2回目は s=3, ii=3(前回の合計値と 3個目の値)が渡される。
+* fold  
+  ```kotlin
+  listOf( 1, 2, 3, 4, 5 ).fold( 0, { s, ii -> s + ii } )
+  ```
+  s の初期値に 0 を渡す。  
+  1回目は s=0, ii=1(初期値と1個目の値), 2回目は s=1, ii=2(前回の合計値と 2個目の値)が渡される。
+
 # map
 * map を forEach でまわす  
   ```kotlin
