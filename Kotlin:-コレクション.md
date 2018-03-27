@@ -81,8 +81,15 @@ val intArray = arrayOf( 1, 2, 3 )
 (java)
 Integer intArray[] { Integer.valueOf(1), Integer.valueOf(2), Integer.valueOf(3) };
 ```
+intArrayOf
+```
+(kotlin)
+val intArray = intArrayOf( 1, 2, 3 )
+(java)
+int intArray[] { 1, 2, 3 };
+```
 
-IntArray だけが int配列(プリミティブ)となり、以外は Integer配列(オブジェクト)となった。
+IntArray と intArrayOf は int配列(プリミティブ)となり、以外は Integer配列(オブジェクト)となった。
 
 # リスト
 * listOf  
