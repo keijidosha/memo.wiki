@@ -55,6 +55,35 @@ while( len >= 0 ) {
 * 作成した配列に要素の追加はできないが、値の変更は可能  
   `stringArray[0] = "No.1"`
 
+## int配列
+3通りの方法で int 配列を作成し、jad でどのような Javaソースが生成されているかを確認
+
+Array<Int>
+```
+(kotlin)
+val intArray = Array<Int>( 3, { idx -> idx + 1 } )
+(java)
+Integer intArray[] = new Integer[3];
+// 以下代入式
+```
+IntArray
+```
+(kotlin)
+val intArray = IntArray( 3, { idx -> idx + 1 } )
+(java)
+int intArray[] = new int[3];
+// 以下代入式
+```
+arrayOf
+```
+(kotlin)
+val intArray = arrayOf( 1, 2, 3 )
+(java)
+Integer intArray[] { Integer.valueOf(1), Integer.valueOf(2), Integer.valueOf(3) };
+```
+
+IntArray だけが int配列(プリミティブ)となり、以外は Integer配列(オブジェクト)となった。
+
 # リスト
 * listOf  
    `val list = listOf( 1, 2, 3 )`  
