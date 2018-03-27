@@ -12,7 +12,7 @@ Table of Contents
    * [16進数 ⇔ 10進数計算する](#16進数--10進数計算する)
 * [文字列置換](#文字列置換)
 * [その他](#その他)
-      * [shell script samples](#shell-script-samples)
+  * [shell script samples](#shell-script-samples)
 * [Java](#java)
 
 ## 日付
