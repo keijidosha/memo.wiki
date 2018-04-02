@@ -61,3 +61,12 @@ Vagrant でインストールした CentOS は、タイムゾーンが UTC に�
   UTC=fales
   ```
   sudo ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
+
+## ゲストOS削除
+`vagrant destroy`
+* Vagrantファイルのあるディレクトリで実行
+* VirtualBox の仮想イメージも削除される
+* Vagrant ファイルは残るので、再利用可能
+* 不要な場合は、ディレクトリごと削除する  
+cd ..  
+rm -rf hoge
