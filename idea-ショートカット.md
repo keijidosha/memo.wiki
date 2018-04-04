@@ -50,6 +50,7 @@ Table of Contents
 |---|-------|
 |入力しながら一致するメソッドやフィールドをリスト|command + option + O|
 |importを最適化|control + option + O|
+|自動インデント|control + option + I|
 |if, while, when などを入力して {} を自動追加|command + shift + Enter|
 
 ### テキスト編集系
