@@ -15,6 +15,7 @@ Table of Contents
 |コードブロックの開始位置にジャンプ|command + option + [|
 |コードブロックの終了位置にジャンプ|command + option + ]|
 |定義にジャンプ|command + B|
+|最後の編集位置に移動|command + shift + backspace|
 
 #### カーソル移動
 |動作|キー操作|
@@ -25,6 +26,14 @@ Table of Contents
 |行末|control + E|
 |上|control + P|
 |下|control + N|
+
+#### マーク系
+|動作|キー操作|
+|---|-------|
+|行に番号をマークする|control + shift + 1〜9|
+|マークした番号に移動|control + 1〜9|
+|カーソル位置の行をブックマーク(トグル)|F3|
+|ブックマーク一覧を表示|command + F3|
 
 ### 表示系
 |動作|キー操作|
