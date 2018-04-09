@@ -1,20 +1,20 @@
 # CentOS 7 で変わったコマンド
 ## ネットワーク系
-* IPアドレス表示  
+* IPアドレス表示(ifconfig -a)  
 ip address show, ip a s, ip a  
 ip a s enp1s0  
-* ネットワークデバイストの MACアドレス一覧  
+* ネットワークデバイスの MACアドレス一覧  
 ip link, ip l  
-* ルーティングテーブル表示  
+* ルーティングテーブル表示(netstat -rn)  
 ip route, ip r  
 * ネットワークデバイスごとの送受信バイト/パケット数など一覧  
 ip -s l (統計情報)  
-* ARP一覧  
+* ARP一覧(arp -an)  
 ip neighbour, ip n (arp)  
-* Listenポート表示  
+* Listenポート表示(netstat -ln --tcp)  
 ss -tln  (TCP)  
 ss -uln  (UDP)  
-* ESTABLISH なポート表示  
+* ESTABLISH なポート表示(netstat -en --tcp)  
 ss -ntup  
 ss -tan | grep ESTAB  
 * nmcli系  
@@ -27,21 +27,21 @@ hostnamectl
 hostnamectl set-hostname <新しいホスト名>
 
 ## サービス系
-* サービスの一覧を表示  
+* サービスの一覧を表示(chkconfig --list)  
 systemctl list-unit-files  
 systemctl list-units  
-* サービス起動・停止・再起動
+* サービス起動・停止・再起動(service xxx {start|stop|restart}  
 service httpd start => systemctl start httpd.service  
 service httpd stop => systemctl stop httpd.service  
 service httpd restart => systemctl restart httpd.service  
-* サービスの強制終了  
+* サービスの強制終了(kill -9)  
 systemctl kill -s 9 httpd.service
 * サービス自動起動の確認
 chkconfig --list httpd => systemctl is-enabled httpd.service
-* サービス自動起動の有効化・無効化
+* サービス自動起動の有効化・無効化(chkconfig xxx {on|off})
 chkconfig httpd on => systemctl enable httpd.service  
 chkconfig httpd off => systemctl disable httpd.service  
 * ログの確認  
 journalctl -u httpd.service  
-* dmesg の確認  
+* dmesg の確認(dmesg)  
 journalctl --dmesg  
