@@ -38,7 +38,7 @@ service httpd restart => systemctl restart httpd.service
 systemctl kill -s 9 httpd.service
 * サービス自動起動の確認
 chkconfig --list httpd => systemctl is-enabled httpd.service
-* サービス自動起動の有効化・無効化(chkconfig xxx {on|off})
+* サービス自動起動の有効化・無効化(chkconfig xxx {on|off})  
 chkconfig httpd on => systemctl enable httpd.service  
 chkconfig httpd off => systemctl disable httpd.service  
 * ログの確認  
