@@ -1,4 +1,6 @@
 * 実行  
 gradle run
 * 依存関係表示  
-gradle dependencies
+`gradle dependencies`  
+実行時の依存関係だけを表示  
+`gradle dependencies --configuration runtime`
