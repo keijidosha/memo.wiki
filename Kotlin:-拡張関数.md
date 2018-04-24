@@ -1,3 +1,11 @@
+## 拡張プロパティ
+```kotlin
+val String.firstChar: Char
+    get() = charAt(0)
+val String.moreThan3Char: Boolean
+    get() = length >= 3
+```
+
 ## 拡張関数を動的に切り替えるサンプル
 ### 方法1
 ```kotlin
