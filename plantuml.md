@@ -1,0 +1,93 @@
+[PlantUML](http://plantuml.com/)
+
+# はじめに
+* 常駐監視してファイルが保存されるとSVG出力  
+  ```bash
+  #!/bin/sh
+  java -jar /xxx/lib/plantuml.jar -gui -tsvg
+  ```
+* ファイル名  
+ファイル名の拡張子を html などにしておくと、エディタの補完が効く  
+(例) xxx.pu.html
+
+* 開始と終了  
+  ```
+  @startuml
+  ...
+  @enduml
+  ```
+
+# シーケンス図
+* 呼び出し  
+  `ClassHoge->ClassFuga: method(param)`
+* 非同期呼び出し  
+  `ClassHoge->>ClassFuga: method(param)`
+* 戻り値  
+  `ClassHoge<--ClassFuga: ReturnValue`
+* 非同期戻り値  
+  `ClassHoge<<--ClassFuga: ReturnValue`
+* パラメータや戻り値でジェネリック(List<String>)を表現  
+  `ClassFuga-->ClassHoge: List&lt;String&gt;`
+* 特定条件の処理(条件分岐)  
+opt を使う
+  ```
+  opt null
+      ClassHoge->Logger: warn(message)
+  end
+  ```
+* ループ処理
+loop を使う  
+  ```
+  loop not eof
+      ClassHoge->File: read()
+  end
+  ```
+
+## ノート
+* クラスの中央にノート貼り付け  
+  `note over ClassHoge: xxx`
+* クラスの右側にノート貼り付け  
+  `note right of ClassHoge: xxx`
+* クラスの左側にノート貼り付け  
+  `note left of ClassHoge: xxx`
+* ノートの途中で改行  
+  `note right of ClassHoge: xxx\nxxx`
+
+## その他
+* タイトル  
+  `title シーケンス図のタイトル`
+
+[Atom+PlantUMLで見た目もいい感じのシーケンス図を作成する](https://qiita.com/k_nakayama/items/77ca73753ebd049a66de)
+
+# クラス図
+* クラス、インターフェース
+  ```
+  interface Hoge {
+      -privateMethod(param: String)
+      +publicMethod(param: Int)
+  }
+
+  class Fuga {
+      -privateField: String
+      +publicField: Int
+      +list: List<String>
+      -privateMethod(param: String): String
+      +publicMethod(param: Int): Int
+  }
+  ```
+
+* 接続  
+  ```
+  ClassHoge-ClassFuga
+  ClassHoge--ClassFuga
+  ClassHoge-->ClassFuga
+  ClassHoge "1" *-- "0..*" ClassFuga
+  ClassHoge *-  ClassFuga
+  ClassHoge *--  ClassFuga
+  ClassHoge o-  ClassFuga
+  ClassHoge..ClassFuga
+  ClassHoge<|.ClassFuga
+  ClassHoge<|..ClassFuga
+  ```
+
+(参考) [もう辛くない！テキストで書くUML クラス図編](https://qiita.com/ykawakami/items/f6688b845945669f0ce5)
