@@ -53,6 +53,15 @@ loop を使う
 * ノートの途中で改行  
   `note right of ClassHoge: xxx\nxxx`
 
+### マークダウン
+改行と組み合わせて使える
+* 見出し1: `= xxx`
+* 見出し2: `== xxx`
+* 見出し3: `== xxx`
+* 箇条書き: `* xxx`
+* 数字付き箇条書き: `# xxx`
+
+
 ## その他
 * タイトル  
   `title シーケンス図のタイトル`
@@ -88,6 +97,15 @@ loop を使う
   ClassHoge..ClassFuga
   ClassHoge<|.ClassFuga
   ClassHoge<|..ClassFuga
+  ```
+
+* 色設定  
+  ```
+  skinparam class {
+    ArrowColor Blue
+    BackgroundColor LightYellow
+    BorderColor DarkBlue
+  }
   ```
 
 (参考) [もう辛くない！テキストで書くUML クラス図編](https://qiita.com/ykawakami/items/f6688b845945669f0ce5)
