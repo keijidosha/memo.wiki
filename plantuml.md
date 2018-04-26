@@ -126,5 +126,11 @@ loop を使う
     BorderColor DarkBlue
   }
   ```
+  ```
+  skinparam sequence {
+    ArrowColor Blue
+    ParticipantBorderColor DarkBlue
+  }
+  ```
 
 (参考) [もう辛くない！テキストで書くUML クラス図編](https://qiita.com/ykawakami/items/f6688b845945669f0ce5)
