@@ -33,6 +33,17 @@
      // represents a Unicode code point
 * float32 float64
 * complex64 complex128
+----
+* 型を表示  
+  ```golang
+  package main
+  import "fmt"
+  func main() {
+      v := 42 // change me!
+      fmt.Printf("v is of type %T\n", v)
+  }
+  ```
+
 ## 使用
 * 変数初期化
   ```golang
