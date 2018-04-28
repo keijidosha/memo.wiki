@@ -34,6 +34,7 @@
       fmt.Println(i, j, k, c, python, java)
   }
   ```
+  「:=」による var を省略した代入は関数内だけ有効
 
 # 日付・時刻
 * 現在時刻
