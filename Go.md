@@ -13,12 +13,12 @@
   package main
   import "fmt"
   func split(sum int) (x, y int) {
-  	x = sum * 4 / 9
-  	y = sum - x
-  	return
+      x = sum * 4 / 9
+      y = sum - x
+      return
   }
   func main() {
-  	fmt.Println(split(17))
+      fmt.Println(split(17))
   }
   ```
 
@@ -29,8 +29,9 @@
   import "fmt"
   var i, j int = 1, 2
   func main() {
-  	var c, python, java = true, false, "no!"
-  	fmt.Println(i, j, c, python, java)
+      var c, python, java = true, false, "no!"
+      k := 3
+      fmt.Println(i, j, k, c, python, java)
   }
   ```
 
@@ -39,11 +40,11 @@
   ```golang
   package main
   import (
-  	"fmt"
-  	"time"
+      "fmt"
+      "time"
   )
   func main() {
-  	fmt.Println(time.Now())
+      fmt.Println(time.Now())
   }
   ```
 
