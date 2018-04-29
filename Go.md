@@ -239,15 +239,11 @@
 * 例  
   ```golang
   package main
-  
   import "fmt"
-  
   func main() {
       primes := [6]int{2, 3, 5, 7, 11, 13}
-  
       var s []int = primes[1:4]
       fmt.Println(s)  // [3 5 7]
-  
       names := [4]string{
           "John",
           "Paul",
@@ -276,6 +272,30 @@
           {13, true},
       }
       fmt.Println(s)  // [{2 true} {3 false} {5 true} {7 true} {11 false} {13 true}]
+  }
+  ```
+* 可変容量  
+  ```golang
+  package main
+  import "fmt"
+  func main() {
+      s := []int{2, 3, 5, 7, 11, 13}
+      printSlice(s)  // len=6 cap=6 [2 3 5 7 11 13]
+  
+      // Slice the slice to give it zero length.
+      s = s[:0]
+      printSlice(s)  // len=0 cap=6 []
+  
+      // Extend its length.
+      s = s[:4]
+      printSlice(s)  // len=4 cap=6 [2 3 5 7]
+  
+      // Drop its first two values.
+      s = s[2:]
+      printSlice(s)  // len=2 cap=4 [5 7]
+  }
+  func printSlice(s []int) {
+      fmt.Printf("len=%d cap=%d %v\n", len(s), cap(s), s)
   }
   ```
 
