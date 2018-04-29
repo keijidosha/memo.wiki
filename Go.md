@@ -298,7 +298,7 @@
       fmt.Printf("len=%d cap=%d %v\n", len(s), cap(s), s)
   }
   ```
-* 初期化  
+* make で初期化  
   ```golang
   package main
   import "fmt"
