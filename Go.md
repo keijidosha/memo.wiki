@@ -34,6 +34,15 @@
 * float32 float64
 * complex64 complex128
 ----
+* 定数  
+  ```golang
+  package main
+  import "fmt"
+  const Pi = 3.14
+  func main() {
+      fmt.Println(Pi)
+  }
+  ```
 * 型を表示  
   ```golang
   package main
@@ -43,6 +52,7 @@
       fmt.Printf("v is of type %T\n", v)
   }
   ```
+
 
 ## 使用
 * 変数初期化
