@@ -235,6 +235,7 @@
   ```
 
 ## Slice
+[] の中に要素数を指定すると Array、指定しないと Slice になる。
 * 例  
   ```golang
   package main
