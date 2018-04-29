@@ -339,6 +339,20 @@
       fmt.Printf("len=%d cap=%d %v\n", len(s), cap(s), s)
   }
   ```
+* Slice を Range で回す  
+  ```golang
+  package main
+  import "fmt"
+  func main() {
+      pow := make([]int, 10)
+      for i := range pow {
+          pow[i] = 1 << uint(i) // == 2**i
+      }
+      for _, value := range pow {
+          fmt.Printf("%d\n", value)
+      }
+  }
+  ```
 
 # 日付・時刻
 * 現在時刻
