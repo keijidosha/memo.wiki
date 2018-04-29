@@ -70,7 +70,8 @@
 
 # 制御
 ## for
-```golang
+* 例1  
+  ```golang
   package main
   import "fmt"
   func main() {
@@ -80,7 +81,19 @@
       }
       fmt.Println(sum)
   }
-```
+  ```
+* for の次の変数初期化は省略できる  
+  ```golang
+  package main
+  import "fmt"
+  func main() {
+      sum := 1
+      for ; sum < 1000; {
+          sum += sum
+      }
+      fmt.Println(sum)
+  }
+  ```
 
 # 日付・時刻
 * 現在時刻
