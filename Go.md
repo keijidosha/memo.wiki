@@ -183,6 +183,20 @@
   }
   ```
 
+# 構造体
+* 例  
+  ```golang
+  package main
+  import "fmt"
+  type Vertex struct {
+      X int
+      Y int
+  }
+  func main() {
+      fmt.Println(Vertex{1, 2})    // show will "{1 2}"
+  }
+  ```
+
 # 日付・時刻
 * 現在時刻
   ```golang
