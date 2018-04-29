@@ -68,6 +68,20 @@
   ```
   「:=」による var を省略した代入は関数内だけ有効
 
+# 制御
+## for
+```golang
+  package main
+  import "fmt"
+  func main() {
+      sum := 0
+      for i := 0; i < 10; i++ {
+          sum += i
+      }
+      fmt.Println(sum)
+  }
+```
+
 # 日付・時刻
 * 現在時刻
   ```golang
