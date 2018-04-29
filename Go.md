@@ -106,6 +106,14 @@
       fmt.Println(sum)
   }
   ```
+* for の後ろを省略すると永久ループになる  
+  ```golang
+  package main
+  func main() {
+      for {
+      }
+  }
+  ```
 
 # 日付・時刻
 * 現在時刻
