@@ -506,8 +506,8 @@
       fmt.Println(v2.Abs())   // 5(コピーされた値渡しなので中の値はそのまま)
       v2p := &v2              // v2 のポインターを v2p にセット
       v2p.Scale2(10)
-      fmt.Println(v2p.Abs())  // 5(ポインターは値に変換され?、Scale2 が呼び出される?)
-      v2p.Scale(10)           // ポインターに対して Scale を呼び出してももちろん OK
+      fmt.Println(v2p.Abs())  // 5(ポインターは値(*v2p)に変換されてから、Scale2 が呼び出される)
+      v2p.Scale(10)           // ポインターに対して Scale を呼び出しても、もちろん OK
       fmt.Println(v2p.Abs())
   }
   ```
