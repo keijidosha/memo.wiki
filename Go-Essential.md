@@ -499,11 +499,16 @@
   }
   func main() {
       v := Vertex{3, 4}
-      v.Scale(10)
+      v.Scale(10)             // v は自動的にポインターに変換され、Scale が呼び出される
       fmt.Println(v.Abs())    // 50(ポインター渡しなので中の値が10倍された)
       v2 := Vertex{3, 4}
       v2.Scale2(10)
       fmt.Println(v2.Abs())   // 5(コピーされた値渡しなので中の値はそのまま)
+      v2p := &v2              // v2 のポインターを v2p にセット
+      v2p.Scale2(10)
+      fmt.Println(v2p.Abs())  // 5(ポインターは値に変換され?、Scale2 が呼び出される?)
+      v2p.Scale(10)           // ポインターに対して Scale を呼び出してももちろん OK
+      fmt.Println(v2p.Abs())
   }
   ```
 
