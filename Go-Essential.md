@@ -450,11 +450,11 @@
   type Vertex struct {
       X, Y float64
   }
-  // メソッド
+  // メソッド: 型の次に名前を定義
   func (v Vertex) Abs() float64 {
       return math.Sqrt(v.X*v.X + v.Y*v.Y)
   }
-  // 関数
+  // 関数: 名前の次に引数を定義
   func Abs(v Vertex) float64 {
       return math.Sqrt(v.X*v.X + v.Y*v.Y)
   }
