@@ -84,6 +84,9 @@ loop を使う
   コメント
   '/
   ```
+* ディバイダ  
+見出し付き水平線を引く  
+`== 見出し ==`
 
 [Atom+PlantUMLで見た目もいい感じのシーケンス図を作成する](https://qiita.com/k_nakayama/items/77ca73753ebd049a66de)
 
