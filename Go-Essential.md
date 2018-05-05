@@ -122,6 +122,7 @@
   import (
       "fmt"
       "runtime"
+      "time"
   )
   func main() {
       fmt.Print("Go runs on ")
