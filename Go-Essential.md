@@ -512,6 +512,55 @@
   }
   ```
 
+# インターフェース
+* 例  
+  ```golang
+  package main
+
+  import (
+      "fmt"
+  )
+
+  // インターフェースを定義
+  type Runner interface {
+      run()
+  }
+
+  // 型を定義
+  type Dog struct {
+      name string
+  }
+
+  // 型 Dog にインターフェース Runner を実装
+  func (dog *Dog) run() {
+      if dog == nil {
+          fmt.Println( "dog is null")
+      } else {
+          fmt.Println(dog.name, "running")
+      }
+  }
+
+  func main() {
+      var runner Runner
+      var dog *Dog
+      pochi := Dog{"Pochi"}
+      masaru := Dog{"Masaru"}
+
+      runner = &pochi
+      runner.run()
+
+      dog = &masaru
+      dog.run()
+
+      dog = nil
+      runner = dog
+      runner.run()        // Dog型に nil をセットしても、run() が呼び出される
+
+      // runner = nil
+      // runner.run()     // <-- runner の型を判定できないため実行時エラー(SIGSEGV)が発生
+  }
+  ```
+
 # 日付・時刻
 * 現在時刻
   ```golang
