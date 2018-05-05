@@ -517,21 +517,21 @@
 * 例  
   ```golang
   package main
-  
+
   import (
       "fmt"
   )
-  
+
   // インターフェースを定義
   type Runner interface {
       run()
   }
-  
+
   // 型を定義
   type Dog struct {
       name string
   }
-  
+
   // 型 Dog にインターフェース Runner を実装
   func (dog *Dog) run() {
       if dog == nil {
@@ -540,7 +540,7 @@
           fmt.Println(dog.name, "running")
       }
   }
-  
+
   func do(i interface{}) {
       switch v := i.(type) {
       case int:
@@ -551,26 +551,35 @@
           fmt.Printf("I don't know about type %T!\n", v)
       }
   }
-  
+
   func main() {
       var runner Runner
       var dog *Dog
       pochi := Dog{"Pochi"}
       masaru := Dog{"Masaru"}
-  
+
       runner = &pochi
       runner.run()        // pochi running
-  
+
       dog = &masaru
       dog.run()           // masaru running
-  
+
       dog = nil
       runner = dog
       runner.run()        // dog is null(Dog型に nil をセットしても、run() が呼び出される)
-  
+
       // runner = nil
       // runner.run()     // <-- runner の型を判定できないため実行時エラー(SIGSEGV)が発生
-  
+
+      // 型チェック(instanceof)
+      var i interface{} = "hello"
+
+      s, ok := i.(string)
+      fmt.Println(s, ok)  // hello true
+
+      f, ok := i.(float64)
+      fmt.Println(f, ok)  // 0 false
+
       do(21)              // Twice 21 is 42
       do("hello")         // "hello" is 5 bytes long
       do(true)            // I don't know about type bool!
