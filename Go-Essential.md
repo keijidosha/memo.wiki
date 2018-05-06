@@ -38,9 +38,11 @@
   ```golang
   package main
   import "fmt"
-  const Pi = 3.14
+  const Pi = 3.14             // 関数の外で定数を宣言
   func main() {
       fmt.Println(Pi)
+      const name = "Masaru"   // 関数の中でも定数を宣言できる
+      fmt.Println(name)
   }
   ```
 * 型を表示  
