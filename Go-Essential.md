@@ -244,6 +244,7 @@
   package main
   import "fmt"
   func main() {
+      // 要素数を指定して初期化すると配列になる
       primes := [6]int{2, 3, 5, 7, 11, 13}
       var s []int = primes[1:4]
       fmt.Println(s)  // [3 5 7]
@@ -282,6 +283,7 @@
   package main
   import "fmt"
   func main() {
+      // 要素数を指定せず初期化するとスライスになる
       s := []int{2, 3, 5, 7, 11, 13}
       printSlice(s)  // len=6 cap=6 [2 3 5 7 11 13]
   
@@ -306,6 +308,7 @@
   package main
   import "fmt"
   func main() {
+      // makeを使って初期化するとスライスになる
       a := make([]int, 5)
       printSlice("a", a)  // a len=5 cap=5 [0 0 0 0 0]
       b := make([]int, 0, 5)
@@ -529,6 +532,19 @@
       fmt.Println(v2p.Abs())
   }
   ```
+
+* 値渡し  
+次のような型をそのまま関数やメソッドに渡すと、値渡しになる
+  * 数値
+  * 構造体
+  * 配列
+* 参照渡し  
+次のような型を関数やメソッドに渡すと、参照渡しになる
+  * 文字列
+  * インターフェース
+  * スライス
+  * マップ
+  * チャネル
 
 # インターフェース
 * 例  
