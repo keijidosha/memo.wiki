@@ -21,6 +21,9 @@ ss -tan | grep ESTAB
 デバイス一覧: nmcli d  
 デバイスの詳細情報: nmcli d sh enp1s0  
 接続一覧: nmcli c  
+* ネットワークデバイスの up/down(ifconfig up/down)  
+enp1s0 を up: nmcli c up enp1s0  
+enp1s0 を down: nmcli c down enp1s0  
 * ホスト情報(ホスト名、OSバージョン、カーネル情報など)  
 hostnamectl  
 * ホスト名変更  
