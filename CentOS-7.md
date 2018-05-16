@@ -29,6 +29,18 @@ hostnamectl
 * ホスト名変更  
 hostnamectl set-hostname <新しいホスト名>
 
+## firewall系
+* 解放された**サービス**の一覧を表示  
+`firewall-cmd --list-services --zone=public --permanent`
+* 解放された**ポート**の一覧を表示  
+`firewall-cmd --list-ports --zone=public --permanent`
+* 手っ取り早く**永続的**に解放するサービス/ポートを追加
+  ```bash
+  vim /etc/firewalld/zones/public.xml
+  <service name="ssh"/>
+  <port protocol="tcp" port="445" />
+  ```
+
 ## サービス系
 * サービスの一覧を表示(chkconfig --list)  
 systemctl list-unit-files  
