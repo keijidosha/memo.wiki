@@ -37,8 +37,11 @@ hostnamectl set-hostname <新しいホスト名>
 * 手っ取り早く**永続的**に解放するサービス/ポートを追加
   ```bash
   vim /etc/firewalld/zones/public.xml
+  
   <service name="ssh"/>
   <port protocol="tcp" port="445" />
+  
+  firewall-cmd --reload
   ```
 
 ## サービス系
