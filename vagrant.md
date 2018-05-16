@@ -14,14 +14,14 @@ https://app.vagrantup.com/bento
 ## Vagrantfile の書き方
 - ブリッジネットアダプタを設定する
   - en0 にブリッジする  
-config.vm.network :public_network, :bridge => "en0: Ethernet"
+`config.vm.network :public_network, :bridge => "en0: Ethernet"`
   - 固定IPアドレスを割り当てる  
-config.vm.network :public_network, :bridge => "en0: Ethernet", :ip => "192.168.1.20"
+`config.vm.network :public_network, :bridge => "en0: Ethernet", :ip => "192.168.1.20"`
 - ホストオンリーアダプタを設定する
-  - ホストオンリーアダプタに固定IPを設定する
-config.vm.network "private_network", ip: "192.168.56.31"
+  - ホストオンリーアダプタに固定IPを設定する  
+`config.vm.network "private_network", ip: "192.168.56.31"`
   - ホストオンリーアダプタに MACアドレスを指定する  
-config.vm.network :private_network, virtualbox__intnet: "test_net", :mac => "010203040506"
+`config.vm.network :private_network, virtualbox__intnet: "test_net", :mac => "010203040506"`
 - メモリー割り当てを設定する  
     ```
     config.vm.provider "virtualbox" do |v|
