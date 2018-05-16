@@ -34,6 +34,13 @@ hostnamectl set-hostname <新しいホスト名>
 `firewall-cmd --list-services [--zone=public] [--permanent]`
 * 解放された**ポート**の一覧を表示  
 `firewall-cmd --list-ports [--zone=public] [--permanent]`
+* コマンドでサービスを許可  
+`firewall-cmd --zone=public --add-service=http --permanent`
+  * firewall-cmd でサービス/ポートを追加すると、`firewall-cmd --reload` するまで  
+`firewall-cmd --list-xxx` に表示されない。  
+`firewall-cmd --list-xxx --permanent` には表示される。
+* コマンドでポートを許可  
+`firewall-cmd --zone=public --add-port=443/tcp --permanent`
 * 手っ取り早く**永続的**に解放するサービス/ポートを追加
   ```bash
   vim /etc/firewalld/zones/public.xml
