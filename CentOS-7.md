@@ -50,6 +50,10 @@ hostnamectl set-hostname <新しいホスト名>
   
   firewall-cmd --reload
   ```
+* 設定一覧を表示する  
+`firewall-cmd --list-all`
+* すべてのゾーンを表示する  
+`firewall-cmd --list-all-zones`
 
 ## サービス系
 * サービスの一覧を表示(chkconfig --list)  
