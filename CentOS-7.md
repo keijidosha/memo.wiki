@@ -86,7 +86,7 @@ vim /etc/systemd/system/hoge.service
    [Unit]
    Description = Hoge!
    # xxx が動いてからこのサービスを起動する
-   After = xxx.service
+   After = xxx.service xxx.target
    # xxx より前にこのサービスを起動する
    Before = xxx.service
    
