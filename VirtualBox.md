@@ -1,3 +1,4 @@
+# VBoxManage コマンド
 * ゲストを画面なしで起動  
 `VBoxManage startvm "GuestName" --type headless`
 * 実行中のゲスト一覧を表示  
