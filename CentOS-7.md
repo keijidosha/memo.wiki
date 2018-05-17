@@ -102,7 +102,11 @@ vim /etc/systemd/system/hoge.service
 `systemctl daemon-reload`
 * サービス実行状態を表示  
 systemctl status hoge.service
-* サービス実行状態の履歴を表示  
+* サービス実行状態全体を表示  
 systemctl -l status hoge.service
 * ログ表示  
 journalctl -xe
+* 依存しているサービスを表示  
+systemctl list-dependencies --after hoge
+* 依存されているサービスを表示
+systemctl list-dependencies --before hoge
