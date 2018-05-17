@@ -89,7 +89,7 @@ vim /etc/systemd/system/hoge.service
    [Service]
    ExecStart = /usr/local/bin/hoge.sh
    Restart = [no|always]
-   Type = simple
+   Type = [simple|forking]
    
    [Install]
    WantedBy = multi-user.target
@@ -100,3 +100,9 @@ vim /etc/systemd/system/hoge.service
 `systemctl enable hoge.service`
 1. /etc/systemd/system/hoge.service を編集した場合は再読み込み  
 `systemctl daemon-reload`
+* サービス実行状態を表示  
+systemctl status hoge.service
+* サービス実行状態の履歴を表示  
+systemctl -l status hoge.service
+* ログ表示  
+journalctl -xe
