@@ -85,9 +85,14 @@ vim /etc/systemd/system/hoge.service
    ```
    [Unit]
    Description = Hoge!
+   # xxx が動いてからこのサービスを起動する
+   After = xxx.service
+   # xxx より前にこのサービスを起動する
+   Before = xxx.service
    
    [Service]
    ExecStart = /usr/local/bin/hoge.sh
+   ExecStop = /usr/bin/kill $MAINPID
    Restart = [no|always]
    Type = [simple|forking]
    
@@ -107,6 +112,6 @@ systemctl -l status hoge.service
 * ログ表示  
 journalctl -xe
 * 依存しているサービスを表示  
-systemctl list-dependencies --after hoge
-* 依存されているサービスを表示
-systemctl list-dependencies --before hoge
+systemctl list-dependencies --after hoge.service
+* 依存されているサービスを表示  
+systemctl list-dependencies --before hoge.service
