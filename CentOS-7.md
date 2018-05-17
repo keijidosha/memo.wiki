@@ -78,3 +78,25 @@ chkconfig httpd off => systemctl disable httpd.service
 journalctl -u httpd.service  
 * dmesg の確認(dmesg)  
 journalctl --dmesg  
+
+## サービスを作成
+1. サービス定義ファイルを作成  
+vim /etc/systemd/system/hoge.service  
+   ```
+   [Unit]
+   Description = Hoge!
+   
+   [Service]
+   ExecStart = /usr/local/bin/hoge.sh
+   Restart = [no|always]
+   Type = simple
+   
+   [Install]
+   WantedBy = multi-user.target
+   ```
+1. systemctl に認識されたか確認  
+`systemctl list-unit-files --type=service | grep hoge`
+1. 有効化  
+`systemctl enable hoge.service`
+1. /etc/systemd/system/hoge.service を編集した場合は再読み込み  
+`systemctl daemon-reload`
