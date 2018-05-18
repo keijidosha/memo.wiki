@@ -1,4 +1,6 @@
 **diskutil list**
+
+disk3 が USBメモリーになっている
 ```
 /dev/disk3 (external, physical):
    #:                    TYPE NAME      SIZE     IDENTIFIER
@@ -6,9 +8,9 @@
    1:              DOS_FAT_32 8GB-2     8.0 GB   disk3s1
 ```
 
-disk3 が USBメモリーになっている
-
 **diskutil eraseDisk MS-DOS UNTITLED /dev/disk3**
+
+USBメモリーを初期化
 ```
 Started erase on disk3
 Unmounting disk
@@ -22,27 +24,25 @@ Mounting disk
 Finished erase on disk3
 ```
 
-USBメモリーを初期化
-
 **diskutil unmountDisk /dev/disk3**
+
+USBメモリーをアンマウント
 ```
 Unmount of all volumes on disk3 was successful
 ```
 
-USBメモリーをアンマウント
-
 **sudo dd if=~/Documents/modules/Linux/CentOS-7-x86_64-Minimal-1804.iso of=/dev/disk3 bs=1m**
+
+USBメモリーに ISOイメージをコピー
 ```
 115968+0 records in
 115968+0 records out
 950009856 bytes transferred in 1174.534522 secs (808839 bytes/sec)
 ```
 
-USBメモリーに ISOイメージをコピー
-
 **diskutil eject /dev/disk3**
+
+USBメモリーをアンマウント
 ```
 Disk /dev/disk3 ejected
 ```
-
-USBメモリーをアンマウント
