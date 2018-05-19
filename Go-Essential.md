@@ -643,4 +643,37 @@
       fmt.Println(time.Now())
   }
   ```
-
+* 解析・フォーマット  
+次の値を使って解析・フォーマットする
+  * 年=2006, 月=01, 日=02 時=15, 分=04, 秒=05  
+  * 時差=-0700, タイムゾーン=MST
+  
+  ```golang
+  package main
+  
+  import(
+      "fmt"
+      "time"
+      "log"
+  )
+  
+  func main() {
+      var str string = "2010/03/12 09:15:30"
+      // 年: 2006, 月: 1, 日: 2, 曜日: MON
+      // 時: 15, 分: 4, 秒: 5
+      // 時差: -0700, タイムゾーン: MST
+      dateTime, err := time.Parse( "2006/01/02 15:04:05", str )
+      if err != nil {
+          log.Fatal( err )
+      }
+      fmt.Println( dateTime )
+  
+      fmt.Println( dateTime.Format( "01-02-2006 15:04" ))
+      fmt.Println( dateTime.Format( "2006年01月02日 15時04分05秒 MON -0700 MST" ))
+  
+      if dateTime, err = time.Parse( "2006/01/02 15:04:05.000 MST", "2010/03/12 09:15:30.357 JST" ); err != nil {
+          log.Fatal( err )
+      }
+      fmt.Println( dateTime.Format( "2006年01月02日 15時04分05.000秒 MON -0700 MST" ))
+  }
+  ```
