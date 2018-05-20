@@ -652,6 +652,34 @@ func main() {
   }
   ```
 
+# エラーハンドリング
+## エラー型判定
+```golang
+package main
+
+import (
+    "os"
+    "fmt"
+)
+
+func main() {
+    file, err := os.Open("hoge.txt")
+    if err != nil {
+        fmt.Printf( "%T\n", err )       // *os.PathError
+        fmt.Printf( "%v\n",   err )     // open hoge.txt: no such file or directory
+        switch v := err.(type) {
+        case *os.PathError:
+            fmt.Println( "Path error:", v )
+        default:
+            fmt.Println( "Unknown error:", v )
+        }
+        return
+    }
+
+    defer file.Close()
+}
+```
+
 # パッケージ
 * カレントディレクトリ以下のパッケージをインポートする  
 `import "./hoge"
