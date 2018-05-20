@@ -183,6 +183,12 @@ func judge( v interface{} ) {
     default:
         fmt.Printf( "unknown type: %v %T\n", x, v )
     }
+}
+
+func main() {
+    judge( 15 )
+    judge( "hello" )
+    judge( [3]int{ 1, 2, 3 })
 
     // interface{}型の変数に代入された値が、期待する型かどうかを判定する場合
     var v interface{} = 15
@@ -190,12 +196,6 @@ func judge( v interface{} ) {
     if ok {
         fmt.Println( "int value is ", v )
     }
-}
-
-func main() {
-    judge( 15 )
-    judge( "hello" )
-    judge( [3]int{ 1, 2, 3 })
 }
 ```
 
