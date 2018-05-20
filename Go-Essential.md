@@ -166,6 +166,39 @@
   }
   ```
 
+### Type Switches
+```golang
+package main
+
+import(
+    "fmt"
+)
+
+func judge( v interface{} ) {
+    switch x := v.(type) {
+    case int:
+        fmt.Printf( "int: %v, %v\n", x , v )
+    case string:
+        fmt.Printf( "string %q %v\n", x, v )
+    default:
+        fmt.Printf( "unknown type: %v %T\n", x, v )
+    }
+
+    // interface{}型の変数に代入された値が、期待する型かどうかを判定する場合
+    var v interface{} = 15
+    v, ok := v.( int )
+    if ok {
+        fmt.Println( "int value is ", v )
+    }
+}
+
+func main() {
+    judge( 15 )
+    judge( "hello" )
+    judge( [3]int{ 1, 2, 3 })
+}
+```
+
 # ポインター
 * 例  
   ```golang
