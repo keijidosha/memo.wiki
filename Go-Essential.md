@@ -680,6 +680,46 @@ func main() {
 }
 ```
 
+# Goroutines, channel
+```golang
+package main
+
+import (
+    "fmt"
+    "time"
+)
+
+func say(s string, id int, ch chan int) {
+    for i := 0; i < 5; i++ {
+        time.Sleep(100 * time.Millisecond)
+        fmt.Println(s)
+    }
+    ch <- id
+}
+
+func say2(s string, ch chan int) {
+    for i := 0; i < 5; i++ {
+        time.Sleep(100 * time.Millisecond)
+        fmt.Println(s)
+    }
+    close(ch)
+}
+
+func main() {
+    ch := make(chan int)
+    go say("world", 1, ch)  // Goroutines で実行
+    go say("hello", 2, ch)
+    fmt.Println(<-ch)       // ch から受信するまで待機
+    fmt.Println(<-ch)
+
+    ch2 := make(chan int)
+    go say2("ok", ch2)
+    for range ch2 {}        // ch2 がクローズされるまで待機
+    fmt.Println("exit")
+}
+```
+
+
 # パッケージ
 * カレントディレクトリ以下のパッケージをインポートする  
 `import "./hoge"
