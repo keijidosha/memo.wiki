@@ -714,6 +714,9 @@ func main() {
 
     ch2 := make(chan int)
     go say2("ok", ch2)
+    // for v := range ch2 { // channel を for でまわす普通の書き方
+    //     fmt.Println( v ) // 今回はクローズを待機するだけなので、「v :=」は不要
+    // }
     for range ch2 {}        // ch2 がクローズされるまで待機
     fmt.Println("exit")
 }
