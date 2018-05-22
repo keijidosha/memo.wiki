@@ -17,7 +17,7 @@ ss -uln  (UDP)
 * ESTABLISH なポート表示(netstat -en --tcp)  
 ss -tn  
 ss -tun  
-ss -tynp 
+ss -tunp  
 ss -tn state established  
 ss -tan | grep ESTAB  
 * nmcli系  
