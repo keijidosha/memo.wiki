@@ -15,7 +15,10 @@ ip neighbour, ip n (arp)
 ss -tln  (TCP)  
 ss -uln  (UDP)  
 * ESTABLISH なポート表示(netstat -en --tcp)  
-ss -ntup  
+ss -tn  
+ss -tun  
+ss -tynp 
+ss -tn state established  
 ss -tan | grep ESTAB  
 * nmcli系  
 デバイス一覧: nmcli d  
