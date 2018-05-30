@@ -53,6 +53,23 @@ loop を使う
   end
   ```
 
+## 色設定
+```
+skinparam sequence {
+    ArrowColor Blue
+    ParticipantBorderColor DarkBlue
+}
+```
+```
+skinparam sequence {
+    ArrowColor #000000
+    LifeLineBorderColor #000000
+    LifeLineBackgroundColor #1695a3
+    ParticipantBorderColor #000000
+    ParticipantFontColor #0000ff
+}
+```
+
 ## ノート
 * クラスの中央にノート貼り付け  
   `note over ClassHoge: xxx`
@@ -127,12 +144,6 @@ loop を使う
     ArrowColor Blue
     BackgroundColor LightYellow
     BorderColor DarkBlue
-  }
-  ```
-  ```
-  skinparam sequence {
-    ArrowColor Blue
-    ParticipantBorderColor DarkBlue
   }
   ```
 
