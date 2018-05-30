@@ -65,6 +65,8 @@ Table of Contents
 |下に行挿入|shift + enter|
 |上に行挿入|command + option + enter|
 |カーソル位置のと同じ単語を順次複数選択|control + G|
+|行複製|command + D|
+|行削除|command + delete|
 
 ### 検索系
 |動作|キー操作|
