@@ -45,6 +45,8 @@ Table of Contents
 |ビルド結果の表示を隠す|shift + escape|
 |クラス階層を表示|control + H|
 |プロジェクトに対して最近行った変更をリスト|option + shift + C|
+|最近開いたファイルの一覧を表示|Command + E|
+|最近編集したファイルの一覧を表示|Command + Shift + E|
 
 ### コード編集系
 |動作|キー操作|
