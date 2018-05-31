@@ -64,7 +64,7 @@ Table of Contents
 |行結合|control + shift + J|
 |下に行挿入|shift + enter|
 |上に行挿入|command + option + enter|
-|カーソル位置のと同じ単語を順次複数選択|control + G|
+|カーソル位置の単語を選択、さらに同じ単語を順次複数選択|control + G|
 |複数行カーソル|option + shift + マウスクリック|
 |カーソル位置と一致する単語をすべて選択|option + command + G|
 |行複製|command + D|
