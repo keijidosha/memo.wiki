@@ -26,6 +26,7 @@ export TMOUT=300
      UserKnownHostsFile=/dev/null
   ```
 
+## ポートフォワード
 ### ローカルポートフォワードでリスンするポートを別ホストからも接続できるよう、全NICにバインドしたい
 `ssh -g -L 22:anotherhost:54322 user@host`  
 -g パラメータを付ける  
@@ -38,6 +39,7 @@ export TMOUT=300
 リモートホストの /etc/ssh/sshd_config に次の行を追記  
 `GatewayPorts yes`
 
+## ファイル転送
 ### scpでコピーしたいが、1回の通信でコピー後にリネームまで行いたい
 ssh経由で標準入力からファイルに書き込み、リネームするコマンドを発行する
 ```
@@ -48,13 +50,15 @@ pv コマンドを挟むと、転送速度の調節(帯域制限)できる
 cat hoge.bin | pv -L 1m | ssh usr@192.168.1.1 'cat - > /tmp/hoge.tmp; mv /tmp/hoge.{tmp,bin}'
 ```
 
-### ssh-agent を使って、秘密鍵を追加
-```
-eval `ssh-agent`
-ssh-add <秘密鍵のパス>
-```
 ### scp でスペースを含むディレクトリに対してコピーする
 (例) vmware 仮想イメージをディレクトリごとコピーする場合
 ```
 scp -pr centos root@172.16.1.1":/var/lib/vmware/Virtual\ Machines/
+```
+
+## 認証
+### ssh-agent を使って、秘密鍵を追加
+```
+eval `ssh-agent`
+ssh-add <秘密鍵のパス>
 ```
