@@ -8,7 +8,18 @@ export TMOUT=300
 を指定すると、5分間操作がなかった時に自動ログアウトされます。
 
 ### ネットワークの問題(NATテーブルのタイムアウトなど)により、一定時間操作しないと切断されてしまう。
-    /etc/ssh/sshd_config に ClientAliveInterval 60 を指定する。(60秒間隔で keepalive パケットを送信する。)
+* サーバ側で設定する  
+/etc/ssh/sshd_config に指定する。(60秒間隔で keepalive パケットを送信する。)  
+  ```
+  ClientAliveInterval 60
+  ```
+* クライアント側で設定する  
+~/.ssh/config に指定する  
+  ```
+  Host hoge.example.com
+     ServerAliveInterval 60
+     ServerAliveCountMax 3
+  ```
 
 ### ホストに初めて接続すると時、ホストキーをチェックせず、known_hosts ファイルにも記録しない
     ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null 192.168.1.1
