@@ -20,6 +20,10 @@ export TMOUT=300
      ServerAliveInterval 60
      ServerAliveCountMax 3
   ```
+* コマンドラインで指定する   
+  ```
+  ssh -o ServerAliveInterval=60 host
+  ```
 
 ### ホストに初めて接続すると時、ホストキーをチェックせず、known_hosts ファイルにも記録しない
     ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null 192.168.1.1
