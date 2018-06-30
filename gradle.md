@@ -4,3 +4,9 @@ gradle run
 `gradle dependencies`  
 実行時の依存関係だけを表示  
 `gradle dependencies --configuration runtime`
+* コンパイル  
+`gradle compileKotlin`  
+`gradle compileJava`  
+`gradle compileTestKotlin`  
+`gradle compileTestJava`  
+
