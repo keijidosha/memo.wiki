@@ -10,3 +10,13 @@ gradle run
 `gradle compileTestKotlin`  
 `gradle compileTestJava`  
 
+
+***
+ディレクトリ構造
+```
+|-- build.gradle
++-- src
+      +-- main
+            +-- kotlin
+            +-- resources
+```
