@@ -1,3 +1,5 @@
+* タスク一覧表示  
+gradle tasks
 * 実行  
 gradle run
 * 依存関係表示  
