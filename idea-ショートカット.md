@@ -74,7 +74,8 @@ Table of Contents
 ### 検索系
 |動作|キー操作|
 |---|-------|
-|カーソル位置の文字列を検索|文字列を選択して command + F|
+|カーソル位置の文字列を検索(1)|文字列を選択して command + F|
+|カーソル位置の文字列を検索(2)|control + G, command + G/command + shift + G|
 |次を検索|command + G, またはカーソル下|
 |前を検索|command + shift + G, またはカーソル上|
 
