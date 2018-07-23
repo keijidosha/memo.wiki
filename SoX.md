@@ -4,7 +4,9 @@ soxi hoge.wav
 sox hoge1.wav hoge2.wav result.wav
 * Wavファイルを分割  
 (例) 3秒単位で分割  
-sox hoge.wav splited.wav trim 0 3 : newfile : restart
+`sox hoge.wav splited.wav trim 0 3 : newfile : restart`  
+(例) 最初の 3秒だけ切り出し(分割)  
+`sox hoge.wav splited.wav trim 0 3`
 * Wavファイルの形式を PCM に変換  
 sox  hoge.wav -t wav -b 16 hoge_pcm.wav
 * Wavファイルの形式を PCM から u-law に変換(8KHz, 8bit)  
