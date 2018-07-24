@@ -81,3 +81,8 @@ chmod 777 .recycle
 * コントロールパネル - ネットワーク - インターネットワークプロトコル(TCP/IP) - 詳細設定 - WINS タブで、  
 「NetBIOS over TCP/IP を有効にする」  
 に設定されているかどうかを確認。
+
+## MacOS High Sierra から Samba 共有フォルダにファイルをコピーすると、ファイルのパーミッションに force create mode が反映されない。
+smb.conf の [global] セクションに、次の設定を追記  
+`unix extensions = no`
+
