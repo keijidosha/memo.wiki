@@ -89,6 +89,20 @@ chmod 777 .recycle
 に設定されているかどうかを確認。
 
 ## MacOS High Sierra から Samba 共有フォルダにファイルをコピーすると、ファイルのパーミッションに force create mode が反映されない。
+グルーブとユーザが読めないファイルが作成される。
 smb.conf の [global] セクションに、次の設定を追記  
 `unix extensions = no`
 
+## Samba 3.x に対して High Sierra から同じ名前のファイルを 2回コピーできない。
+再現方法
+1. High Sierra から Samba 3.x の共有フォルダにファイルをコピー
+1. Samba 3.x が稼働するサーバ側で、コピーされたファイルを移動、または削除
+1. High Sierra から Samba 3.x の共有フォルダに同じ名前のファイルをコピー  
+「""という項目が存在するため、操作を完了できません。」というメッセージが表示される。
+
+※回避方法  
+smb.conf の [blobal] セクションに次の設定を追記  
+`max protocol = SMB2`
+
+Samba 3.x のデフォルト値は NT1  
+Samba 4.x では SMB3(設定項目名は **server max protocol** に変更)
