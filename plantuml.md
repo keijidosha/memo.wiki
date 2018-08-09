@@ -121,6 +121,8 @@ skinparam sequence {
       +list: List<String>
       -privateMethod(param: String): String
       +publicMethod(param: Int): Int
+      +{static} staticMethod(param: String): String
+      +{abstract} abstractMethod(param: String): String
   }
   ```
 
