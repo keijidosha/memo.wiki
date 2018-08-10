@@ -24,8 +24,9 @@
   
   Path path = Paths.get( "hoge.txt" );
   FileTime time = Files.getLastModifiedTime( path );
-  DateTimeFormatter df = DateTimeFormatter.ofPattern( "yyyy/MM/dd HH:mm:ss" );
   LocalDateTime ldt = LocalDateTime.ofInstant( time.toInstant(), ZoneId.systemDefault());
+
+  DateTimeFormatter df = DateTimeFormatter.ofPattern( "yyyy/MM/dd HH:mm:ss" );
   System.out.println( ldt.format( df ));
   ```
 * RFC1123形式の日付・時刻を解析して日本時間で表示する  
