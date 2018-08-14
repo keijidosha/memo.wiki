@@ -1,5 +1,5 @@
 
-* 最小構成  
+* 最小ソース  
   ```
   import org.jooby.*
 
