@@ -48,3 +48,15 @@
   ZonedDateTime から java.util.Date オブジェクトの変換は、ZonedDateTime#toInstant() と Date#from() を使う。
   Date dt = Date.from( jst.toInstant());
   ```
+
+* java.util.Date から java.time.LocalDateTime に変換する  
+  ```
+  import java.util.Date;
+  import java.time.LocalDateTime;
+  import java.time.ZoneId;
+  import java.time.format.DateTimeFormatter;
+  
+  Date now = new Date();
+  LocalDateTime now2 = LocalDateTime.ofInstant( now.toInstant(), ZoneId.of("Asia/Tokyo"));
+  System.out.println( now2.format( DateTimeFormatter.ofPattern( "yyyy/MM/dd HH:mm:ss.SSS")));
+  ```
