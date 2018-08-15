@@ -281,6 +281,10 @@ fun main(args: Array<String>) {
     hoge.greet("Tom")
     hoge = Hoge3
     hoge.greet("Mike")
+    hoge = Hoge4
+    hoge.greet("Jimmy")
+    hoge = Hoge4()
+    hoge.greet("Chris")
 }
 
 interface Hoge {
@@ -293,6 +297,13 @@ object Hoge2: Hoge {
 
 object Hoge3: Hoge {
     override fun greet(name: String) { println( "Welcome $name from Hoge3" )}
+}
+
+class Hoge4: Hoge {
+    companion object: Hoge {
+        override fun greet(name: String) { println( "Welcome $name from Hoge4" )}
+    }
+    override fun greet(name: String) { println( "Welcome $name from Hoge4.Instance" )}
 }
 ```
 
