@@ -57,6 +57,19 @@
   import java.time.format.DateTimeFormatter;
   
   Date now = new Date();
-  LocalDateTime now2 = LocalDateTime.ofInstant( now.toInstant(), ZoneId.of("Asia/Tokyo"));
+  LocalDateTime now2 = LocalDateTime.ofInstant( now.toInstant(), ZoneId.systemDefault());
   System.out.println( now2.format( DateTimeFormatter.ofPattern( "yyyy/MM/dd HH:mm:ss.SSS")));
   ```
+
+* java.time.LocalDateTime から java.util.Date に変換する  
+  ```
+  import java.util.Date;
+  import java.time.LocalDateTime;
+  import java.time.ZoneOffset;
+  import java.text.SimpleDateFormat;
+  
+  LocalDateTime now = LocalDateTime.now();
+  Date now2 = Date.from( now.toInstant( ZoneOffset.of( "+0900" )));
+  System.out.println( new SimpleDateFormat( "yyyy/MM/dd HH:mm:ss.SSS" ).format( now2 ));
+  ```
+
