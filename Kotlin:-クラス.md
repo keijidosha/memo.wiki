@@ -272,6 +272,28 @@ val klass: Hoge = Class.forName( "Hoge2" ).kotlin.objectInstance as? Hoge ?: Hog
 kotlin-reflect.jar が必要。  
 [https://stackoverflow.com/questions/47675033/how-do-i-use-kotlin-object-by-reflection](https://stackoverflow.com/questions/47675033/how-do-i-use-kotlin-object-by-reflection)
 
+#### シングルトン(object)で提供するメソッドをインターフェース化する
+```
+fun main(args: Array<String>) {
+    var hoge: Hoge = Hoge2
+    hoge.greet("Tom")
+    hoge = Hoge3
+    hoge.greet("Mike")
+}
+
+interface Hoge {
+    fun greet(name: String)
+}
+
+object Hoge2: Hoge {
+    override fun greet(name: String) { println( "Welcome $name from Hoge2" )}
+}
+
+object Hoge3: Hoge {
+    override fun greet(name: String) { println( "Welcome $name from Hoge3" )}
+}
+```
+
 #### スレッド処理
 * kotlin.concurrent.thread メソッドを使う  
   ```kotlin
