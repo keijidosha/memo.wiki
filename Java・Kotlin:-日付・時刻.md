@@ -73,3 +73,14 @@
   System.out.println( new SimpleDateFormat( "yyyy/MM/dd HH:mm:ss.SSS" ).format( now2 ));
   ```
 
+* java.time.ZonedDateTime から java.util.Date に変換する  
+  ```
+  import java.util.Date;
+  import java.time.ZonedDateTime;
+  import java.text.SimpleDateFormat;
+  
+  ZonedDateTime now = ZonedDateTime.now();
+  Date now2 = Date.from( now.toInstant());
+  System.out.println( new SimpleDateFormat( "yyyy/MM/dd HH:mm:ss.SSS" ).format( now2 ));
+  ```
+
