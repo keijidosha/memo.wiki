@@ -71,10 +71,12 @@ Table of Contents
 |行複製|command + D|
 |行削除|command + delete|
 |行移動|option + shift + ↑↓|
+|カーソル位置の単語を選択|control + G|
 
 ### 検索系
 |動作|キー操作|
 |---|-------|
+|カーソル位置の単語を選択|control + G|
 |カーソル位置の文字列を検索(1)|文字列を選択して command + F|
 |カーソル位置の文字列を検索(2)|control + G, command + G/command + shift + G|
 |次を検索|command + G, またはカーソル下|
