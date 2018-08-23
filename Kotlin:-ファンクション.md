@@ -56,3 +56,12 @@ fun <T> run( act1: () -> Any?, act2: () -> T ): T {
         "Hello,today is sunny day !".let(::afterComma).let(::toUpper).let(::println)
     }
     ```
+* その2  
+  ```
+  fun hoge(p: Map.Entry<String, Int>) = p.key.substring(p.value)
+
+  fun main( args: Array<String>) {
+      val map = mapOf("Hello" to 3, "Good morning" to 5, "Good evening" to 7)
+      map.map(::hoge).let(::println)
+  }
+  ```
