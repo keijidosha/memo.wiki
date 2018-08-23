@@ -39,3 +39,20 @@ fun <T> run( act1: () -> Any?, act2: () -> T ): T {
     val strings = listOf("a", "ab", "abc")
     println(strings.filter(oddLength)) // Prints "[a, abc]"
     ```
+* ファンクション参照を使って Unix パイプ的に処理を流してみる  
+    ```
+    fun afterComma(str: String): String {
+        val idx = str.indexOf(",")
+        if( idx >= 0) {
+            return str.substring(idx + 1)
+        } else {
+            return str
+        }
+    }
+
+    fun toUpper(str: String) = str.toUpperCase()
+
+    fun main( args: Array<String>) {
+        "Hello,today is sunny day !".let(::afterComma).let(::toUpper).let(::println)
+    }
+    ```
