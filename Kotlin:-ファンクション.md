@@ -14,6 +14,22 @@ fun <T> run( act1: () -> Any?, act2: () -> T ): T {
 }
 ```
 
+## SAM変換
+* Runnable を渡す  
+  ```
+  Executors.newSingleThreadExecutor().submit(
+      object: Runnable {
+          override fun run() {
+              println("Hello")
+          }
+      }
+  )
+  ```  
+  の代わりに  
+  ```
+  Executors.newSingleThreadExecutor().submit{ println( "Hello" ) }
+  ```
+
 ## ファンクション参照(Function Reference)
 
 * 引数が　1つ  
