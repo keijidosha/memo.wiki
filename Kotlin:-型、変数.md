@@ -19,7 +19,7 @@ nullable なプリミティブ型は、オブジエクトにボクシングさ�
 ただし、null が代入されないことが明らかな場合はプリミティブ型のままで扱われる。  
 (例) null が代入されることのない num と、代入される nullableNum  
 ```
-var num:           Int? = 0
+var num: Int? = 0
 var nullableNum: Int? = 1
 nullableNum = null
 ```
@@ -49,6 +49,14 @@ toInt() を使う
 ```
 val ii: Int = ll.toInt()
 ```
+
+## プロパティのオーバーライド
+* interface で定義された val プロパティを var でオーバーライドできる  
+  ```
+  interface Foo { val count: Int }                  // val でプロパティを定義
+  class Bar1( override val count: Int ) : Foo       // プライマリコンストラクタの引数としてオーバーライド
+  class Bar2 : Foo { override var count: Int = 0 }  // var でオーバーライド
+  ```
 
 ## 遅延初期化
 ### lazy: val(イミュータブルな)変数を遅延初期化する
