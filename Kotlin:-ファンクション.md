@@ -34,8 +34,13 @@ fun <T> run( act1: () -> Any?, act2: () -> T ): T {
 
 * 引数が　1つ  
   `listOf("a", "ab", "abc").map(String::length)`
-* 引数が 2つも OK  
-  `listOf(1,2,3,4,5).reduce(Int::plus)`
+* 引数が 2つの例  
+  `listOf(1,2,3,4,5).reduce(Int::plus)`  
+  これは  
+  `listOf(1,2,3,4,5).reduce { i, j -> i.plus(j) }`  
+  や  
+  `listOf(1,2,3,4,5).reduce { i, j -> i + j }`  
+  と同じ
 * Koltinドキュメントに記載されていた例
   * その1  
     ```
