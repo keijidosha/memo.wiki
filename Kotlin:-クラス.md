@@ -274,6 +274,17 @@ val klass: Hoge = Class.forName( "Hoge2" ).kotlin.objectInstance as? Hoge ?: Hog
 kotlin-reflect.jar が必要。  
 [https://stackoverflow.com/questions/47675033/how-do-i-use-kotlin-object-by-reflection](https://stackoverflow.com/questions/47675033/how-do-i-use-kotlin-object-by-reflection)
 
+#### companion object を拡張する
+```
+class MyClass {
+    companion object { } // will be called "Companion"
+}
+
+fun MyClass.Companion.foo() { ... }
+
+MyClass.foo()
+```
+
 #### シングルトン(object)で提供するメソッドをインターフェース化する
 ```
 fun main(args: Array<String>) {
