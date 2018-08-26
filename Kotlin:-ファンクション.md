@@ -30,7 +30,7 @@ fun <T> run( act1: () -> Any?, act2: () -> T ): T {
   Executors.newSingleThreadExecutor().submit{ println( "Hello" ) }
   ```
 
-## ファンクション参照(Function Reference)
+## Callable Reference
 
 * 引数が　1つ  
   `listOf("a", "ab", "abc").map(String::length)`
