@@ -150,6 +150,28 @@ fun main(args : Array<String>) {
 }
 ```
 
+isInitialized で初期化済みがどうか判定可能(1.2 から)  
+```
+class LateInit {
+    lateinit var fuga2 : String
+
+    fun run() {
+        if(::fuga2.isInitialized)
+            println( fuga2 )
+        else
+            println( "fuga2 not initizliaed" )
+    
+        fuga2 = "fuga2"
+        println( fuga2 )
+    }
+}
+
+fun main( args: Array<String> ) {
+    LateInit().run()
+}
+```
+
+
 内部では Delegates.notNull() が使われている?  
 jad で逆コンパイルすると、同じ Javaソースが生成された  
 同じではないという情報もあり([Kotlin : 'notNull delegate' vs 'lateinit'](https://qiita.com/Reyurnible/items/95660497a172a177f08f))  
