@@ -1,16 +1,29 @@
 ## 拡張プロパティ
-```kotlin
-val String.firstChar: Char
-    get() = elementAt(0)
-val String.moreThan3Char: Boolean
-    get() = length >= 3
-// 1行で書く
-val String.firstChar2: Char get() = elementAt(0)
-val String.moreThan3Char2: Boolean get() = length >= 3
-// 型推論で型は省略できる
-val String.firstChar2 get() = elementAt(0)
-val String.moreThan3Char2 get() = length >= 3
-```
+* 簡単な例  
+  ```kotlin
+  val String.firstChar: Char
+      get() = elementAt(0)
+  val String.moreThan3Char: Boolean
+      get() = length >= 3
+  // 1行で書く
+  val String.firstChar2: Char get() = elementAt(0)
+  val String.moreThan3Char2: Boolean get() = length >= 3
+  // 型推論で型は省略できる
+  val String.firstChar2 get() = elementAt(0)
+  val String.moreThan3Char2 get() = length >= 3
+  ```
+* 型が明確になっていれば、null に対しても拡張関数が呼ばれる  
+  ```kotlin
+  fun String?.greet() = if( this == null ) "You are null !" else "Welcome $this"
+  
+  fun main( args: Array<String> ) {
+      var tom = "Tom"
+      var mike: String? = null
+      
+      println( tom.greet())
+      println( mike.greet())
+  }
+  ```
 
 ## 拡張関数を動的に切り替えるサンプル
 ### 方法1
