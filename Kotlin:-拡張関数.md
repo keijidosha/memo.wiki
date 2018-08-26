@@ -1,10 +1,11 @@
 ## 拡張プロパティ
 ```kotlin
 val String.firstChar: Char
-    get() = charAt(0)
+    get() = elementAt(0)
 val String.moreThan3Char: Boolean
     get() = length >= 3
 // 1行で書く
+val String.firstChar2: Char; get() = elementAt(0)
 val String.moreThan3Char2: Boolean; get() = length >= 3
 ```
 
