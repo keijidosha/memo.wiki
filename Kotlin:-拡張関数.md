@@ -4,6 +4,8 @@ val String.firstChar: Char
     get() = charAt(0)
 val String.moreThan3Char: Boolean
     get() = length >= 3
+// 1行で書く
+val String.moreThan3Char2: Boolean; get() = length >= 3
 ```
 
 ## 拡張関数を動的に切り替えるサンプル
