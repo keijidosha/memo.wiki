@@ -7,7 +7,7 @@ val String.moreThan3Char: Boolean
 // 1行で書く
 val String.firstChar2: Char get() = elementAt(0)
 val String.moreThan3Char2: Boolean get() = length >= 3
-// 方推論で型は省略できる
+// 型推論で型は省略できる
 val String.firstChar2 get() = elementAt(0)
 val String.moreThan3Char2 get() = length >= 3
 ```
