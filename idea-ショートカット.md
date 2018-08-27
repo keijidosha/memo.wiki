@@ -52,6 +52,8 @@ Table of Contents
 ### コード編集系
 |動作|キー操作|
 |---|-------|
+|行コメント|command + /|
+|ブロックコメント|command + option + /|
 |入力しながら一致するメソッドやフィールドをリスト|command + option + O|
 |importを最適化|control + option + O|
 |自動インデント|control + option + I|
