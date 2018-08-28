@@ -832,3 +832,6 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 
 #### CompleteDeffered を使いまわして再利用する
 #### Channel に xxx を渡し、処理が終わると xxx が走る
+
+
+(参考) [実例によるkotlinx.coroutinesの手引き](https://github.com/pljp/kotlinx.coroutines/blob/japanese_translation/coroutines-guide.md)
