@@ -1,4 +1,4 @@
-* 整数をカンマ区切りでフォーマトする  
+* 整数をカンマ区切りでフォーマットする  
   * String#format() を使う  
 `System.out.prinln( String.format( "%,d", 123456 ));`
   * DecimalFormat を使う  
