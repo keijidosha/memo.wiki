@@ -31,6 +31,7 @@ Table of Contents
    * [Channel(actor) に CompleteDeffered を渡し、結果を受け取るまで待機する](#channelactor-に-completedeffered-を渡し結果を受け取るまで待機する)
    * [CompleteDeffered を使いまわして再利用する](#completedeffered-を使いまわして再利用する)
    * [Channel に xxx を渡し、処理が終わると xxx が走る](#channel-に-xxx-を渡し処理が終わると-xxx-が走る)
+   * [Coroutines を使ってテキストファイルを非同期読み込みする](#coroutines-を使ってテキストファイルを非同期読み込みする)
 
 ### launch
 ```kotlin
@@ -832,6 +833,55 @@ fun main( args: Array<String> ) = runBlocking<Unit> {
 
 #### CompleteDeffered を使いまわして再利用する
 #### Channel に xxx を渡し、処理が終わると xxx が走る
+#### Coroutines を使ってテキストファイルを非同期読み込みする
+```
+import java.nio.*
+import java.nio.channels.*
+import java.nio.charset.*
+import java.nio.file.*
+import kotlinx.coroutines.experimental.runBlocking
+import kotlinx.coroutines.experimental.launch
+import kotlinx.coroutines.experimental.delay
+import kotlinx.coroutines.experimental.yield
+import kotlinx.coroutines.experimental.nio.*
 
+fun main( args: Array<String> ) = runBlocking<Unit> {
+    val bufSize = 1024
+    if( args.size == 0 ) {
+        println( "usage: kotlin FileRead3Kt <input file>" )
+        System.exit( 1 )
+    }
+    val filePath = args[0]
+    val buf = ByteBuffer.allocate( bufSize )
+    val cbuf = CharBuffer.allocate( bufSize )
+    val decoder = StandardCharsets.UTF_8.newDecoder()
+    val sb = StringBuffer()
+    var readed = 0L
+    val job = launch{
+        AsynchronousFileChannel.open( Paths.get( filePath )).use { ch ->
+            while( true ) {
+                yield()
+                val len = ch.aRead( buf, readed )
+                if( len >= 0 ) {
+                    buf.flip()
+                    val ret = decoder.decode( buf, cbuf, false )
+                    cbuf.flip()
+                    // println( cbuf )
+                    sb.append( cbuf )
+                    buf.compact()
+                    readed += len
+                } else {
+                    break
+                }
+            }
+        }
+
+    }
+
+    println( sb )
+
+    job.join()
+}
+```
 
 (参考) [実例によるkotlinx.coroutinesの手引き](https://github.com/pljp/kotlinx.coroutines/blob/japanese_translation/coroutines-guide.md)
