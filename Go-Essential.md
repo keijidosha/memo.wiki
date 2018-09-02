@@ -273,6 +273,9 @@ func main() {
       fmt.Println(primes)      // [2 3 5 7 11 13]
   }
   ```
+* 配列サイズ取得  
+`len(配列)`
+
 
 ## Slice
 [] の中に要素数を指定すると Array、指定しないと Slice になる。
