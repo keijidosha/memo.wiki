@@ -266,6 +266,8 @@ func main() {
       fmt.Println(a)           // [Hello World]
   
       primes := [6]int{2, 3, 5, 7, 11, 13}
+      // 配列のサイズをコンパイラにチェックさせる
+      // primes := [...]int{2, 3, 5, 7, 11, 13}
       fmt.Println(primes)      // [2 3 5 7 11 13]
   }
   ```
