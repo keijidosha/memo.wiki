@@ -14,6 +14,10 @@
   }
   fmt.Println(num)
   ```
+* 数値から文字列に変換  
+  ```go
+  fmt.Println(strconv.Itoa(123))
+  ```
 * 文字列置換  
   ```go
   str := "Hello Mike !"
