@@ -6,13 +6,15 @@
 * 数値変換  
   ```go
   import "strconv"
-  import "fmt
+  import "fmt"
 
-  num, err := strconv.Atoi("123")
-  if err != nil {
-      log.Fatal(err)
+  func main() {
+      num, err := strconv.Atoi("123")
+      if err != nil {
+          log.Fatal(err)
+      }
+      fmt.Println(num)
   }
-  fmt.Println(num)
   ```
 * 数値から文字列に変換  
   ```go
