@@ -3,6 +3,12 @@
 `go run hello.go`
 * コンパイル  
 `go build hello.go`
+  * Linux 64bit用にコンパイル  
+    `GOOS=linux GOARCH=amd64 go build hello.go`
+  * Windows 32bit用にコンパイル  
+    `GOOS=windows GOARCH=386 go build hello.go`
+  * MacOS 64bit用にコンパイル  
+    `GOOS= darwin GOARCH=amd64 go build hello.go`
 * 依存ライブラリダウンロード  
 `go get xxx.org/x/xxx`  
 ~/go/ 配下にソースとバイナリがダウンロードされる。
