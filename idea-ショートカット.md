@@ -11,10 +11,11 @@ Table of Contents
 ### 移動系
 |動作|キー操作|
 |---|-------|
+|指定した行番号にジャンプ|command + L|
 |対括弧にジャンプ|control + M|
 |コードブロックの開始位置にジャンプ|command + option + [|
 |コードブロックの終了位置にジャンプ|command + option + ]|
-|定義にジャンプ|command + B|
+|クラスやメソッド、変数の定義にジャンプ|command + B|
 |次の定義/前の定義に移動|control + ↓/control + ↑|
 |最後の編集位置に移動|command + shift + backspace|
 
