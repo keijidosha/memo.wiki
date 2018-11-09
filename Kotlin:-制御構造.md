@@ -1,3 +1,13 @@
+Table of Contents
+=================
+* [ループ](#ループ)
+  * [for](#for)
+  * [while](#while)
+  * [break, continue](#break-continue)
+* [when](#when)
+* [try/catch](#trycatch)
+* [その他](#その他)
+
 ## ループ
 * ループ文(while, for)や if 文に代入文は書けない  
 (例)  
