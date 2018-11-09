@@ -118,3 +118,195 @@ fun getLastModified( url: String ): Date {
   「while( retryCount < 10 )」と書くとコンパイルエラーになる  
   while ループの中で break しない  
   while ループから抜けるようなコードを書くとコンパイルエラーになる  
+
+# break, continue
+* forEach はループではなくラムダ式なので、continue や break は使えない  
+  ```kotlin
+  fun test {
+      val list = listOf( 1, 2, 3 )
+      // forEach の中で continue はコンパイルエラー
+      list.forEach{
+          if( it == 2 ) continue
+          println( it )
+      }
+  
+      // forEach の中で break もコンパイルエラー
+      list.forEach{
+          if( it == 2 ) break
+          println( it )
+      }
+  
+      // forEach の中で return@forEach を使うと直近の forEach に対する cotinue として使える
+      list.forEach{
+          if( it == 2 ) return@forEach
+          println( it )
+      }
+  
+      // for ループだと continue は問題なく使える
+      for( ii in list ) {
+          if( ii == 2 ) continue
+          println( ii )
+      }
+  
+      // for ループだと break も問題なく使える
+      for( ii in list ) {
+          if( ii == 2 ) break
+          println( ii )
+      }
+  
+      // forEach の中でラベル(@forEach)なしで return を指定すると、このメソッドを抜ける
+      list.forEach{
+          if( it == 2 ) return
+          println( it )
+      }
+  }
+  ```
+* forEach 内で return すると、外側のメソッドを抜ける  
+結果: 1, 3, 5  
+  ```kotlin
+  fun normalReturn()
+  {
+      val lst = listOf(1,2,3,4,5)
+      lst.forEach{ ii->
+          lst.forEach{ jj->
+              if( jj % 2 == 0 ) return
+              println( "${ii} : ${jj}" )
+          }
+      }
+  }
+  ```
+* return @<関数名> でラムダ式を抜け、ブロックの先頭に戻る  
+  ```kotlin
+  fun labelReturn1()
+  {
+      val lst = listOf(1,2,3,4,5)
+      lst.forEach{
+          if( it % 2 == 0 ) return@forEach
+          println( it )
+      }
+  
+      println("-- labelReturn1 end")
+  }
+  ```
+* return@<ラベル>でラムダ式を抜け、指定されたブロックの先頭に戻る  
+  ```kotlin
+  fun labelReturn2()
+  {
+      val lst = listOf(1,2,3,4,5)
+      lst.forEach loop1@ { ii->
+          lst.forEach loop2@ { jj->
+              if( jj % 2 == 0 ) return@loop2
+              println( "${ii} : ${jj}" )
+          }
+      }
+  }
+  ```
+* 指定された外側のブロックに戻る  
+  ```kotlin
+  fun labelReturn3()
+  {
+      val lst = listOf(1,2,3,4,5)
+      lst.forEach loop1@ { ii->
+          lst.forEach loop2@ { jj->
+              if( jj % 2 == 0 ) return@loop1
+              println( "${ii} : ${jj}" )
+          }
+      }
+  }
+  ```
+* ラベルを使わず、無名関数を使っても同じことができる  
+  ```kotlin
+  fun labelReturn4(lst: List<Int>)
+  {
+      val lst = listOf(1,2,3,4,5)
+      lst.forEach{ ii->
+          lst.forEach( fun(jj: Int) {
+              if( jj % 2 == 0 ) return
+              println( "${ii} : ${jj}" )
+          })
+      }
+  }
+
+  fun labelReturn5(lst: List<Int>)
+  {
+      val lst = listOf(1,2,3,4,5)
+      lst.forEach( fun(ii: Int) {
+          lst.forEach{ jj->
+              if( jj % 2 == 0 ) return
+              println( "${ii} : ${jj}" )
+          }
+      })
+  }
+  ```
+* ラムダ式の中で break したい場合 run で囲んで return するという方法がある  
+  ```kotlin
+  run brk@ {
+      Files.newDirectoryStream(Paths.get("/tmp"),"*.txt").use(){
+          it.forEach{ path ->
+              println(path)
+              return@brk
+          }
+      }
+  }
+  ```
+  /tmp ディレクトリで最初に見つかったファイル名だけが表示される
+
+# when
+* when で変数の型を or 判定する場合、when に引数がある場合は ,(カンマ)で区切り、when に引数を指定せず when 内の構文で条件判断する場合は || で区切る。  
+  ```kotlin
+  fun main(args: Array<String>)
+  {
+      val hoge1 = "hoge"
+      val hoge2 = 1
+  
+      sub(hoge1, hoge2)
+  }
+
+  fun sub(obj1: Any, obj2: Any)
+  {
+      when(obj1)
+      {
+          is String, is Int -> println("String/Int")
+          else -> println("other")
+      }
+  
+      when
+      {
+          obj2 is String || obj2 is Int -> println("String/Int")
+          else -> println("other")
+      }
+  }
+  ```
+
+# try/catch
+* try/catch 構造から値を返すこともできる  
+  ```kotlin
+  import java.net.*
+
+  fun main( args: Array<String> ) {
+      val str: String = try {
+          URL("http://www.hoge.org/").readText()    // HTTPサーバから受信した文字列を返す
+      } catch( ex: ConnectException) {
+          ex.printStackTrace()
+          return    // ConnectionTimeout が発生したら、処理を抜ける(str に文字列はセットされない)
+         // return しておかないと、コンパイルエラーが出る(Unit を String に代入できない。Unit は printStackTrace() の戻り値)
+         // それ以外の例外が発生した場合は、処理が中断される
+      }
+  
+      println( str )
+  }
+  ```
+
+# その他
+* 自動的にクローズ  
+(例) ファイルを読み込み終えたらクローズ  
+  ```kotlin
+  BufferedReader( FileReader( "hoge.txt" )).use { reader ->
+      var line = reader.readLine()
+      while( line != null ) {
+          println(line)
+          line = reader.readLine()
+      }
+  }
+  ```
+  「reader ->」を省略して it を使ってもよい
