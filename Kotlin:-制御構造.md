@@ -3,8 +3,10 @@ Table of Contents
 * [ループ](#ループ)
   * [for](#for)
   * [while](#while)
-  * [break, continue](#break-continue)
-* [when](#when)
+* [break, continue](#break-continue)
+   * [forEach](#foreach)
+   * [when](#when)
+* [when](#when-1)
 * [try/catch](#trycatch)
 * [その他](#その他)
 
