@@ -130,6 +130,7 @@ fun getLastModified( url: String ): Date {
   while ループから抜けるようなコードを書くとコンパイルエラーになる  
 
 # break, continue
+## forEach
 * forEach はループではなくラムダ式なので、continue や break は使えない  
   ```kotlin
   fun test {
@@ -260,6 +261,27 @@ fun getLastModified( url: String ): Date {
   }
   ```
   /tmp ディレクトリで最初に見つかったファイル名だけが表示される
+## when
+* when の中では break, continue のままでは使えない  
+そこでラベルを付ける  
+  ```kotlin
+  fun main(args: Array<String>) {
+      var cnt = 0
+  
+      exit@ while(true) {
+          cnt = cnt + 1
+          when(cnt) {
+              3 -> { continue@exit }  // while ループの先頭に戻る
+              5 -> { break@exit }     // while ループを抜ける
+          }
+  
+          println( cnt )
+          Thread.sleep(1000)
+      }
+      println( "exit at $cnt" )
+  }
+  ```
+
 
 # when
 * when で変数の型を or 判定する場合、when に引数がある場合は ,(カンマ)で区切り、when に引数を指定せず when 内の構文で条件判断する場合は || で区切る。  
