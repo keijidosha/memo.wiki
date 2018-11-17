@@ -197,6 +197,16 @@ Table of Contents
       default:
           fmt.Println("Good evening.")
       }
+
+      message := "hoge"
+      switch {
+      case len(message) == 4:
+          fmt.Println("Message length is 4.")
+      case message == "hoge":
+          fmt.Println("Message is hoge.")
+      default:
+          fmt.Println("Other message.")
+      }
   }
   ```
 
