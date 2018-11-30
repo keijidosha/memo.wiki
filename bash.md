@@ -65,6 +65,11 @@ printf '0x%x\n' 255
 * 16進数 => 10進数  
 printf '%d\n' 0xff
 
+## 空行を削除
+* grep -v '^$'
+* sed '/^$/d'
+* grep .
+
 ## 文字列置換
 
 * ${parameter#word}      先頭から前方最短一致した位置まで取り除きます
