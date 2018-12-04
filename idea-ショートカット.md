@@ -73,7 +73,8 @@ Table of Contents
 |カーソル位置と一致する単語をすべて選択|option + command + G|
 |行複製|command + D|
 |行削除|command + delete|
-|行移動|option + shift + ↑↓|
+|行移動(インデント補正なし)|option + shift + ↑↓|
+|行移動(インデント補正付き)|command + shift + ↑↓|
 |カーソル位置の単語を選択|control + G|
 
 ### 検索系
