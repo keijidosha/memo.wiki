@@ -5,6 +5,12 @@
 * 明示的に設定されていない項目についてもデフォルト値を表示する  
 `testparm -v`
 
+## Samba共有フォルダへのコピーを速度制限する
+次の行を smb.conf に追記
+```
+max xmit = 2048
+```
+
 ## OpenLDAP で認証を行う場合の設定
 /etc/samba/smb.conf
 
