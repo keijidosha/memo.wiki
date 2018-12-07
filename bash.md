@@ -12,6 +12,7 @@ Table of Contents
       * [bc を使う](#bc-を使う)
    * [16進数 ⇔ 10進数計算する](#16進数--10進数計算する)
 * [文字列置換](#文字列置換)
+* [正規表現](#正規表現)
 * [ループ](#ループ)
 * [その他](#その他)
       * [shell script samples](#shell-script-samples)
@@ -78,6 +79,28 @@ printf '%d\n' 0xff
 * ${parameter%%word}  末尾から後方最長一致した位置まで取り除きます
 * ${parameter/before/after}  最初に一致した文字列を置換します
 * ${parameter//before/after}  一致した文字列をすべて置換します
+
+## 正規表現
+正規表現文字列をダブルクォートで囲むことはできない  
+\s のような文字クラスは使えない  
+```bash
+VAR="ABC123"
+if [[ $VAR =~ ^([A-z]+)([0-9]+)$ ]]; then
+  echo ${BASH_REMATCH[1]}
+  echo ${BASH_REMATCH[2]}
+fi
+```
+
+スペースを含む場合は、正規表現文字列を変数にセットしてマッチング処理ができる  
+タブ文字を入力する場合は control + V, control + I で入力  
+```bash
+VAR="ABC 123"
+REG="^([A-z]+)[ ]*([0-9]+)$"
+if [[ $VAR =~ $REG ]]; then
+  echo ${BASH_REMATCH[1]}
+  echo ${BASH_REMATCH[2]}
+fi
+```
 
 ## ループ
 10 回繰り返す
