@@ -1,5 +1,7 @@
 * 受信した内容をファイルに保存  
 curl http://hostname/hoge.txt -o hoge.txt
+* 受信した内容をリモートと同じ名前でファイルに保存  
+curl -O http://hostname/hoge.txt
 * POSTパラメータ送信  
 curl -X POST http://192.168.1.1/update --data 'hoge=fuga&foo=bar'
 * SSL接続時に証明書チェックをしない  
