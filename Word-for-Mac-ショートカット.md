@@ -26,4 +26,8 @@
 |次のスペルミスまたは文法エラーを検索する。 ([自動スペル チェック] チェック ボックス ([Word] - [環境設定] - [スペル チェックと文章校正]) がオンの場合)|Option + F7|
 |選んだテキストについてインターネットで検索する|Command + shift + + L|
 
-[引用元](https://support.office.com/ja-jp/article/word-for-mac-%E3%81%AE%E3%82%AD%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89-%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88-3256d48a-7967-475d-be81-a6e3e1284b25)
+[引用元:Word for Mac のキーボード ショートカット](https://support.office.com/ja-jp/article/word-for-mac-%E3%81%AE%E3%82%AD%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89-%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88-3256d48a-7967-475d-be81-a6e3e1284b25)
+
+<a href="https://support.office.com/ja-jp/article/word-for-mac-%E3%81%AE%E3%82%AD%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89-%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%AB%E3%83%83%E3%83%88-3256d48a-7967-475d-be81-a6e3e1284b25" target="_blank">引用元:Word for Mac のキーボード ショートカット</a>
+
+<a href="http://micchan.com" target="_blank">Micchan Lab</a>
