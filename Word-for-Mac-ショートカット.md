@@ -1,3 +1,9 @@
+&lt;script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.0/jquery.min.js"&gt;&lt;/script&gt;
+        &lt;script type="text/javascript"&gt;
+        $(function () {
+            $("a[href^='http']:not([href*='" + location.hostname + "'])").attr('target', '_blank');
+        });
+        &lt;/script&gt;
 
 |操作内容|キー|
 |----|----|
