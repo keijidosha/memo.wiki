@@ -25,3 +25,8 @@
 `asciidoctor -d book -o hoge.html -n hoge.adoc`
 * PDF に変換  
 `sh asciidoctor-pdf -r asciidoctor-pdf-cjk hoge.adoc -o hoge.pdf`
+
+## 環境構築
+* `gem install asciidoctor`
+* `gem install --pre asciidoctor-pdf`
+* `gem install asciidoctor-pdf-cjk`
