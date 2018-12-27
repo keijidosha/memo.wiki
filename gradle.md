@@ -13,7 +13,8 @@ gradle run
 `gradle compileJava`  
 `gradle compileTestKotlin`  
 `gradle compileTestJava`  
-
+* JARファイル作成  
+`gradle build`
 
 ***
 ディレクトリ構造
