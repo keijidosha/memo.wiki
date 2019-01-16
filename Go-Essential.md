@@ -38,13 +38,15 @@ Table of Contents
   * CGO を有効にしてコンパイル
     * Linux 64bit用
       1. `brew install FiloSottile/musl-cross/musl-cross`
-      1. `GOOS=linux GOARCH=amd64 CGO_ENABLED=1 CC=/usr/local/bin/x86_64-linux-musl-cc go build -a -v -o hoge_linux hoge.go`
       1. 依存ライブラリを Linux にアップロードしてシンボリックリンク作成  
          `scp -p /usr/local/Cellar/musl-cross/0.9.7_1/libexec/x86_64-linux-musl/lib/libc.so root@192.168.1.1:/usr/local/src/`
          `ln -s /usr/local/lib64/ld-musl-x86_64.so /lib/ld-musl-x86_64.so.1`
+      1. コンパイル  
+         `GOOS=linux GOARCH=amd64 CGO_ENABLED=1 CC=/usr/local/bin/x86_64-linux-musl-cc go build -a -v -o hoge_linux hoge.go`
     * Windows用
       1. `brew install mingw-w64`
-      1. `GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc CGO_ENABLED=1 go build -a -v insert.go`
+      1. コンパイル
+         `GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc CGO_ENABLED=1 go build -a -v insert.go`
 * 依存ライブラリダウンロード  
 `go get xxx.org/x/xxx`  
 ~/go/ 配下にソースとバイナリがダウンロードされる。
