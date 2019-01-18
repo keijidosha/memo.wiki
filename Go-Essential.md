@@ -39,11 +39,15 @@ Table of Contents
     * Linux 64bit用
       1. インストール  
          `brew install FiloSottile/musl-cross/musl-cross`
-      1. 実行時依存ライブラリを Linux にアップロードしてシンボリックリンク作成  
-         `scp -p /usr/local/Cellar/musl-cross/0.9.7_1/libexec/x86_64-linux-musl/lib/libc.so root@192.168.1.1:/usr/local/lib64/ld-musl-x86_64.so`  
-         `ln -s /usr/local/lib64/ld-musl-x86_64.so /lib/ld-musl-x86_64.so.1`  
       1. コンパイル  
-         `GOOS=linux GOARCH=amd64 CGO_ENABLED=1 CC=/usr/local/bin/x86_64-linux-musl-cc go build -a -v -o hoge_linux hoge.go`
+         * muslをスタティックリンクしてコンパイル(オススメ)  
+           `GOOS=linux GOARCH=amd64 CGO_ENABLED=1 CC=/usr/local/bin/x86_64-linux-musl-cc go build --ldflags '-linkmode external -extldflags "-static"' -a -v -o hoge_linux hoge.go`
+         * muslをダイナミックリンクしてコンパイル  
+           1. 実行時依存ライブラリを Linux にアップロードしてシンボリックリンク作成  
+              `scp -p /usr/local/Cellar/musl-cross/0.9.7_1/libexec/x86_64-linux-musl/lib/libc.so root@192.168.1.1:/usr/local/lib64/ld-musl-x86_64.so`  
+              `ln -s /usr/local/lib64/ld-musl-x86_64.so /lib/ld-musl-x86_64.so.1`  
+           1. コンパイル  
+              `GOOS=linux GOARCH=amd64 CGO_ENABLED=1 CC=/usr/local/bin/x86_64-linux-musl-cc go build -a -v -o hoge_linux hoge.go`
     * Windows用
       1. インストール  
          `brew install mingw-w64`  
