@@ -7,6 +7,8 @@ ip a s enp1s0
 ip link, ip l  
 * ルーティングテーブル表示(netstat -rn)  
 ip route, ip r  
+* デフォルトゲートウェイをルーティングテーブルに追加  
+ip route add default via 192.168.1.254  
 * デフォルトゲートウェイのルーティング削除  
 ip route del default, ip r del default
 * ネットワークデバイスごとの送受信バイト/パケット数など一覧  
