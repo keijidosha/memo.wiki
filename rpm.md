@@ -19,8 +19,8 @@ RPM ファイルに含まれているファイルの一覧を表示する場合�
 `rpm -qR <パッケージ名>`  
 `rpm -qRp <RPMファイル名>`
 * ある RPM パッケージが依存するパッケージを表示  
-(例) bash が依存するパッケージを表示  
-`rpm -q --requires bash | cut -d ' ' -f 1 | xargs rpm -q --whatprovides`  
+(例) bash が依存するパッケージを簡潔に表示  
+`rpm -q --requires bash | cut -d ' ' -f 1 | xargs rpm -q --whatprovides | sort | uniq`  
 * ある RPM パッケージが依存するパッケージをファイルと対応付けて表示  
 (例) bash が依存するパッケージを表示  
 `rpm -q --requires bash | while read line; do echo -n "$line:  "; echo $line | cut -d ' ' -f 1 | xargs rpm -q --whatprovides; done`  
