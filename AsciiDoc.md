@@ -13,6 +13,7 @@
   :lang: ja
   :doctype: book
   ```
+  sectnums を付けて PDF 化すると、各章のタイトルに「Chapter」と文字列が付与される。そこでパラメータ指定のない chapter-label を追加することで「Chapter」消去する。
 * テーブル  
   ```
   .テーブルタイトル
