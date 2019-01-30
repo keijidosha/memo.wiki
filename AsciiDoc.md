@@ -5,6 +5,7 @@
   :toc:
   :toclevels: 2
   :sectnums:
+  :chapter-label:
   :imagesdir: images/
   :author: Hoge
   :revnumber: 1.0
