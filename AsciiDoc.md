@@ -4,6 +4,7 @@
   ```
   :toc:
   :toclevels: 2
+  :toc-title: Table of Contents
   :sectnums:
   :chapter-label:
   :imagesdir: images/
