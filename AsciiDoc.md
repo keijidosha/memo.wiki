@@ -6,6 +6,11 @@
   :toclevels: 2
   :sectnums:
   :imagesdir: images/
+  :author: Hoge
+  :revnumber: 1.0
+  :revdate: 2018/01/01
+  :lang: ja
+  :doctype: book
   ```
 * テーブル  
   ```
