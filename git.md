@@ -1,3 +1,19 @@
+## サーバでGitリポジトリ作成
+### サーバ側
+* リポジトリ用ディレクトリを作成  
+`mkdir -p ~/git/repos/hogeproject`  
+`cd ~/git/repos/hogeproject`
+* リポジトリ用に初期化  
+`git --bare init --shared`
+* Mac の共有設定で、リモートログインを有効にする  
+
+### クライアント側
+* SourceTree の "新規リポジトリ" で "URLからクローン" を選択する。  
+SourceTree から接続する時に指定するURL  
+`ssh://user@127.0.0.1/Users/hoge/git/repos/hogeproject`
+
+あとは接続時に指定したローカルディレクトリにファイルを置いていって、コミット、プッシュする
+
 ## 削除
 * ファイル削除  
   ```
