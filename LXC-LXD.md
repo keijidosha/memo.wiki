@@ -3,13 +3,15 @@
 * コンテナの情報を表示  
 `lxc info <コンテナ名>`
 * CentOS7 のコンテナを作成  
-`lxc launch images:centos/7/amd64 centos7-1`  
+`lxc launch images:centos/7/amd64 <コンテナ名>`  
 使用可能なイメージの一覧  
 https://us.images.linuxcontainers.org/
 * コンテナを開始  
 `lxc start <コンテナ名>`
 * コンテナを終了  
 `lxc stop <コンテナ名>`
+* コンテナを削除  
+`lxc delete <コンテナ名>`
 * コンテナに bash で接続  
 `lxc exec <コンテナ名> bash`
 * ホストからコンテナにファイルコピー  
