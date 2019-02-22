@@ -1,8 +1,25 @@
 * コンテナの一覧と状態を表示  
 `lxc list`
+* コンテナの情報を表示  
+`lxc info <コンテナ名>`
+* CentOS7 のコンテナを作成  
+`lxc launch images:centos/7/amd64 centos7-1`  
+使用可能なイメージの一覧  
+https://us.images.linuxcontainers.org/
 * コンテナを開始  
 `lxc start <コンテナ名>`
 * コンテナを終了  
 `lxc stop <コンテナ名>`
 * コンテナに bash で接続  
 `lxc exec <コンテナ名> bash`
+* ホストからコンテナにファイルコピー  
+`lxc file push /src/hoge.txt <コンテナ名>/dest/`
+* ホストからコンテナにディレクトリコピー  
+`lxc file push -r /src <コンテナ名>/dest/`
+* コンテナのスナップショットをとる  
+`lxc snapshot <コンテナ名> <スナップショット名>`
+* コンテナにスナップショットを復元する  
+`lxc restore <コンテナ名> <スナップショット名>`
+* スナップショットを削除する  
+`lxc delete <スナップショット名>`
+
