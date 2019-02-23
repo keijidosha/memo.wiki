@@ -4,7 +4,9 @@
 `sudo apt update`  
 `sudo apt upgrade`
 * ログインユーザを lxd グループに追加  
-`sudo gpasswd -a $USER lxd`
+`sudo gpasswd -a $USER lxd`  
+確認  
+`getent group lxd`
 
 ## 実行
 
