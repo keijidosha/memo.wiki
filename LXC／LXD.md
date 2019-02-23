@@ -58,7 +58,7 @@ https://us.images.linuxcontainers.org/
 * lxd のバージョンを表示  
 `lxd --version`
 
-## LAN から DHCP で IPアドレスを取得し、LAN から接続できるようにする
+## (調査中)LAN から DHCP で IPアドレスを取得し、LAN から接続できるようにする
 ### CentOS7のコンテナ
 * ホストで実行  
 `lxc config device add <コンテナ名> eth1 nic name=eth1 nictype=macvlan parent=enp0s3`
