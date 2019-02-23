@@ -1,3 +1,13 @@
+## 準備
+
+* パッケージを最新に更新  
+`sudo apt update`  
+`sudo apt upgrade`
+* ログインユーザを lxd グループに追加  
+`sudo gpasswd -a $USER lxd`
+
+## 実行
+
 * コンテナの一覧と状態を表示  
 `lxc list`
 * コンテナの情報を表示  
