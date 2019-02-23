@@ -13,7 +13,9 @@
 * 初期設定  
 `lxd init`
 * リモートの一覧を表示  
-`lxd remote list`
+`lxc remote list`
+* リモートで公開しているイメージの一覧を表示  
+`lxc image alias list images:`
 
 ## 実行
 
