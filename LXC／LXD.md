@@ -18,8 +18,12 @@
 `lxc image alias list images:`
 * ローカルにダウンロードずみのイメージ一覧を表示  
 `lxc image list`
+* デフォルトプロファイルの内容を表示  
+`lxc profile show default`
 * ブリッジインターフェースの情報を表示  
 `lxc network show lxdbr0`
+* コンテナの詳細情報を表示  
+`lxc config show --expanded <コンテナ名>`
 
 ## 実行
 
