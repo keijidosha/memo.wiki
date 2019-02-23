@@ -18,6 +18,8 @@
 `lxc image alias list images:`
 * ローカルにダウンロードずみのイメージ一覧を表示  
 `lxc image list`
+* ブリッジインターフェースの情報を表示  
+`lxc network show lxdbr0`
 
 ## 実行
 
