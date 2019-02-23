@@ -24,4 +24,9 @@ https://us.images.linuxcontainers.org/
 `lxc restore <コンテナ名> <スナップショット名>`
 * スナップショットを削除する  
 `lxc delete <スナップショット名>`
+* lxc のバージョンを表示  
+`lxc --version`
+* lxd のバージョンを表示  
+`lxd --version`
+
 
