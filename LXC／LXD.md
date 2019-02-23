@@ -8,6 +8,13 @@
 確認  
 `getent group lxd`
 
+## 設定
+
+* 初期設定  
+`lxd init`
+* リモートの一覧を表示  
+`lxd remote list`
+
 ## 実行
 
 * コンテナの一覧と状態を表示  
