@@ -16,6 +16,8 @@
 `lxc remote list`
 * リモートで公開しているイメージの一覧を表示  
 `lxc image alias list images:`
+* ローカルにダウンロードずみのイメージ一覧を表示  
+`lxc image list`
 
 ## 実行
 
