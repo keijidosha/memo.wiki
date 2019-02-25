@@ -43,10 +43,6 @@ https://us.images.linuxcontainers.org/
 `lxc delete <コンテナ名>`
 * コンテナに bash で接続  
 `lxc exec <コンテナ名> bash`
-* ホストからコンテナにファイルコピー  
-`lxc file push /src/hoge.txt <コンテナ名>/dest/`
-* ホストからコンテナにディレクトリコピー  
-`lxc file push -r /src <コンテナ名>/dest/`
 * コンテナのスナップショットをとる  
 `lxc snapshot <コンテナ名> <スナップショット名>`
 * コンテナにスナップショットを復元する  
@@ -57,6 +53,12 @@ https://us.images.linuxcontainers.org/
 `lxc --version`
 * lxd のバージョンを表示  
 `lxd --version`
+
+## ファイルアップロード/ダウンロード
+* ホストからコンテナにファイルコピー  
+`lxc file push /src/hoge.txt <コンテナ名>/dest/`
+* ホストからコンテナにディレクトリコピー  
+`lxc file push -r /src <コンテナ名>/dest/`
 
 ## (調査中)LAN から DHCP で IPアドレスを取得し、LAN から接続できるようにする
 ### CentOS7のコンテナ
