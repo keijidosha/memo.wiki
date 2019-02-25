@@ -55,10 +55,17 @@ https://us.images.linuxcontainers.org/
 `lxd --version`
 
 ## ファイルアップロード/ダウンロード
+### アップロード
 * ホストからコンテナにファイルコピー  
-`lxc file push /src/hoge.txt <コンテナ名>/dest/`
+`lxc file push /localdir/hoge.txt <コンテナ名>/remotedir/`
 * ホストからコンテナにディレクトリコピー  
-`lxc file push -r /src <コンテナ名>/dest/`
+`lxc file push -r /localdir <コンテナ名>/remotedir/`
+
+### ダウンロード
+* コンテナからホストにファイルコピー  
+`lxc file pull <コンテナ名>/remotedir/hoge.txt /localdir/`
+* コンテナからホストにディレクトリコピー  
+`lxc file push -r <コンテナ名>/remotedir /localdir/`
 
 ## (調査中)LAN から DHCP で IPアドレスを取得し、LAN から接続できるようにする
 ### CentOS7のコンテナ
