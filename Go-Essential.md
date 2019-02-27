@@ -53,6 +53,9 @@ Table of Contents
          `brew install mingw-w64`  
       1. コンパイル  
          `GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc CGO_ENABLED=1 go build -a -v insert.go`
+* cgo を使ったパッケージの事前コンパイル  
+  Go のソースを編集した後 cgo のパッケージはリンクするだけなので、ビルドが速くなる  
+  `go install`
 * 依存ライブラリダウンロード  
 `go get xxx.org/x/xxx`  
 ~/go/ 配下にソースとバイナリがダウンロードされる。
