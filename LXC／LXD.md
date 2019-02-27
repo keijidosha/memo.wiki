@@ -108,3 +108,5 @@ https://us.images.linuxcontainers.org/
 `lxc exec centos7-1 dhclient eth0`  
 * IPアドレスが取れたか確認  
 `lxc exec centos7-1 ip a s`  
+
+あとはコンテナ起動時に DHCP サーバから IPアドレスを取得する設定をする
