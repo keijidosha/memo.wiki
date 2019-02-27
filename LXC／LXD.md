@@ -86,3 +86,25 @@ https://us.images.linuxcontainers.org/
   ```  
   `systemctl restart network`
 
+### チャレンジ2
+
+#### ホストで実行  
+* default プロファイルを複製  
+`lxc profile copy default lanprofile`  
+* LANに出て行く NIC を確認(enp0s8)  
+`ip route show default 0.0.0.0/0`  
+* 複製した lanprofile の設定を変更  
+`lxc profile device set lanprofile eth0 nictype macvlan`  
+`lxc profile device set lanprofile eth0 parent enp0s8`  
+* 設定を確認  
+`lxc profile show lanprofile`  
+* LANに出て行く NIC をプロミスキャスモードに設定  
+`sudo ifconfig enp0s8 promisc`  
+* コンテナを作成  
+`lxc launch -p lanprofile images:centos/7/amd64 centos7-1`
+* ネットワーク状況を確認  
+`lxc exec centos7-1 ip a s`  
+* DHCP で IPアドレスを取得  
+`lxc exec centos7-1 dhclient eth0`  
+* IPアドレスが取れたか確認  
+`lxc exec centos7-1 ip a s`  
