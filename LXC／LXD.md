@@ -99,6 +99,8 @@ https://us.images.linuxcontainers.org/
 * 設定を確認  
 `lxc profile show lanprofile`  
 * **LANに出て行く NIC をプロミスキャスモードに設定**  
+`sudo ip link set enp0s8 promisc on`  
+または  
 `sudo ifconfig enp0s8 promisc`  
 * コンテナを作成  
 `lxc launch -p lanprofile images:centos/7/amd64 centos7-1`
