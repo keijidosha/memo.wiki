@@ -98,7 +98,7 @@ https://us.images.linuxcontainers.org/
 `lxc profile device set lanprofile eth0 parent enp0s8`  
 * 設定を確認  
 `lxc profile show lanprofile`  
-* LANに出て行く NIC をプロミスキャスモードに設定  
+* **LANに出て行く NIC をプロミスキャスモードに設定**  
 `sudo ifconfig enp0s8 promisc`  
 * コンテナを作成  
 `lxc launch -p lanprofile images:centos/7/amd64 centos7-1`
