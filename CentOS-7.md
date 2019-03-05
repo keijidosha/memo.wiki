@@ -54,6 +54,8 @@ hostnamectl set-hostname <新しいホスト名>
 `firewall-cmd --list-all`
   * すべてのゾーンを表示する  
 `firewall-cmd --list-all-zones`
+  * 現在有効なゾーンの名前を表示する  
+`firewall-cmd --get-active-zone`
   * iptables を使って従来の(iptablesの)形式で表示  
 `iptables -nL`
   * public ゾーンの input に対する設定だけに絞り込んで表示  
