@@ -110,6 +110,15 @@ https://us.images.linuxcontainers.org/
 `lxc exec centos7-1 dhclient eth0`  
 * IPアドレスが取れたか確認  
 `lxc exec centos7-1 ip a s`  
+* 起動時にプロミスキャスモードに設定する  
+`sudo vi /etc/rc.local`  
+  
+  ```
+  #!/bin/sh
+  
+  /sbin/ip link set enp0s8 promisc on
+  ```  
+  `sudo chmod 755 /etc/rc.local`
 
 あとはコンテナ起動時に DHCP サーバから IPアドレスを取得する設定をする
 
