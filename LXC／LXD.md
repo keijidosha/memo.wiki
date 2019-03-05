@@ -112,3 +112,48 @@ https://us.images.linuxcontainers.org/
 `lxc exec centos7-1 ip a s`  
 
 あとはコンテナ起動時に DHCP サーバから IPアドレスを取得する設定をする
+
+### ディスク容量が足りなくなったので、LVM を用意してストレージプールを作成
+#### ボリュームグループを作成
+* パーティションを作成  
+  `sudo fdisk /dev/sdb`  
+  
+  ```
+  Command (m for help): n
+  Select (default p): p
+  Partition number (1-4, default 1): 1
+  Command (m for help): t
+  Selected partition 1
+  Hex code (type L to list all codes): 8e
+  Command (m for help): w
+  ```
+* 物理ボリューム作成  
+`sudo pvcreate /dev/sdb1`
+* 作成した物理ボリュームを確認  
+`sudo pvdisplay`
+* ボリュームグループを作成  
+`sudo vgcreate VGdata /dev/sdb1`
+* 作成したボリュームグループを確認  
+`sudo vgdisplay`
+* 論理ボリュームを作成  
+`sudo lvcreate -n LVdata -l 100%FREE VGdata`
+* 作成したボリュームグループを確認  
+`sudo lvdisplay`
+* ボリュームグループを ext4 で初期化  
+`sudo mkfs -t ext4 /dev/mapper/VGdata-LVdata`
+* /data ディレクトリを作成してボリュームグループをマウント  
+`sudo mkdir /data`  
+`sudo mount -t ext4 /dev/mapper/VGdata-LVdata /data`
+* 起動時に自動的にマウントされるように設定  
+  `sudo vi /etc/fstab`  
+  ```
+  /dev/mapper/VGdata-LVdata /data ext4 defaults,noatime 0 0
+  ```
+
+#### ストレージプールを作成してコンテナを作成
+* ストレージプール用ディレクトリを作成(パーティション直下にストレージプールを作成できない)  
+`sudo mkdir /data/lxd`  
+`lxc storage create pool2 dir source=/data/lxd`
+* 作成したストレージプールを使ってコンテナを作成  
+`lxc launch -p lanprofile -s pool2 images:centos/7/amd64 <コンテナ名>`
+
