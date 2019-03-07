@@ -76,7 +76,8 @@ hostnamectl set-hostname <新しいホスト名>
     <service name="cifs"/>
     <port protocol="tcp" port="445" />
     ```  
-    firewall-cmd --reload
+  * --add-port や public.xml 編集後、リロードで反映  
+    `firewall-cmd --reload`
 
 ## サービス系
 * サービスの一覧を表示(chkconfig --list)  
