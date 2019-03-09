@@ -18,14 +18,18 @@
 `lxc image alias list images:`
 * ローカルにダウンロードずみのイメージ一覧を表示  
 `lxc image list`
-* デフォルトプロファイルの内容を表示  
-`lxc profile show default`
-* 既存のコンテナにプロファイルを割り当て  
-`lxc profile assign <コンテナ名> <プロファイル名>`
 * ブリッジインターフェースの情報を表示  
 `lxc network show lxdbr0`
 * コンテナの詳細情報を表示  
 `lxc config show --expanded <コンテナ名>`
+
+## プロファイル
+* プロファイルの一覧を表示  
+`lxc profile list`
+* デフォルトプロファイルの内容を表示  
+`lxc profile show default`
+* 既存のコンテナにプロファイルを割り当て  
+`lxc profile assign <コンテナ名> <プロファイル名>`
 
 ## 実行
 
