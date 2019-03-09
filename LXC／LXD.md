@@ -87,7 +87,7 @@ https://us.images.linuxcontainers.org/
   `systemctl restart network`
 
 ### チャレンジ2
-
+> 有線LAN接続であれば、この方法でネットワーク上のホストと接続できることを確認済み
 #### ホストで実行  
 * default プロファイルを複製  
 `lxc profile copy default lanprofile`  
