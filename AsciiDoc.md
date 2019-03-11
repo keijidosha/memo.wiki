@@ -36,7 +36,7 @@
 `|Apple 2+|iPhone`
 * 文字色  
 `[red]#色を付けたい文字#`  
-この方法では PDF に反映されない。  
+この方法では PDF に反映されない。=> 最新版の asciidoctor では反映された  
 (回避策)  
 `pass:[<span style="color:#ff0000">色を変えたい文字</span>]`
 * 強調表示(マーカー)  
