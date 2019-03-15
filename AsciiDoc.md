@@ -99,7 +99,28 @@
 * イメージファイル挿入  
 `image::<パス>[]`  
 (例) `image::./hoge.png[]`
-
+* 注意書きなど  
+次の項目が使用可能  
+NOTE, TIP, IMPORTANT, WARNING, CAUTION  
+書き方
+  * その1  
+    ```
+    NOTE: 内容
+    ```
+  * その2  
+    ```
+    .タイトル(省略可)
+    NOTE: 内容1
+      内容2
+    ```
+  * その3  
+    ```
+    .タイトル(省略可)
+    [NOTE]
+    内容1
+    内容2
+    ```
+  どの書き方でも同じ形式でフォーマットされる模様
 ## 変換
 * HTMLに変換  
 `asciidoctor -d book -o hoge.html -n hoge.adoc`
