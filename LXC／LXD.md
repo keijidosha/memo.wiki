@@ -74,9 +74,10 @@ https://us.images.linuxcontainers.org/
 `lxc file push -r <コンテナ名>/remotedir /localdir/`
 
 ## (調査中)LAN から DHCP で IPアドレスを取得し、LAN から接続できるようにする
-### CentOS7のコンテナ
+### チャレンジ1
+> チャレンジ2 で書いているプロミスキャスモードを有効にすることで、有線LAN接続では、この方法でもネットワーク上のホストと接続できることを確認済み
 * ホストで実行  
-`lxc config device add <コンテナ名> eth1 nic name=eth1 nictype=macvlan parent=enp0s3`
+`lxc config device add <コンテナ名> eth1 nic name=eth1 nictype=macvlan parent=enp0s8`
 * コンテナ内で実行  
   `vi /etc/sysconfig/network-scripts/ifcfg-eth1`  
     
