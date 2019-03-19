@@ -94,6 +94,9 @@
 `pass:[<span style="color:#ff0000">色を変えたい文字</span>]`
 * 強調表示(マーカー)  
 `#強調したい文字#`
+* 脚注  
+  footnote を使います。  
+  `これはAsciiDoctorfootnote:[テキストファイルからHTMLやPDFに変換するツール]の説明です。`
 * 水平線  
 `---`
 * 改ページ  
@@ -121,6 +124,14 @@ NOTE, TIP, IMPORTANT, WARNING, CAUTION
     [NOTE]
     内容1
     内容2
+    ```
+  * その4  
+    ```
+    [NOTE]
+    ====
+    内容1
+    内容2
+    ====
     ```
   どの書き方でも同じ形式でフォーマットされる模様
 ## 変換
