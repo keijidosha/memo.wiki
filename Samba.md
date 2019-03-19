@@ -1,17 +1,17 @@
-# 設定
-## 設定内容を確認する
+## 設定
+### 設定内容を確認する
 * 設定された項目を確認する  
 `testparm`
 * 明示的に設定されていない項目についてもデフォルト値を表示する  
 `testparm -v`
 
-## Samba共有フォルダへのコピーを速度制限する
+### Samba共有フォルダへのコピーを速度制限する
 次の行を smb.conf に追記
 ```
 max xmit = 2048
 ```
 
-## OpenLDAP で認証を行う場合の設定
+### OpenLDAP で認証を行う場合の設定
 /etc/samba/smb.conf
 
 ```
@@ -36,7 +36,7 @@ smbpasswd -w <password>
 Setting stored password for "uid=Administrator,ou=Users,dc=foo,dc=domain,dc=net" in secrets.tdb
 ```
 
-## 削除ファイルをゴミ箱に移す設定
+### 削除ファイルをゴミ箱に移す設定
 [global]セクションに  
 `vfs objects = recycle`  
 を記述。
@@ -87,8 +87,8 @@ chmod 777 .recycle
 `/usr/sbin/tmpwatch 168 /opt/samba/share/.recycle`  
 168時間 ⇒ 1週間
 
-# トラブルシューティング
-## Windows 2000/XP から SAMBA の共有フォルダに接続できない
+## トラブルシューティング
+### Windows 2000/XP から SAMBA の共有フォルダに接続できない
 * 「ネットワークパスが見つかりません」というメッセージが表示される。
 * コントロールパネル - ネットワーク - インターネットワークプロトコル(TCP/IP) - 詳細設定 - WINS タブで、  
 「NetBIOS over TCP/IP を有効にする」  
@@ -99,7 +99,7 @@ chmod 777 .recycle
 smb.conf の [global] セクションに、次の設定を追記  
 `unix extensions = no`
 
-## Samba 3.x に対して High Sierra から同じ名前のファイルを 2回コピーできない。
+### Samba 3.x に対して High Sierra から同じ名前のファイルを 2回コピーできない。
 再現方法
 1. High Sierra から Samba 3.x の共有フォルダにファイルをコピー
 1. Samba 3.x が稼働するサーバ側で、コピーされたファイルを移動、または削除
