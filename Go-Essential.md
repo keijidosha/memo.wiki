@@ -24,7 +24,7 @@ Table of Contents
 * [パッケージ](#パッケージ)
 * [日付・時刻](#日付時刻)
 
-# 操作
+## 操作
 * 実行  
 `go run hello.go`
 * コンパイル  
@@ -62,7 +62,7 @@ Table of Contents
 * ソースチェック  
 `go vet hello.go`
 
-# 関数呼び出し
+## 関数呼び出し
 * 名前付き戻り値
   ```golang
   package main
@@ -77,8 +77,8 @@ Table of Contents
   }
   ```
 
-# 変数
-## 型
+## 変数
+### 型
 * bool
 * string
 * int  int8  int16  int32  int64
@@ -111,7 +111,7 @@ Table of Contents
   ```
 
 
-## 使用
+### 使用
 * 変数初期化
   ```golang
   package main
@@ -125,8 +125,8 @@ Table of Contents
   ```
   「:=」による var を省略した代入は関数内だけ有効
 
-# 制御
-## for
+## 制御
+### for
 * 例1  
   ```golang
   package main
@@ -172,7 +172,7 @@ Table of Contents
   }
   ```
 
-## swtich
+### swtich
 * 例
   ```golang
   package main
@@ -231,7 +231,7 @@ Table of Contents
   }
   ```
 
-### Type Switches
+#### Type Switches
 ```golang
 package main
 
@@ -264,7 +264,7 @@ func main() {
 }
 ```
 
-# ポインター
+## ポインター
 * 例  
   ```golang
   package main
@@ -284,7 +284,7 @@ func main() {
   }
   ```
 
-# 構造体
+## 構造体
 * 例  
   ```golang
   package main
@@ -317,8 +317,8 @@ func main() {
   }
   ```
 
-# コレクション
-## 配列
+## コレクション
+### 配列
 * 例  
   ```golang
   package main
@@ -340,7 +340,7 @@ func main() {
 `len(配列)`
 
 
-## Slice
+### Slice
 [] の中に要素数を指定すると Array、指定しないと Slice になる。
 * 例  
   ```golang
@@ -463,7 +463,7 @@ func main() {
   }
   ```
 
-## Maps
+### Maps
 * 例  
   ```golang
   package main
@@ -520,7 +520,7 @@ func main() {
   }
   ```
 
-# 関数
+## 関数
 * 例  
   ```golang
   package main
@@ -561,7 +561,7 @@ func main() {
   }
   ```
 
-# メソッド
+## メソッド
 * 例  
   ```golang
   package main
@@ -649,7 +649,7 @@ func main() {
   * マップ
   * チャネル
 
-# インターフェース
+## インターフェース
 * 例  
   ```golang
   package main
@@ -722,8 +722,8 @@ func main() {
   }
   ```
 
-# エラーハンドリング
-## エラー型判定
+## エラーハンドリング
+### エラー型判定
 ```golang
 package main
 
@@ -750,7 +750,7 @@ func main() {
 }
 ```
 
-# Goroutines, channel
+## Goroutines, channel
 ```golang
 package main
 
@@ -793,7 +793,7 @@ func main() {
 ```
 
 
-# パッケージ
+## パッケージ
 * カレントディレクトリ以下のパッケージをインポートする  
 `import "./hoge"
 * 作成したパッケージに定義したファンクションをエクスポート(外から参照できるように)する  
@@ -805,7 +805,7 @@ func main() {
   }
   ```
 
-# 日付・時刻
+## 日付・時刻
 * 現在時刻
   ```golang
   package main
@@ -851,3 +851,13 @@ func main() {
       fmt.Println( dateTime.Format( "2006年01月02日 15時04分05.000秒 MON -0700 MST" ))
   }
   ```
+
+## ログ出力
+* ログ出力する処理が記述されたソースファイル名と行番号を出力する  
+`log.SetFlags(log.Ldate | log.Lshortfile)`
+* 上記に加えてタイムスタンプを出力する  
+`log.SetFlags(log.Ldate | log.Ltime | log.Lshortfile)`
+* タイムスタンプをマイクロ秒まで出力する  
+`log.SetFlags(log.Ldate | log.Ltime | log.Lmicroseconds | log.Lshortfile)`
+* タイムスタンプを UTC で出力する  
+`log.SetFlags(log.Ldate | log.Ltime | log.Lmicroseconds | log.LUTC | log.Lshortfile)`
