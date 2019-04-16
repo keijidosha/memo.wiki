@@ -1,3 +1,5 @@
+## 例1
+
 次のように配列、map を含む JSON ファイルを読み込む
 ```json
 {
@@ -136,5 +138,85 @@ func main() {
         fmt.Printf( "\n%f\n", vehicle.TopSpeed )
     }
 
+}
+```
+
+## 例2
+
+次の sample.json を読み込む例
+```json
+{
+    "status":"OK",
+    "error":false,
+    "no":1,
+    "ratio":1.23,
+    "list":[1,2,3],
+    "detail":{
+        "message":"Hello",
+        "type":"string"
+    },
+    "people":{
+        "Mike":{"age":16,"address":"New York"},
+        "Merry":{"age":17,"address":"Los Angels"}
+    }
+}
+```
+
+### Go
+
+```go
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "io/ioutil"
+    "log"
+)
+
+type detail struct {
+    Message string `json:"message"`
+    Type2   string `json:"type"`
+}
+type personalInfo struct {
+    Age     int    `json:"age"`
+    Address string `json:"address"`
+}
+
+type jsonDataType struct {
+    Status  string                  `json:"status"`
+    Err     bool                    `json:"error"`
+    No      int                     `json:"no"`
+    Ratio   float32                 `json:"ratio"`
+    List    []int                   `json:"list"`
+    Details detail                  `json:"detail"`
+    People  map[string]personalInfo `json:"people"`
+}
+
+func main() {
+    bytes, err := ioutil.ReadFile("sample.json")
+    if err != nil {
+        log.Fatal(err)
+    }
+    var jsonData jsonDataType
+    if err := json.Unmarshal(bytes, &jsonData); err != nil {
+        log.Fatal(err)
+    }
+
+    fmt.Printf("status: %s\n", jsonData.Status)
+    fmt.Printf("error : %v\n", jsonData.Err)
+    fmt.Printf("Number: %d\n", jsonData.No)
+    fmt.Printf("Ratio : %f\n", jsonData.Ratio)
+    fmt.Println("Details")
+    for list := range jsonData.List {
+        fmt.Printf("  Detail: %d\n", list)
+    }
+    fmt.Printf("Detail.Message: %s\n", jsonData.Details.Message)
+    fmt.Printf("Detail.Type   : %s\n", jsonData.Details.Type2)
+    for name, person := range jsonData.People {
+        fmt.Println(name)
+        fmt.Printf("  Age    : %d\n", person.Age)
+        fmt.Printf("  Address: %s\n", person.Address)
+    }
 }
 ```
