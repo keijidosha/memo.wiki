@@ -22,7 +22,7 @@
 PHP と Ruby は解析した JSON オブジェクトから値を取り出していく。  
 Kotlin と Go は用意しておいたクラスにセットする。
 
-# PHP
+### PHP
 ```php
 <?php
     $root = json_decode( file_get_contents( "hoge.json" ), true );
@@ -37,7 +37,7 @@ Kotlin と Go は用意しておいたクラスにセットする。
 ?>
 ```
 
-# Ruby
+### Ruby
 ```ruby
 require 'json'
 
@@ -52,7 +52,7 @@ root["vehicles"].each { |k, v|
 }
 ```
 
-# Kotlin
+### Kotlin
 ```kotlin
 import java.io.*
 import java.math.*
@@ -90,7 +90,7 @@ fun main( args: Array<String> ) {
 }
 ```
 
-# Go
+### Go
 ```go
 package main
 
