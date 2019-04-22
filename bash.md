@@ -26,16 +26,36 @@ Table of Contents
 date +%Y%m%d
 * 現在の日付時刻  
 date +%Y%m%d%H%M%S
-* 昨日の日付  
-date -v-1d +%Y%m%d
-* 明日の日付  
-date -v+1d +%Y%m%d
-* 今月1日  
-date -v1d +%Y%m%d
-* 翌月1日  
-date -v+1m -v1d +%Y%m%d
-* 今月末日  
-date -v+1m -v1d -v-1d +%Y%m%d
+* Mac
+  * 昨日の日付  
+  date -v-1d +%Y%m%d
+  * 明日の日付  
+  date -v+1d +%Y%m%d
+  * 今月1日  
+  date -v1d +%Y%m%d
+  * 翌月1日  
+  date -v+1m -v1d +%Y%m%d
+  * 今月末日  
+  date -v+1m -v1d -v-1d +%Y%m%d
+  * 指定した日付から90日前  
+  date -v+90d -j -f %Y%m%d 20190720 +%Y%m%d
+  * 指定した日付から90日後  
+  date -v-90d -j -f %Y%m%d 20190720 +%Y%m%d
+* Linux
+  * 昨日の日付  
+  date --date "1 days ago" +%Y%m%d
+  * 明日の日付  
+  date --date "1 days" +%Y%m%d
+  * 今月1日  
+  date --date "today" +%Y%m01
+  * 翌月1日  
+  date --date "next month" +%Y%m01
+  * 今月末日  
+  date --date "`date --date "next month last day" +%Y%m01` last day" +%Y%m%d
+  * 指定した日付から90日前  
+  date --date "20190720 90 days ago" +%y%m%d
+  * 指定した日付から90日後  
+  date --date "20190720 90 days" +%y%m%d
 
 ### 日付(時刻)をファイル名にする
     today=`date +%Y%m%d.txt`
