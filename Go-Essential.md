@@ -26,6 +26,19 @@ Table of Contents
    * [日付・時刻](#日付時刻)
    * [ログ出力](#ログ出力)
 
+## インストール
+### Mac
+`brew install go`
+### Linux
+```
+yum install gcc
+cd /usr/local/src/
+curl -O https://dl.google.com/go/go1.12.4.linux-amd64.tar.gz
+cd ..
+tar zxvf src/go1.12.4.linux-amd64.tar.gz
+export PATH=$PATH:/usr/local/go/bin
+```
+
 ## 操作
 * 実行  
 `go run hello.go`
