@@ -57,6 +57,7 @@ Table of Contents
          `GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc CGO_ENABLED=1 go build -a -v insert.go`
 * cgo コンパイルする時の C/C++ コンパイル、リンクオプション指定  
   環境変数にオプションをセット  
+  (参考) https://golang.org/cmd/go/
   * C: CGO_CFLAGS="\<options\>"
   * C++: CGO_CPPFLAGS="\<options\>"
   * リンク: CGO_LDFLAGS="\<options\>"
