@@ -55,6 +55,11 @@ Table of Contents
          `brew install mingw-w64`  
       1. コンパイル  
          `GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc CGO_ENABLED=1 go build -a -v insert.go`
+* cgo コンパイルする時の C/C++ コンパイル、リンクオプション指定  
+  環境変数にオプションをセット  
+  * C: CGO_CFLAGS="\<options\>"
+  * C++: CGO_CPPFLAGS="\<options\>"
+  * リンク: CGO_LDFLAGS="\<options\>"
 * cgo を使ったパッケージの事前コンパイル  
   Go のソースを編集した後 cgo のパッケージはリンクするだけなので、ビルドが速くなる  
   `go install`
