@@ -193,6 +193,26 @@ export PATH=$PATH:/usr/local/go/bin
   }
   ```
 
+* for の中にある switch で break しても、switch は抜けられるが for は抜けならない  
+=> ラベルを定義し、そのラベルに対して break する  
+  ```golang
+  package main
+
+  import "fmt"
+
+  func main() {
+  LABEL:
+
+      for i := 0; i < 10; i++ {
+  	      fmt.Println(i)
+          switch i {
+          case 5:
+              break LABEL
+          }
+      }
+  }
+  ```
+
 ### swtich
 * 例
   ```golang
