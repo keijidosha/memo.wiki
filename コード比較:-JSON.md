@@ -1,4 +1,6 @@
-## 例1
+## デコード
+
+### 例1
 
 次のように配列、map を含む JSON ファイルを読み込む
 ```json
@@ -22,7 +24,7 @@
 PHP と Ruby は解析した JSON オブジェクトから値を取り出していく。  
 Kotlin と Go は用意しておいたクラスにセットする。
 
-### PHP
+#### PHP
 ```php
 <?php
     $root = json_decode( file_get_contents( "hoge.json" ), true );
@@ -37,7 +39,7 @@ Kotlin と Go は用意しておいたクラスにセットする。
 ?>
 ```
 
-### Ruby
+#### Ruby
 ```ruby
 require 'json'
 
@@ -52,7 +54,7 @@ root["vehicles"].each { |k, v|
 }
 ```
 
-### Kotlin
+#### Kotlin
 ```kotlin
 import java.io.*
 import java.math.*
@@ -90,7 +92,7 @@ fun main( args: Array<String> ) {
 }
 ```
 
-### Go
+#### Go
 ```go
 package main
 
@@ -141,7 +143,7 @@ func main() {
 }
 ```
 
-## 例2
+### 例2
 
 次の sample.json を読み込む例
 ```json
@@ -162,7 +164,7 @@ func main() {
 }
 ```
 
-### Go
+#### Go
 
 ```go
 package main
@@ -218,5 +220,57 @@ func main() {
         fmt.Printf("  Age    : %d\n", person.Age)
         fmt.Printf("  Address: %s\n", person.Address)
     }
+}
+```
+
+## エンコード
+
+上記例1 の JSON を生成する
+
+### Go
+```golang
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "log"
+)
+
+type Vehicle struct {
+    Parts    []string `json:"parts"`
+    TopSpeed float64  `json:"topspeed"`
+}
+
+type Hoge struct {
+    Name     string             `json:"name"`
+    Id       int                `json:"id"`
+    Enalbe   bool               `json:"enable"`
+    Vehicles map[string]Vehicle `json:"vehicles"`
+}
+
+func main() {
+    data := Hoge{}
+    data.Name = "hoge"
+    data.Id = 1
+    data.Enalbe = true
+
+    bicycle := Vehicle{}
+    bicycle.Parts = []string{"tire", "handle", "spoke"}
+    bicycle.TopSpeed = 52.375
+
+    car := Vehicle{}
+    car.Parts = []string{"tire", "handle", "wheel"}
+    car.TopSpeed = 256.295
+
+    data.Vehicles = make(map[string]Vehicle)
+    data.Vehicles["bicycle"] = bicycle
+    data.Vehicles["car"] = car
+
+    json, err := json.Marshal(data)
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Println(string(json))
 }
 ```
