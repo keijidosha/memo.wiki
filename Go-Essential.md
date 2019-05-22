@@ -1,6 +1,9 @@
 Table of Contents
 =================
 * [Table of Contents](#table-of-contents)
+   * [インストール](#インストール)
+      * [Mac](#mac)
+      * [Linux](#linux)
    * [操作](#操作)
    * [関数呼び出し](#関数呼び出し)
    * [変数](#変数)
@@ -25,6 +28,9 @@ Table of Contents
    * [パッケージ](#パッケージ)
    * [日付・時刻](#日付時刻)
    * [ログ出力](#ログ出力)
+   * [スリープ(待機)](#スリープ待機)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
 ## インストール
 ### Mac
