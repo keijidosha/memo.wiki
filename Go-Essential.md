@@ -908,3 +908,9 @@ func main() {
 `log.SetFlags(log.Ldate | log.Ltime | log.Lmicroseconds | log.Lshortfile)`
 * タイムスタンプを UTC で出力する  
 `log.SetFlags(log.Ldate | log.Ltime | log.Lmicroseconds | log.LUTC | log.Lshortfile)`
+
+## スリープ(待機)
+* time.Sleep を使う  
+`time.Sleep(3 * time.Second)`
+* time.After を使う  
+`<-time.After(3 * time.Second)`
