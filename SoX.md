@@ -20,6 +20,10 @@ Rチャネル: sox stereo.wav -c 1 right.wav remix 2
 sox -M left.wav right.wav -c 2 stereo.wav
 * ステレオWavファイルの左右を入れ替える  
 sox stereo.wav reverse.wav swap  
+* Wavファイルを RAW に変換  
+`sox hoge.wav -t raw hoge.raw`
+* RAWなPCMファイルを Wavファイルに変換  
+`sox -t raw -b 16 -r 8k -c 2 -e signed hoge.raw -t wav hoge.wav`
 * mp3ファイルを u-law の Wavファイルに変換する  
 sox -V3 input.mp3 -t wav -e mu-law -r 8k output.wav
 * ノイズ除去  
