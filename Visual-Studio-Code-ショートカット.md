@@ -22,6 +22,11 @@
 |---|--------|
 |マークダウンプレビュー|command + shift + V|
 
+## 比較系
+|動作|キー操作|
+|---|--------|
+|diff|command + shift + P, Compare Active File With ...|
+
 ## その他
 |動作|キー操作|
 |---|--------|
