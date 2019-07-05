@@ -1,34 +1,48 @@
-## 移動系
+## ショートカット
+### 移動系
 |動作|キー操作|
 |---|--------|
 |単語単位で移動|option + control + ←→|
 |対かっこに移動|command + shift + \ |
 |定義に移動|F12|
 
-## 選択系
+### 選択系
 |動作|キー操作|
 |---|--------|
 |行選択|command + I|
 |複数行カーソル|command + option + ↑↓|
 
-## 編集系
+### 編集系
 |動作|キー操作|
 |---|--------|
 |行複製|option + shift + ↑↓|
 |行移動|option + ↑↓|
 
-## 表示系
+### 表示系
 |動作|キー操作|
 |---|--------|
 |マークダウンプレビュー|command + shift + V|
 
-## 比較系
+### 比較系
 |動作|キー操作|
 |---|--------|
 |diff|command + shift + P, Compare Active File With ...|
 
-## その他
+### その他
 |動作|キー操作|
 |---|--------|
 |タブ(ファイル一覧)表示,切替え|control + TAB|
 
+## Tips
+### markdownファイル編集時に行末をトリムしない
+~/Library/Application Support/Code/User/settings.json が次のようになっているところを
+```
+"files.trimTrailingWhitespace": true
+```
+次のように編集
+```
+"[markdown]": {
+    "files.trimTrailingWhitespace": false
+},
+"files.trimTrailingWhitespace": true
+```
