@@ -83,6 +83,23 @@ export PATH=$PATH:/usr/local/go/bin
 * cgo を使ったパッケージの事前コンパイル  
   Go のソースを編集した後 cgo のパッケージはリンクするだけなので、ビルドが速くなる  
   `go install`
+* Shared Library としてビルド  
+  * import "C" を記述し、他言語から呼び出したいファンクションの export 宣言を記述  
+    main() ファンクションはコンパイルを通すために必要。
+    ```
+    package main
+
+    import "C"
+
+    //export toDouble
+    func toDouble(value int) int {
+        return value * 2
+    }
+
+    func main() {}
+    ```
+  * Shared Library としてビルド  
+    `go build -buildmode=c-shared -o xxx.so xxx.go`
 * 依存ライブラリダウンロード  
 `go get xxx.org/x/xxx`  
 ~/go/ 配下にソースとバイナリがダウンロードされる。
