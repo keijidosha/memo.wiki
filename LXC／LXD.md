@@ -170,6 +170,8 @@ https://us.images.linuxcontainers.org/
 * ストレージプール用ディレクトリを作成(パーティション直下にストレージプールを作成できない)  
 `sudo mkdir /data/lxd`  
 `lxc storage create pool2 dir source=/data/lxd`
+* ストレージプールの一覧を表示  
+`lxc storage list`
 * 作成したストレージプールを使ってコンテナを作成  
 `lxc launch -p lanprofile -s pool2 images:centos/7/amd64 <コンテナ名>`
 
