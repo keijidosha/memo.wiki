@@ -39,22 +39,58 @@ docker-machine rm <マシン名>
 
 ## Docker インストール
 
-Ubuntu
-```
-sudo apt update
-sudo apt upgrade
-sudo apt install docker.io
-docker -v
-sudo usermod -aG docker $USER
-```
+### Ubuntu
+1. sudo apt update
+1. sudo apt upgrade
+1. sudo apt install docker.io
+1. docker -v
+1. sudo usermod -aG docker $USER
 
-CentOS
-```
-sudo yum install update
-sudo yum install docker
-```
+### CentOS
+1. sudo yum remove docker docker-common docker-selinux docker-engine
+1. sudo yum install -y yum-utils device-mapper-persistent-data lvm2
+1. sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+1. sudo yum makecache fast
+1. yum list docker-ce.x86_64 --showduplicates | sort -r  
+表示された一覧からインストールするバージョンを選択  
+   ```
+   docker-ce.x86_64            3:19.03.2-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:19.03.1-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:19.03.0-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:18.09.9-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:18.09.8-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:18.09.7-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:18.09.6-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:18.09.5-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:18.09.4-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:18.09.3-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:18.09.2-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:18.09.1-3.el7                     docker-ce-stable
+   docker-ce.x86_64            3:18.09.0-3.el7                     docker-ce-stable
+   docker-ce.x86_64            18.06.3.ce-3.el7                    docker-ce-stable
+   docker-ce.x86_64            18.06.2.ce-3.el7                    docker-ce-stable
+   docker-ce.x86_64            18.06.1.ce-3.el7                    docker-ce-stable
+   docker-ce.x86_64            18.06.0.ce-3.el7                    docker-ce-stable
+   docker-ce.x86_64            18.03.1.ce-1.el7.centos             docker-ce-stable
+   docker-ce.x86_64            18.03.0.ce-1.el7.centos             docker-ce-stable
+   docker-ce.x86_64            17.12.1.ce-1.el7.centos             docker-ce-stable
+   docker-ce.x86_64            17.12.0.ce-1.el7.centos             docker-ce-stable
+   docker-ce.x86_64            17.09.1.ce-1.el7.centos             docker-ce-stable
+   docker-ce.x86_64            17.09.0.ce-1.el7.centos             docker-ce-stable
+   docker-ce.x86_64            17.06.2.ce-1.el7.centos             docker-ce-stable
+   docker-ce.x86_64            17.06.1.ce-1.el7.centos             docker-ce-stable
+   docker-ce.x86_64            17.06.0.ce-1.el7.centos             docker-ce-stable
+   docker-ce.x86_64            17.03.3.ce-1.el7                    docker-ce-stable
+   docker-ce.x86_64            17.03.2.ce-1.el7.centos             docker-ce-stable
+   docker-ce.x86_64            17.03.1.ce-1.el7.centos             docker-ce-stable
+   docker-ce.x86_64            17.03.0.ce-1.el7.centos             docker-ce-stable
+   ```
+1. sudo yum install docker-ce-19.03.2-3.el7
+1. sudo systemctl enable docker
+1. sudo systemctl start docker
+1. docker -v
 
-インストール後
+### インストール後
 ```
 # バージョン確認
 docker -v
