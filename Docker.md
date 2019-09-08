@@ -28,7 +28,11 @@ docker run [option] イメージ名[:タグ] [command] [parameters]
 -i: 標準入力を使う  
 -t: 標準出力を使う  
 --name=<コンテナ名>: コンテナに名前を付ける(省略した場合は Docker が <形容詞>_<人名> の形式で名前を付ける)  
-exit すると、コンテナは停止する
+  * exit すると、コンテナは停止する
+  * デタッチする(コンテナを動かしたままコンテナから抜ける)  
+    control + P, Control + Q
+  * デタッチしたコンテナにアタッチする  
+    docker attach <コンテナID>
 * 起動中コンテナの一覧を表示  
 docker ps
 * 停止中のコンテナも含めて一覧表示  
@@ -49,7 +53,9 @@ docker rm [option] コンテナID [コンテナID ...]
 コンテナが停止中の時だけコンテナを削除できる  
 * 稼働中でないコンテナを一括削除  
 docker container prune
-
+* コンテナをイメージ化する  
+`docker commit <コンテナID> <イメージ名>`  
+コンテナのイメージ化は、コンテナが動作中でも可能  
 
 ## docker-machine
 
