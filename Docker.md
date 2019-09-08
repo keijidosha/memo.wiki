@@ -43,6 +43,11 @@ docker start [option] コンテナID
 -a: アタッチ  
 -i: 標準入力を使う  
 コンテナID はユニークに識別できる文字数だけ入力すればよい
+* コンテナを削除する  
+docker rm [option] コンテナID [コンテナID ...]  
+コンテナが停止中の時だけコンテナを削除できる  
+* 稼働中でないコンテナを一括削除  
+docker container prune
 
 
 ## docker-machine
