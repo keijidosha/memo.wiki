@@ -24,7 +24,7 @@ docker image prune
 * イメージからコンテナを作る  
 docker run [option] イメージ名[:タグ] [command] [parameters]  
 (例)  
-docker run -it ubuntu /bin/bash  
+`docker run -it ubuntu /bin/bash`  
 -i: 標準入力を使う  
 -t: 標準出力を使う  
 exit すると、コンテナは停止する
@@ -35,6 +35,11 @@ docker ps -a
 -a: 停止中も含めてすべてのコンテナを表示  
 -q: コンテナID だけを表示  
 -l: 最後に作成したコンナテ情報を表示
+* 停止中のコンテナを再開する  
+docker start [option] コンテナID  
+(例)  
+`docker start 1a`  
+コンテナID はユニークに識別できる文字数だけ入力すればよい
 
 
 ## docker-machine
