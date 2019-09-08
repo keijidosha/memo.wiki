@@ -22,7 +22,7 @@ docker image prune
 ### コンテナ
 
 * イメージからコンテナを作る  
-docker run [option] イメージ名[:タグ] [command] [parameters]  
+docker run [--name=<コンテナ名>] [option] イメージ名[:タグ] [command] [parameters]  
 (例)  
 `docker run -it ubuntu /bin/bash`  
 -i: 標準入力を使う  
