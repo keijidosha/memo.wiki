@@ -1,5 +1,7 @@
 ## docker コマンド
 
+### イメージ
+
 * Docker イメージをダウンロード  
 docker pull <イメージ名>[:タグ名]  
 (例)  
@@ -16,6 +18,13 @@ docker images [option] <イメージ名>[:タグ名]
 docker rmi <イメージ名|イメージID>  
 * コンテナから参照されていないメイージをすべて削除  
 docker image prune
+
+### コンテナ
+
+* イメージからコンテナを作る  
+docker run [option] イメージ名[:タグ] [command] [parameters]  
+(例)  
+docker run -it ubuntu /bin/bash
 
 
 ## docker-machine
