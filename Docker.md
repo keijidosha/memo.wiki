@@ -1,10 +1,17 @@
 ## docker コマンド
 
 * Docker イメージをダウンロード  
-docker pull <イメージ名>  
+docker pull <イメージ名>[:タグ名]  
 (例)  
 `docker pull ubuntu`
-
+* イメージの一覧を表示する  
+docker images -a
+* タグ名を指定してイメージを一覧表示  
+docker images -a \\*:latest
+* イメージの ID だけを表示  
+docker images -q
+* イメージの中身を確認する  
+docker images [option] <イメージ名>[:タグ名]
 
 
 ## docker-machine
