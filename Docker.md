@@ -44,10 +44,12 @@ Ubuntu
 sudo apt update
 sudo apt upgrade
 sudo apt install docker.io
+docker -v
 ```
 
 CentOS
 ```
 sudo yum install update
 sudo yum install docker
+docker -v
 ```
