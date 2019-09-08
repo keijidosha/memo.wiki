@@ -12,6 +12,10 @@ docker images -a \\*:latest
 docker images -q
 * イメージの中身を確認する  
 docker images [option] <イメージ名>[:タグ名]
+* イメージを削除する  
+docker rmi <イメージ名|イメージID>  
+* コンテナから参照されていないメイージをすべて削除  
+docker image prune
 
 
 ## docker-machine
