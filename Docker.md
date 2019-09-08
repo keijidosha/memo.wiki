@@ -24,7 +24,14 @@ docker image prune
 * イメージからコンテナを作る  
 docker run [option] イメージ名[:タグ] [command] [parameters]  
 (例)  
-docker run -it ubuntu /bin/bash
+docker run -it ubuntu /bin/bash  
+-i: 標準入力を使う  
+-t: 標準出力を使う  
+exit すると、コンテナは停止する
+* 起動中コンテナの一覧を表示  
+docker ps
+* 停止中のコンテナも含めて一覧表示  
+docker ps -a
 
 
 ## docker-machine
