@@ -60,6 +60,14 @@ docker container prune
 * コンテナをイメージ化する  
 `docker commit <コンテナID> <イメージ名>`  
 コンテナのイメージ化は、コンテナが動作中でも可能  
+* イメージのファイル化
+  * イメージを save  
+    * docker save [option] **イメージ名**[:タグ名]  
+    => イメージ名、タグ名は保存される  
+    * docker save [option] **イメージID**  
+    => イメージ名、タグ名は保存されない  
+  * コンテナを export  
+    docker export [option] (コンテナ名|コンテナID)  
 
 ## docker-machine
 
