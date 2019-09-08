@@ -1,3 +1,11 @@
+## docker コマンド
+
+* Docker イメージをダウンロード  
+docker pull <イメージ名>  
+(例)  
+`docker pull ubuntu`
+
+
 
 ## docker-machine
 
@@ -17,3 +25,18 @@ docker-machine upgrade <マシン名>
 docker-machine scp <ローカルファイルパス> <マシン名>:<コピー先のパス>
 * 削除  
 docker-machine rm <マシン名>
+
+## Docker インストール
+
+Ubuntu
+```
+sudo apt update
+sudo apt upgrade
+sudo apt install docker.io
+```
+
+CentOS
+```
+sudo yum install update
+sudo yum install docker
+```
