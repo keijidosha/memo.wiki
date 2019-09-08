@@ -45,11 +45,23 @@ sudo apt update
 sudo apt upgrade
 sudo apt install docker.io
 docker -v
+sudo usermod -aG docker $USER
 ```
 
 CentOS
 ```
 sudo yum install update
 sudo yum install docker
+```
+
+インストール後
+```
+# バージョン確認
 docker -v
+# セキュリティリスクを認識した上でログインユーザーを docker グループに追加
+sudo usermod -aG docker $USER
+# いったんログアウントすると反映される
+exit
+# 再ログイン後に docker コマンドを実行できることを確認
+docker images
 ```
