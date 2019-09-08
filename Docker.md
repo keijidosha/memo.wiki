@@ -27,7 +27,7 @@ docker run [option] イメージ名[:タグ] [command] [parameters]
 `docker run -it ubuntu /bin/bash`  
 -i: 標準入力を使う  
 -t: 標準出力を使う  
---name=<コンテナ名>: コンテナに名前を付ける  
+--name=<コンテナ名>: コンテナに名前を付ける(省略した場合は Docker が <形容詞>_<人名> の形式で名前を付ける)  
 exit すると、コンテナは停止する
 * 起動中コンテナの一覧を表示  
 docker ps
