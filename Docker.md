@@ -38,7 +38,9 @@ docker ps -a
 * 停止中のコンテナを再開する  
 docker start [option] コンテナID  
 (例)  
-`docker start 1a`  
+`docker start -ai 1a`  
+-a: アタッチ  
+-i: 標準入力を使う  
 コンテナID はユニークに識別できる文字数だけ入力すればよい
 
 
