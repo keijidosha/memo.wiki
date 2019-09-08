@@ -34,7 +34,8 @@ docker ps
 docker ps -a  
 -a: 停止中も含めてすべてのコンテナを表示  
 -q: コンテナID だけを表示  
--l: 最後に作成したコンナテ情報を表示
+-l: 最後に作成したコンナテ情報を表示  
+=> (例) `docker start -ai $(docker ps -lq)`
 * 停止中のコンテナを再開する  
 docker start [option] コンテナID  
 (例)  
