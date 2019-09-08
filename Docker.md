@@ -22,11 +22,12 @@ docker image prune
 ### コンテナ
 
 * イメージからコンテナを作る  
-docker run [--name=<コンテナ名>] [option] イメージ名[:タグ] [command] [parameters]  
+docker run [option] イメージ名[:タグ] [command] [parameters]  
 (例)  
 `docker run -it ubuntu /bin/bash`  
 -i: 標準入力を使う  
 -t: 標準出力を使う  
+--name=<コンテナ名>: コンテナに名前を付ける  
 exit すると、コンテナは停止する
 * 起動中コンテナの一覧を表示  
 docker ps
