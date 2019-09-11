@@ -152,3 +152,8 @@ exit
 # 再ログイン後に docker コマンドを実行できることを確認
 docker images
 ```
+
+## 応用
+
+* CentOS 7.5 のイメージを取得  
+docker pull centos:centos7.5.1804
