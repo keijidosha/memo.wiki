@@ -124,6 +124,11 @@ docker run --volumes-from <ボリューム・コンテナ名> -v <ホストの�
 (例)  
 `docker run --volumes-from volume-container -v ~/backup/:/backup/ busybox tar xvf /backup/volume-backup.tar -C /`
 
+## ビルド
+
+* Dockerfile からイメージをビルド  
+docker build -t <イメージ名> .
+
 
 ## docker-machine
 
