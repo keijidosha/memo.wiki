@@ -101,13 +101,13 @@ docker volume prune
 * ボリューム・コンテナを作成  
   * ボリュームを作成  
     docker volume create --name=<ボリューム名>  
-    (例) `docker volume create --name=volforctnr`  
+    (例) `docker volume create --name=vol-for-container`  
   * 名前とマウント先を指定して、ボリューム・コンテナ(ボリュームをマウントするコンテナ)を作成  
     docker run --name=<コンテナ名> **-v <ボリューム名>:<マウント先コンテナディレクトリ>** <イメージ名>  
-    (例) `docker run **--name=volcontainer -v volforctnr:/mnt** busybox`  
+    (例) `docker run **--name=volume-container -v vol-for-container:/mnt** busybox`  
   * ボリューム・コンテナをマウントして、通常のコンテナを作成  
     docker run **--volumes-from <ボリュームコンナテ名>** イメージ名  
-    (例) `docker run --volumes-from volcontainer -it ubuntu /bin/bash`  
+    (例) `docker run --volumes-from volume-container -it ubuntu /bin/bash`  
 
 
 ## docker-machine
