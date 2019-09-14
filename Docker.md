@@ -66,7 +66,8 @@ docker start [option] コンテナID
 docker rm [option] コンテナID [コンテナID ...]  
 コンテナが停止中の時だけコンテナを削除できる  
 * 稼働中でないコンテナを一括削除  
-docker container prune
+docker container prune  
+※**ボリューム・コンテナも一緒に消えてしまうので注意が必要**
 * コンテナをイメージ化する  
 `docker commit <コンテナID> <イメージ名>`  
 コンテナのイメージ化は、コンテナが動作中でも可能  
