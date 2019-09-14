@@ -109,7 +109,9 @@ docker volume prune
   * ボリューム・コンテナをマウントして、通常のコンテナを作成  
     docker run **--volumes-from <ボリュームコンナテ名>** イメージ名  
     (例) `docker run --volumes-from volume-container -it ubuntu /bin/bash`  
-
+* ボリューム・コンテナ作成と同時にボリュームを作成することも可能(事前のボリューム作成なしで)  
+(例) 次のコマンドを実行すると、new-vol-for-container というボリュームが自動的に作成され、コンテナにマウントされる。  
+`docker run **--name=volume-container -v new-vol-for-container:/mnt** busybox`  
 
 ## docker-machine
 
@@ -150,30 +152,7 @@ docker-machine rm <マシン名>
    docker-ce.x86_64            3:19.03.2-3.el7                     docker-ce-stable
    docker-ce.x86_64            3:19.03.1-3.el7                     docker-ce-stable
    docker-ce.x86_64            3:19.03.0-3.el7                     docker-ce-stable
-   docker-ce.x86_64            3:18.09.9-3.el7                     docker-ce-stable
-   docker-ce.x86_64            3:18.09.8-3.el7                     docker-ce-stable
-   docker-ce.x86_64            3:18.09.7-3.el7                     docker-ce-stable
-   docker-ce.x86_64            3:18.09.6-3.el7                     docker-ce-stable
-   docker-ce.x86_64            3:18.09.5-3.el7                     docker-ce-stable
-   docker-ce.x86_64            3:18.09.4-3.el7                     docker-ce-stable
-   docker-ce.x86_64            3:18.09.3-3.el7                     docker-ce-stable
-   docker-ce.x86_64            3:18.09.2-3.el7                     docker-ce-stable
-   docker-ce.x86_64            3:18.09.1-3.el7                     docker-ce-stable
-   docker-ce.x86_64            3:18.09.0-3.el7                     docker-ce-stable
-   docker-ce.x86_64            18.06.3.ce-3.el7                    docker-ce-stable
-   docker-ce.x86_64            18.06.2.ce-3.el7                    docker-ce-stable
-   docker-ce.x86_64            18.06.1.ce-3.el7                    docker-ce-stable
-   docker-ce.x86_64            18.06.0.ce-3.el7                    docker-ce-stable
-   docker-ce.x86_64            18.03.1.ce-1.el7.centos             docker-ce-stable
-   docker-ce.x86_64            18.03.0.ce-1.el7.centos             docker-ce-stable
-   docker-ce.x86_64            17.12.1.ce-1.el7.centos             docker-ce-stable
-   docker-ce.x86_64            17.12.0.ce-1.el7.centos             docker-ce-stable
-   docker-ce.x86_64            17.09.1.ce-1.el7.centos             docker-ce-stable
-   docker-ce.x86_64            17.09.0.ce-1.el7.centos             docker-ce-stable
-   docker-ce.x86_64            17.06.2.ce-1.el7.centos             docker-ce-stable
-   docker-ce.x86_64            17.06.1.ce-1.el7.centos             docker-ce-stable
-   docker-ce.x86_64            17.06.0.ce-1.el7.centos             docker-ce-stable
-   docker-ce.x86_64            17.03.3.ce-1.el7                    docker-ce-stable
+   (中略)
    docker-ce.x86_64            17.03.2.ce-1.el7.centos             docker-ce-stable
    docker-ce.x86_64            17.03.1.ce-1.el7.centos             docker-ce-stable
    docker-ce.x86_64            17.03.0.ce-1.el7.centos             docker-ce-stable
