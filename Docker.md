@@ -60,6 +60,7 @@ docker start [option] コンテナID
 `docker start -ai 1a`  
 -a: アタッチ  
 -i: 標準入力を使う  
+=> コンテナに対話的に接続して再開する  
 コンテナID はユニークに識別できる文字数だけ入力すればよい
 * コンテナを削除する  
 docker rm [option] コンテナID [コンテナID ...]  
@@ -77,6 +78,12 @@ docker container prune
     => イメージ名、タグ名は保存されない  
   * コンテナを export  
     docker export [option] (コンテナ名|コンテナID)  
+
+### マウント
+
+* ホストのディレクトリをマウントする  
+docker run **-v <ホストディレクトリ>:<マウント先コンテナディレクトリ>** <イメージ名>
+
 
 ## docker-machine
 
