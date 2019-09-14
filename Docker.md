@@ -87,7 +87,13 @@ docker run **-v <ホストディレクトリ>:<マウント先コンテナディ
 docker volume create --name=<ボリューム名>  
 * データボリュームの一覧を表示  
 docker volume ls
-
+* データボリュームをマウントしてコンテナを起動  
+docker run **-v <ボリューム名>:<マウント先コンテナディレクトリ>** <イメージ名>  
+(例)  
+`docker run -it -v myvol:/tmp/ busybox /bin/sh`
+* データボリュームを削除  
+※データボリュームを削除する場合は、事前にデータボリュームを使っているコンテナを削除しておくこと  
+docker datavolume rm <データボリューム名>  
 
 
 ## docker-machine
