@@ -54,6 +54,9 @@ docker ps -a
 -q: コンテナID だけを表示  
 -l: 最後に作成したコンナテ情報を表示  
 => (例) `docker start -ai $(docker ps -lq)`
+* コンテナのサイズを表示  
+docker ps -as  
+-s: サイズを表示
 * 停止中のコンテナを再開する  
 docker start [option] コンテナID  
 (例)  
