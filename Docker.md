@@ -115,6 +115,15 @@ docker volume prune
 * ボリューム・コンテナ作成と同時にボリュームを作成することも可能(事前のボリューム作成なしで)  
 (例) 次のコマンドを実行すると、new-vol-for-container というボリュームが自動的に作成され、コンテナにマウントされる。  
 `docker run **--name=volume-container -v new-vol-for-container:/mnt** busybox`  
+* ボリューム・コンテナからボリュームのデータをバックアップ  
+docker run --volumes-from <ボリューム・コンテナ名> -v <ホストのバックアップディレクトリ>:<バックアップディレクトリのマウント先> <イメージ名> tar cvf <バックアップディレクトリのマウント先>/<バックアップファイル名> -C / <バックアップディレクトリ>  
+(例)  
+`docker run --volumes-from volume-container -v ~/backup/:/backup/ busybox tar cvf /backup/volume-backup.tar -C / mnt`
+* ボリュームのデータをボリューム・コンテナに復元  
+docker run --volumes-from <ボリューム・コンテナ名> -v <ホストのバックアップディレクトリ>:<バックアップディレクトリのマウント先> <イメージ名> tar xvf <バックアップディレクトリのマウント先>/<バックアップファイル名> -C /  
+(例)  
+`docker run --volumes-from volume-container -v ~/backup/:/backup/ busybox tar xvf /backup/volume-backup.tar -C /`
+
 
 ## docker-machine
 
