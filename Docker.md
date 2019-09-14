@@ -85,17 +85,29 @@ docker container prune
 docker run **-v <ホストディレクトリ>:<マウント先コンテナディレクトリ>** <イメージ名>
 * データボリュームを作成  
 docker volume create --name=<ボリューム名>  
+(例)  
+`docker volume create --name=myvol`
 * データボリュームの一覧を表示  
 docker volume ls
 * ボリュームをマウントしてコンテナを起動  
 docker run **-v <ボリューム名>:<マウント先コンテナディレクトリ>** <イメージ名>  
 (例)  
-`docker run -it -v myvol:/tmp/ busybox /bin/sh`
+`docker run -it -v myvol:/mnt/ busybox /bin/sh`
 * ボリュームを削除  
 ※ボリュームを削除する場合は、事前にボリュームを使っているコンテナを削除しておくこと  
-docker datavolume rm <ボリューム名>  
+docker myvol rm <ボリューム名>  
 * マウントされていないボリュームをまとめて削除  
 docker volume prune
+* ボリューム・コンテナを作成  
+  * ボリュームを作成  
+    docker volume create --name=<ボリューム名>  
+    (例) `docker volume create --name=volforctnr`  
+  * 名前とマウント先を指定して、ボリューム・コンテナ(ボリュームをマウントするコンテナ)を作成  
+    docker run --name=<コンテナ名> **-v <ボリューム名>:<マウント先コンテナディレクトリ>** <イメージ名>  
+    (例) `docker run **--name=volcontainer -v volforctnr:/mnt** busybox`  
+  * ボリューム・コンテナをマウントして、通常のコンテナを作成  
+    docker run **--volumes-from <ボリュームコンナテ名>** イメージ名  
+    (例) `docker run --volumes-from volcontainer -it ubuntu /bin/bash`  
 
 
 ## docker-machine
