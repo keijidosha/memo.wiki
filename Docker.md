@@ -79,10 +79,15 @@ docker container prune
   * コンテナを export  
     docker export [option] (コンテナ名|コンテナID)  
 
-### マウント
+### マウント・ボリューム
 
 * ホストのディレクトリをマウントする  
 docker run **-v <ホストディレクトリ>:<マウント先コンテナディレクトリ>** <イメージ名>
+* データボリュームを作成  
+docker volume create --name=<ボリューム名>  
+* データボリュームの一覧を表示  
+docker volume ls
+
 
 
 ## docker-machine
