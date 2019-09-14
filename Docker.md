@@ -39,6 +39,13 @@ docker run [option] イメージ名[:タグ] [command] [parameters]
     control + P, Control + Q
   * デタッチしたコンテナにアタッチする  
     docker attach <コンテナID>
+* ポート転送をしてバックグラウンドで起動する  
+(例) Apache HTTPD をバックグラウンドで起動し、ホスト上で 8080 に到着したパケットを転送する  
+`docker run -p 8080:80 -d httpd`  
+-p: ホストの受信ポート:コンテナへの転送先ポート  
+-d: バックグラウンドで起動  
+* バックグラウンドで起動しているコンテナを停止  
+docker stop [option] (コンテナID|コンテナ名)
 * 起動中コンテナの一覧を表示  
 docker ps
 * 停止中のコンテナも含めて一覧表示  
