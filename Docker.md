@@ -22,6 +22,8 @@ docker image prune
 `docker tag <変更前のイメージ名:タグ名> <変更後のイメージ名:タグ名>`  
 ※新しいイメージを commit する前に、既存イメージの latest タグを変更しておく  
 => 新しく作成したイメージのタグが latest になり、既存イメージのタグは <none> になってしまうため。
+* イメージのレイヤーを確認する  
+docker history <イメージ名>
 
 ### コンテナ
 
@@ -157,3 +159,9 @@ docker images
 
 * CentOS 7.5 のイメージを取得  
 docker pull centos:centos7.5.1804
+
+## その他
+
+* Docker で使われているストレージドライバーを確認する  
+docker info | grep "Storage Driver"
+
