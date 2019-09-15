@@ -107,14 +107,14 @@ docker volume prune
     docker volume create --name=<ボリューム名>  
     (例) `docker volume create --name=vol-for-container`  
   * 名前とマウント先を指定して、ボリューム・コンテナ(ボリュームをマウントするコンテナ)を作成  
-    docker run --name=<コンテナ名> **-v <ボリューム名>:<マウント先コンテナディレクトリ>** <イメージ名>  
-    (例) `docker run **--name=volume-container -v vol-for-container:/mnt** busybox`  
+    docker run **--name=<コンテナ名> -v <ボリューム名>:<マウント先コンテナディレクトリ>** <イメージ名>  
+    (例) `docker run --name=volume-container -v vol-for-container:/mnt busybox`  
   * ボリューム・コンテナをマウントして、通常のコンテナを作成  
     docker run **--volumes-from <ボリュームコンナテ名>** イメージ名  
     (例) `docker run --volumes-from volume-container -it ubuntu /bin/bash`  
 * ボリューム・コンテナ作成と同時にボリュームを作成することも可能(事前のボリューム作成なしで)  
 (例) 次のコマンドを実行すると、new-vol-for-container というボリュームが自動的に作成され、コンテナにマウントされる。  
-`docker run **--name=volume-container -v new-vol-for-container:/mnt** busybox`  
+`docker run --name=volume-container -v new-vol-for-container:/mnt busybox`  
 * ボリューム・コンテナからボリュームのデータをバックアップ  
 docker run --volumes-from <ボリューム・コンテナ名> -v <ホストのバックアップディレクトリ>:<バックアップディレクトリのマウント先> <イメージ名> tar cvf <バックアップディレクトリのマウント先>/<バックアップファイル名> -C / <バックアップディレクトリ>  
 (例)  
