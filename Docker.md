@@ -39,6 +39,8 @@ docker run [option] イメージ名[:タグ] [command] [parameters]
     control + P, Control + Q
   * デタッチしたコンテナにアタッチする  
     docker attach <コンテナID>
+* コンテナの詳細情報を表示する  
+docker inspect <コンテナID>
 * ポート転送をしてバックグラウンドで起動する  
 (例) Apache HTTPD をバックグラウンドで起動し、ホスト上で 8080 に到着したパケットを転送する  
 `docker run -p 8080:80 -d httpd`  
