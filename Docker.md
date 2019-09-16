@@ -129,7 +129,8 @@ docker run --volumes-from <ボリューム・コンテナ名> -v <ホストの�
 ## ビルド
 
 * Dockerfile からイメージをビルド  
-docker build -t <イメージ名> .
+docker build -t <イメージ名> .  
+-t: '名前:タグ' 形式で名前とオプションのタグを指定
 
 
 ## docker-machine
