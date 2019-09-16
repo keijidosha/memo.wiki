@@ -46,6 +46,9 @@ docker inspect <コンテナID>
 `docker run -p 8080:80 -d httpd`  
 -p: ホストの受信ポート:コンテナへの転送先ポート  
 -d: バックグラウンドで起動  
+* バックグラウンドで実行しているコンテナに接続する  
+docker exec -it (コンテナ名|コンテナID) <コマンド>  
+(例) `docker exec -it alpine-container /bin/bash`
 * バックグラウンドで起動しているコンテナを停止  
 docker stop [option] (コンテナID|コンテナ名)
 * 起動中コンテナの一覧を表示  
