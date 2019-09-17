@@ -52,6 +52,13 @@ loop を使う
       ClassHoge->File: read()
   end
   ```
+* クラスが呼び出される前に配置する  
+`participannt SomeClass`
+* クラスを活性化する  
+`activate SomeClass`
+* クラスを破棄する  
+`destroy SomeClass`
+
 
 ## 色設定
 ```
