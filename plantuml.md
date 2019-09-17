@@ -56,6 +56,8 @@ loop を使う
 `participannt SomeClass`
 * クラスを活性化する  
 `activate SomeClass`
+* クラスを非活性化する  
+`deactivate SomeClass`
 * クラスを破棄する  
 `destroy SomeClass`
 
