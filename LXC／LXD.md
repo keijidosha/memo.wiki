@@ -39,7 +39,9 @@
 `lxc info <コンテナ名>`
 * CentOS7 のコンテナを作成  
 `lxc launch images:centos/7/amd64 <コンテナ名>`  
-使用可能なイメージの一覧  
+* 使用可能なイメージの一覧  
+`lxc image list images:`  
+または   
 https://us.images.linuxcontainers.org/
 * コンテナを開始  
 `lxc start <コンテナ名>`
