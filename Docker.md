@@ -144,6 +144,15 @@ docker network create <ネットワーク名>
 * ネットワークの一覧を表示  
 docker network ls
 
+## Docker Compose
+
+* すべてのコンテナを起動  
+docker-compose up
+* docker-compose.yml に含まれる特定のコンテナだけを起動  
+docker-compose run <コンテナ名>
+* コンテナとネットワークを削除  
+docker-compose down
+
 
 ## docker-machine
 
