@@ -143,6 +143,8 @@ docker build -t <イメージ名> .
 docker network create <ネットワーク名>
 * ネットワークの一覧を表示  
 docker network ls
+* ネットワークを削除  
+docker network rm (ネットワーク名|ネットワークID)
 
 ## Docker Compose
 
@@ -152,8 +154,16 @@ docker-compose up
 docker-compose up -d
 * docker-compose.yml に含まれる特定のコンテナだけを起動  
 docker-compose run <コンテナ名>
+* すべてのコンナテを停止  
+docker-compose stop
+* コンナテを削除  
+docker-compose rm
 * コンテナとネットワークを削除  
 docker-compose down
+* 実行中のコンテナに接続してコマンドを実行  
+docker-compose exec <コンテナ名> <コマンド>  
+(例)  
+`docker-compose exec web /bin/bash`
 
 
 ## docker-machine
