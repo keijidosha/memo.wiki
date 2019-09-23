@@ -148,6 +148,8 @@ docker network ls
 
 * すべてのコンテナを起動  
 docker-compose up
+* すべてのコンテナをバックグラウンドで起動  
+docker-compose up -d
 * docker-compose.yml に含まれる特定のコンテナだけを起動  
 docker-compose run <コンテナ名>
 * コンテナとネットワークを削除  
