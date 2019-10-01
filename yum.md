@@ -7,3 +7,9 @@
 `yum --nogpgcheck --disablerepo=* update *.rpm`
 * ダウンロードしたパッケージをオフラインでインストールする  
 `yum --nogpgcheck --disablerepo=* localinstall *.rpm`
+
+#### yumキャッシュのクリア
+```
+yum clean all
+rm -rf /var/cache/yum/
+```
