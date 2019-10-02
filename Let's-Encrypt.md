@@ -24,3 +24,5 @@ Press Enter to Continue
 `txt _acme-challenge.www xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
 
 DNSサーバーに反映された Enterキーで継続
+
+/etc/letsencrypt/live/<FQDN>/ 以下に、fullchain.pem と privkey.pem が生成されるので、サーバーに配置。
