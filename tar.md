@@ -21,3 +21,9 @@
     tar zxOf xxx.tar.gz “*.txt” | view -
     tar zxOf xxx.tar.gz “*.txt” | vi -R -
     ```
+* ルートディレクトリから属性付きで圧縮する  
+`tar zcvfPp xxx.tar.gz /xxx /zzz`  
+P: ディレクトリ先頭の '/' を取り除かない  
+p: 属性を維持する(スーパーユーザーのデフォルト)  
+  * ルートディレクトリからの解凍は次のようにする  
+`tar zxvfPp xxx.tar.gz`
