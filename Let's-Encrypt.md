@@ -26,3 +26,17 @@ Press Enter to Continue
 DNSサーバーに反映された Enterキーで継続
 
 /etc/letsencrypt/live/<FQDN>/ 以下に、fullchain.pem と privkey.pem が生成されるので、サーバーに配置。
+
+## その他
+
+* スタンドアローンで証明書発行  
+=> certbot がポート80 で Listen し、認証用ファイルを用意する  
+    ```
+    certbot certonly --standalone -d www.hoge.com -m fuga@hoge.com --agree-tos -n
+    ```
+* HTTPサーバーと別のマシン(Mac)で証明書発行をリクエスト  
+=> 実行すると xxx な内容で .well-known/acme-challenge/xxx ファイルを作成して、と表示されるので、DocumentRoot 以下にファイルを作成して Eterキーを押す。すると、該当するファイルがあるか、HTTPサーバーに確認のリクエストが飛ぶ。
+    ```
+    sudo certbot certonly --manual --domain www.hoge.com
+    ```
+
