@@ -27,6 +27,19 @@ DNSサーバーに反映された Enterキーで継続
 
 /etc/letsencrypt/live/<FQDN>/ 以下に、fullchain.pem と privkey.pem が生成されるので、サーバーに配置。
 
+## ECC証明書を発行
+
+* 秘密鍵を作成  
+openssl ecparam -name prime256v1 -genkey -out private.key
+* CSRを作成  
+openssl req -new -sha256 -key private.key -out server.csr
+* 証明書発行をリクエスト  
+証明書やログなどはカレントディレクトリに出力  
+表示された認証iD を DNS に登録  
+certbot certonly --manual --preferred-challenge=dns -d "*.hoge.com" --csr server.csr --cert-path server.pem --fullchain-path fullchain.pem --work-dir . --config-dir . --logs-dir .
+
+(参考) [MyDNS.jpのLet's Encrypt証明書を ECDSA対応にしつつ、DNS認証を通す](https://tkx.hatenablog.jp/entry/2018/11/04/235920)
+
 ## その他
 
 * スタンドアローンで証明書発行  
