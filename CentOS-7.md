@@ -80,9 +80,7 @@ hostnamectl set-hostname <新しいホスト名>
     `firewall-cmd --reload`
 * 禁止  
   * 送信先IP、ポートを指定して禁止する例  
-    ```
-    firewall-cmd --permanent --direct --add-rule ipv4 filter OUTPUT 1 -m tcp -p tcp -d 192.168.1.1 --dport 80 -j DROP
-    ````  
+    firewall-cmd --permanent --direct --add-rule ipv4 filter OUTPUT 1 -m tcp -p tcp -d 192.168.1.1 --dport 80 -j DROP  
     解除する時は --add-rule を --remove-rule にして、残りのパラメーターはそのままで実行
 
 ## サービス系
