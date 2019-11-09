@@ -198,4 +198,5 @@ https://us.images.linuxcontainers.org/
 `lxc storage info <プール名>`
 * 作成したストレージプールを使ってコンテナを作成  
 `lxc launch -p lanprofile -s pool2 images:centos/7/amd64 <コンテナ名>`
-
+* プロファイルのデフォルトストレージを変更  
+`lxc profile device set lanprofile root pool pool2`
