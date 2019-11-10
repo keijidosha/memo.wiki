@@ -200,3 +200,23 @@ https://us.images.linuxcontainers.org/
 `lxc launch -p lanprofile -s pool2 images:centos/7/amd64 <コンテナ名>`
 * プロファイルのデフォルトストレージを変更  
 `lxc profile device set lanprofile root pool pool2`
+
+#### ストレージプールを LVM で作成
+
+* バーテションを作成  
+  ```
+  sudo fdisk /dev/sdc
+  Command (m for help): n
+  Partition type
+     p   primary (0 primary, 0 extended, 4 free)
+     e   extended (container for logical partitions)
+  Select (default p): p
+  Partition number (1-4, default 1): 
+  First sector (2048-629145599, default 2048): 
+  Last sector, +sectors or +size{K,M,G,T,P} (2048-629145599, default 629145599): 
+  
+  Created a new partition 1 of type 'Linux' and of size 300 GiB.
+  Command (m for help): w
+  ```
+* ブロックデバイスとして作成したパーティションを指定し、ストレージプールを作成  
+`lxc storage create lvmpool lvm source=/dev/sdc1`
