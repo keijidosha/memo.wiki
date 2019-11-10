@@ -220,3 +220,34 @@ https://us.images.linuxcontainers.org/
   ```
 * ブロックデバイスとして作成したパーティションを指定し、ストレージプールを作成  
 `lxc storage create lvmpool lvm source=/dev/sdc1`
+
+### コンテナを別のストレージプールに移動
+#### 流れ
+1. イメージ作成
+1. プロファイルとストレージプールを指定して、イメージからコンテナを別の名前で作成
+1. 元のコンテナを削除
+1. 作成したコンテナをリネーム
+1. イメージを削除
+
+#### 手順
+
+* コンテナからイメージを作成  
+`lxc publish hoge-container --alias hoge-image`
+* イメージ一覧を表示して確認  
+`lxc image list`
+* プロファイルとストレージプールを指定して、イメージからコンテナを作成  
+`lxc init hoge-image -p lanprofile -s lvmpool hoge2-container`
+* コンテナの一覧を表示して作成されているか確認  
+`lxc list`
+* コンテナの情報を表示して確認  
+`lxc info hoge2-container`
+* 元のコンナテを削除  
+`lxc delete hoge-container`
+* 作成したコンテナを元のコンテナの名前でリネーム  
+`lxc mv hoge2-container hoge-container`
+* コンナテ一覧を表示して確認  
+`lxc list`
+* 作成したイメージを削除  
+`lxc image delete hoge-image`
+* イメージの一覧を表示して削除されたか確認  
+`lxc image list`
