@@ -256,3 +256,15 @@ https://us.images.linuxcontainers.org/
 `lxc image delete hoge-image`
 * イメージの一覧を表示して削除されたか確認  
 `lxc image list`
+
+## トラブルシューティング
+
+### publish
+* publish しようとすると「Error: Failed to copy file content: write /var/lib/lxd/images/lxd_build_xxx: no space left on device」というメッセージが出力される  
+原因: /var/lib/lxd/images(があるバーティション)の残り容量が少ない  
+解決策: /var/lib/lxd/images を余裕のある別のパーティションに移動し、シンボリックリンクをはる  
+(例)  
+  ```
+  sudo mv /var/lib/lxd/images /data/
+  sudo ln -s /data/images /var/lib/lxd/
+  ```
