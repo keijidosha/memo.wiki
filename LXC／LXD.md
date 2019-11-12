@@ -156,8 +156,9 @@ https://us.images.linuxcontainers.org/
 
 あとはコンテナ起動時に DHCP サーバから IPアドレスを取得する設定をする
 
-## ディスク容量が足りなくなったので、LVM を用意してストレージプールを作成
-### ボリュームグループを作成
+## ストレージプール
+### ディスク容量が足りなくなったので、LVM を用意してストレージプールを作成
+#### ボリュームグループを作成
 * パーティションを作成  
   `sudo fdisk /dev/sdb`  
   
@@ -193,7 +194,7 @@ https://us.images.linuxcontainers.org/
   /dev/mapper/VGdata-LVdata /data ext4 defaults,noatime 0 0
   ```
 
-### ストレージプールを作成してコンテナを作成
+#### ストレージプールを作成してコンテナを作成
 * ストレージプール用ディレクトリを作成(パーティション直下にストレージプールを作成できない)  
 `sudo mkdir /data/lxd`  
 `lxc storage create pool2 dir source=/data/lxd`
@@ -206,7 +207,7 @@ https://us.images.linuxcontainers.org/
 * プロファイルのデフォルトストレージを変更  
 `lxc profile device set lanprofile root pool pool2`
 
-## ストレージプールを LVM で作成
+### ストレージプールを LVM で作成
 
 * バーテションを作成  
   ```
@@ -226,15 +227,15 @@ https://us.images.linuxcontainers.org/
 * ブロックデバイスとして作成したパーティションを指定し、ストレージプールを作成  
 `lxc storage create lvmpool lvm source=/dev/sdc1`
 
-## コンテナを別のストレージプールに移動
-### 流れ
+### コンテナを別のストレージプールに移動
+#### 流れ
 1. イメージ作成
 1. プロファイルとストレージプールを指定して、イメージからコンテナを別の名前で作成
 1. 元のコンテナを削除
 1. 作成したコンテナをリネーム
 1. イメージを削除
 
-### 手順
+#### 手順
 
 * コンテナからイメージを作成  
 `lxc publish hoge-container --alias hoge-image`
@@ -256,6 +257,21 @@ https://us.images.linuxcontainers.org/
 `lxc image delete hoge-image`
 * イメージの一覧を表示して削除されたか確認  
 `lxc image list`
+
+### ボリューム
+
+* ボリュームの作成  
+`lxc storage volume create <ストレージプール名> <作成するボリューム名>`
+* ボリュームの情報を表示  
+`lxc storage volume show <ストレージプール名> <表示するボリューム名>`
+* ボリュームの一覧を表示  
+`lxc storage volume list <表示対象ストレージプール名>`
+* ボリュームをコンテナにマウント  
+`lxc storage volume attach <ストレージプール名> <ボリューム名> <コンテナ名> <マウントポイント>`  
+※コンテナ起動中でもマウント可能
+* ボリュームをデタッチ  
+`lxc storage volume detach <ストレージプール名> <ボリューム名> <コンテナ名>`
+
 
 ## トラブルシューティング
 
