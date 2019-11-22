@@ -858,7 +858,7 @@ func main() {
 
 * ループで channel からデータを受信する  
   ```golang
-  for v := ch {
+  for v := range ch {
       // ループ処理
   }
   ```
