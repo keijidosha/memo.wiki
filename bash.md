@@ -148,6 +148,11 @@ do
 done < readme.txt
 ```
 
+標準入力から 1行ずつ読み込んで処理する
+```bash
+ls -1 | while read line; do echo $line; done
+```
+
 ## その他
 #### shell script samples
 * find を実行した結果、見つかったファイルの行数が 1行以上の場合だけ、条件が成立し、処理を実行。  
