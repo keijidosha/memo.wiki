@@ -803,9 +803,9 @@ func main() {
         fmt.Printf( "%v\n",   err )     // open hoge.txt: no such file or directory
         switch v := err.(type) {
         case *os.PathError:
-            fmt.Println( "Path error:", v )
+            fmt.Println( "Path error:", v )    // Path error: open hoge.txt: no such file or directory
         default:
-            fmt.Println( "Unknown error:", v )
+            fmt.Println( "Unknown error:", v )    // この行には分岐しない
         }
         return
     }
