@@ -90,6 +90,16 @@ https://us.images.linuxcontainers.org/
 `lxc --version`
 * lxd のバージョンを表示  
 `lxd --version`
+* コマンド実行  
+  * 普通に実行する場合  
+  `lxc exec <コンテナ名> bash`
+  * ハイフンで始まるオプションなどを指定する場合  
+  -- を指定する。指定しないと lxc コマンドに対するオプションと判断される。  
+  `lxc exec <コンテナ名> -- ls -l`
+  * コンテナ上でパイプを使う場合  
+  bash -c などを使う  
+  `lxc exec <コンテナ名> -- bash -c "lsof | grep deleted"`  
+  `lxc exec <コンテナ名> -- sh -c "lsof | vi -R -"`  
 
 ## ファイルアップロード/ダウンロード
 ### アップロード
