@@ -251,6 +251,59 @@ docker images
 * CentOS 7.5 のイメージを取得  
 docker pull centos:centos7.5.1804
 
+## Docker で NFSサーバー
+
+vi Dockerfile
+```
+FROM centos:centos7
+
+LABEL maintainer="Hoge<hoge@xxx.com>"
+
+# Overwrite MOUNTPOINT by using --env at "docker run"
+ENV MOUNTPOINT="/tmp"
+
+RUN mkdir -p ${MOUNTPOINT} && chmod 777 ${MOUNTPOINT}
+
+# Install reequired packages
+RUN yum install -y nfs-utils
+
+# Place s6-overlay to enable services
+ADD https://github.com/just-containers/s6-overlay/releases/download/v1.21.4.0/s6-overlay-amd64.tar.gz /tmp/
+RUN tar xzf /tmp/s6-overlay-amd64.tar.gz -C / --exclude="./bin"
+RUN tar xzf /tmp/s6-overlay-amd64.tar.gz -C /usr ./bin
+
+RUN mkdir -p /etc/cont-init.d \
+    && printf "#!/usr/bin/with-contenv sh\nexportfs -r" >> /etc/cont-init.d/00-config
+
+RUN mkdir -p /etc/services.d/rpcbind \
+    && printf "#!/usr/bin/with-contenv sh\nrpcbind -f" >> /etc/services.d/rpcbind/run \
+    && chmod 755 /etc/services.d/rpcbind/run \
+    && cat /etc/services.d/rpcbind/run
+
+RUN mkdir -p /etc/services.d/mountd \
+    && printf "#!/usr/bin/execlineb  -P\nforeground { rpc.nfsd -N 2 -N 3 }\nrpc.mountd -F -N 2 -N 3" >> /etc/services.d/mountd/run \
+    && chmod 755 /etc/services.d/mountd/run \
+    && cat /etc/services.d/mountd/run
+
+# Expose ports for NFS
+EXPOSE 111/udp 111/tcp 2049/udp 2049/tcp
+
+RUN echo "${MOUNTPOINT} *(ro,fsid=0,root_squash,no_subtree_check,insecure)" >> /etc/exports
+RUN ls -la /etc/services.d/mountd
+
+# Kick init script of s6-overlay
+ENTRYPOINT /init
+```
+
+```
+docker build -t nfs-server1 .
+docker run -it --rm --net host --privileged nfs-server1
+```
+
+※docker-machine だとエラーが発生(Unable to access /proc/fs/nfsd)。Ubunt 18.04 では成功。
+
+(参考) [Dockerコンテナ同士のNFSのサーバ・クライアント疎通サンプル](http://otiai10.hatenablog.com/entry/2018/03/22/175016)
+
 ## その他
 
 * Docker で使われているストレージドライバーを確認する  
