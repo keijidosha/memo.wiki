@@ -80,6 +80,8 @@ q/
 * 大文字・小文字  
   * 同一視する: set ic
   * 識別する: set noic
+* 末尾まで検索したら先頭に戻らないようにする  
+set nowrapscan
 
 ## netrw
 
