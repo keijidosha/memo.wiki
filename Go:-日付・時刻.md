@@ -4,7 +4,7 @@
   utc, _ := time.LoadLocation("UTC")
   now := time.Now().In(utc)
   ```
-## 日付
+## 文字列に変換
 日付をフォーマットして文字列に変換
 
 ```go
@@ -30,4 +30,12 @@ fmt.Println(now.Format("2006-01-02T15:04:05.000Z"))
 fmt.Println(now.Format("2006-01-02T15:04:05.999Z"))
 // 2019-11-25T11:55:35.587Z
 ```
+
+## 文字列から変換
+
+* "時:分:秒.マイクロ秒" を日時に変換  
+   ```
+   import "time"
+   parsedTime, err := time.Parse("15:04:05.00000", "09:30:25.123456")
+   ```
 
