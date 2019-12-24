@@ -177,7 +177,8 @@ var str string = hoge.(string)
 fmt.Println(str)
 ```
 
-変換の左辺でステータスを受け取り、型変換可能に成功した場合だけ処理実行する
+変換の左辺でステータスを受け取り、型変換可能に成功した場合だけ処理実行する。  
+このようにすると変数(hoge)が nil でも実行時エラーにならない(ok が false になる)。
 
 ```golang
 var hoge interface{} = "hoge"
