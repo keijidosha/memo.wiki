@@ -154,6 +154,35 @@ export PATH=$PATH:/usr/local/go/bin
   }
   ```
 
+#### 型変換
+
+##### interface{} からの型変換
+
+interface{} はそのまま型付きの変数に代入できない。
+```golang
+var hoge interface{} = "hoge"
+var str string = hoge
+```
+次のエラーが発生。  
+> cannot use hoge (type interface {}) as type string in assignment: need type assertion
+
+次のように型指定して変化する。
+
+```golang
+var hoge interface{} = "hoge"
+var str string = hoge.(string)
+fmt.Println(str)
+```
+
+変換の左辺でステータスを受け取り、型変換可能に成功した場合だけ処理実行する
+
+```golang
+var hoge interface{} = "hoge"
+str, ok := hoge.(string)
+if ok {
+    fmt.Println(str)
+}
+```
 
 ### 使用
 * 変数初期化
