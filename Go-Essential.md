@@ -1,5 +1,6 @@
 Table of Contents
 =================
+
 * [Table of Contents](#table-of-contents)
    * [インストール](#インストール)
       * [Mac](#mac)
@@ -8,6 +9,8 @@ Table of Contents
    * [関数呼び出し](#関数呼び出し)
    * [変数](#変数)
       * [型](#型)
+         * [型変換](#型変換)
+            * [interface{} からの型変換](#interface-からの型変換)
       * [使用](#使用)
    * [制御](#制御)
       * [for](#for)
