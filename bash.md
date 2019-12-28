@@ -153,6 +153,18 @@ done < readme.txt
 ls -1 | while read line; do echo $line; done
 ```
 
+ワンライナー(ループ内)でバッグラウンド実行する  
+```bash
+for F in *.json; do hoge $F &; done
+```
+このようにセミコロン(;)の前に & があると「-bash: syntax error near unexpected token `;'」というエラーになる。  
+(解決策)  
+次のようにセミコロン(;)と & の間に何かコマンドを入れておく。
+```bash
+for F in *.json; do hoge $F & sleep 0; done
+```
+
+
 ## その他
 #### shell script samples
 * find を実行した結果、見つかったファイルの行数が 1行以上の場合だけ、条件が成立し、処理を実行。  
