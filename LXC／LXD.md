@@ -286,6 +286,38 @@ https://us.images.linuxcontainers.org/
 * ボリュームをデタッチ  
 `lxc storage volume detach <ストレージプール名> <ボリューム名> <コンテナ名>`
 
+### ネットワークデバイス
+
+* ネットワークデバイスの一覧を表示  
+lxc network list
+* ネットワークデバイスに割り当てる DHCP の範囲を設定  
+lxc network set lxdbr0 ipv4.dhcp.ranges 192.168.100.10-192.168.100.99
+* ネットワークデバイスの詳細を表示(使用しているコンテナの一覧など)  
+lxc network show lxdbr0
+* コンテナにネットワークデバイスを追加割り当て  
+lxc network attach lxdbr0 <コンテナ名> eth1
+* コンテナに割り当てるIPアドレスを設定  
+コンテナ自体は DHCP で IP アドレスを要求  
+それに対して、設定された IPアドレスを返す  
+lxc config device set <コンテナ名> eth1 ipv4.address 192.168.100.200
+* コンテナからネットワークデバイスを削除  
+lxc config device remove <コンテナ名> eth0 nic name=eth0
+* ネットワークデバイスの DHCPアドレスリース一覧を表示  
+lxc network list-leases lxdbr0
+* ネットワークデバイスを追加したら、そのデバイスに対して DHCP を有効にする  
+  ```
+  vi /etc/sysconfig/network-scripts/ifcfg-eth1
+  DEVICE=eth1
+  BOOTPROTO=dhcp
+  ONBOOT=yes
+  HOSTNAME=ash-state
+  NM_CONTROLLED=no
+  TYPE=Ethernet
+  MTU=
+  DHCP_HOSTNAME=`hostname`
+  ```
+
+
 
 ## トラブルシューティング
 
