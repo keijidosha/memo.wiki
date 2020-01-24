@@ -1,3 +1,5 @@
+## Tips
+
 * FTPサーバを起動・停止する
   * 起動  
   ```sudo launchctl load -w /System/Library/LaunchDaemons/ftp.plist```
@@ -14,3 +16,18 @@
 デフォルトに戻す場合は  
 `defaults delete com.apple.screencapture location; killall SystemUIServer`  
 (参考) [Mac - スクリーンショットで撮影した画像の保存場所を変更](https://pc-karuma.net/mac-customize-screencapture-location/)
+
+## pmset
+
+|項目名|説明|
+|:---|---|
+|sleep|スリープさせるまでの時間|
+|displaysleep|ディスプレイをスリープさせるまでの時間|
+|womp|ネットワークからのスリープ解除を - 1:有効, 0:無効|
+|ttyskeepawake|リモートログイン中は - 1:スリープしない, 0:する|
+|hibernatemode|0:sleep, 3:safe sleep, 25:deep sleep|
+
+
+* pmset sleepnow  
+今すぐスリープする
+
