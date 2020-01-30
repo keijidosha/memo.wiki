@@ -49,3 +49,12 @@
 },
 "files.trimTrailingWhitespace": true
 ```
+
+## Plugins
+### Bookmarks
+
+|機能|キー|
+|---|---|
+|トグル|command + option + K|
+|前のブックマークへ|command + option + J|
+|次のブックマークへ|command + option + K|
