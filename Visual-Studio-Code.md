@@ -53,6 +53,8 @@
 ## Plugins
 ### Bookmarks
 
+https://marketplace.visualstudio.com/items?itemName=alefragnani.Bookmarks
+
 |機能|キー|
 |---|---|
 |トグル|command + option + K|
