@@ -286,6 +286,18 @@ https://us.images.linuxcontainers.org/
 * ボリュームをデタッチ  
 `lxc storage volume detach <ストレージプール名> <ボリューム名> <コンテナ名>`
 
+## コンテナを別の LXD にコピー(エクスポート・インポート)
+### エクスポート元
+1. lxc snapshot hoge
+1. lxc info --verbose hoge
+1. lxc publish hoge/snap0 --alias hoge_exp
+1. lxc image export hoge_exp  
+TARBALL が作成される
+
+### インポート先
+1. lxc image import xxx.tar.gz --alias hoge_exp
+1. lxc init [-p lanprofile] hoge_exp hoge
+
 ### ネットワークデバイス
 
 * ネットワークデバイスの一覧を表示  
