@@ -64,6 +64,8 @@ Vagrant でインストールした CentOS は、タイムゾーンが UTC に�
   UTC=fales
   ```
   sudo ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
+- Ubuntu  
+  sudo timedatectl set-timezone Asia/Tokyo
 
 ## ゲストOS削除
 `vagrant destroy`
