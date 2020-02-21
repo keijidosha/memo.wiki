@@ -25,7 +25,7 @@ Table of Contents
    * [コンテナを別の LXD にコピー(エクスポート・インポート)](#コンテナを別の-lxd-にコピーエクスポートインポート)
       * [エクスポート元](#エクスポート元)
       * [インポート先](#インポート先)
-      * [ネットワークデバイス](#ネットワークデバイス)
+   * [ネットワークデバイス](#ネットワークデバイス)
    * [トラブルシューティング](#トラブルシューティング)
       * [publish](#publish)
 
@@ -307,7 +307,7 @@ lxc delete hoge/snap0
 1. lxc image import xxx.tar.gz --alias hoge_exp
 1. lxc init [-p lanprofile] hoge_exp hoge
 
-### ネットワークデバイス
+## ネットワークデバイス
 
 * ネットワークデバイスの一覧を表示  
 lxc network list
