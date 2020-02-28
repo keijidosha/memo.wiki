@@ -50,6 +50,8 @@ hostnamectl set-hostname <新しいホスト名>
 `firewall-cmd --list-services [--zone=public] [--permanent]`
     * サービスで定義されたポート番号を確認  
       /usr/lib/firewalld/services/ ディレクトリにある XML ファイルの内容を確認する  
+    * 登録可能なサービス名を一覧表示  
+      `firewall-cmd --get-services`
   * 解放された**ポート**の一覧を表示  
 `firewall-cmd --list-ports [--zone=public] [--permanent]`
   * 設定一覧を表示する  
