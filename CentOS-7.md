@@ -87,6 +87,8 @@ hostnamectl set-hostname <新しいホスト名>
 * サービスの一覧を表示(chkconfig --list)  
 systemctl list-unit-files  
 systemctl list-units  
+systemctl list-unit-files --type=service  
+systemctl list-units --type=service  
 * サービス起動・停止・再起動(service xxx {start|stop|restart}  
 service httpd start => systemctl start httpd.service  
 service httpd stop => systemctl stop httpd.service  
