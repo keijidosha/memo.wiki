@@ -247,6 +247,15 @@ exit
 docker images
 ```
 
+### docker-compose
+
+```
+curl -L https://github.com/docker/compose/releases/download/<バージョン>/docker-compose-`uname -s`-`uname -m` -o /usr/local/bin/docker-compose
+chmod +x /usr/local/bin/docker-compose
+```
+
+[Release docker/compose](https://github.com/docker/compose/releases/)
+
 ## 応用
 
 * CentOS 7.5 のイメージを取得  
