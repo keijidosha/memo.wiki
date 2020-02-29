@@ -52,6 +52,17 @@ https://app.vagrantup.com/bento
   
   end
   ```
+
+## 設定
+### ディスクサイズ指定・拡張
+
+* プラグインインストール  
+`vagrant plugin install vagrant-disksize`
+* Vagrantfile に設定を追記  
+`config.disksize.size = '32GB'`
+
+(参考) [Vagrantfileに一行書くだけでVMのディスク容量を増やす方法](https://qiita.com/yut_h1979/items/c84c490053877beee5c1)
+
 ## CentOS のタイムゾーンを Asia/Tokyo に設定
 Vagrant でインストールした CentOS は、タイムゾーンが UTC になっているので JST に変更
 
