@@ -211,7 +211,8 @@ docker-machine rm <マシン名>
 1. sudo apt upgrade
 1. sudo apt install docker.io
 1. docker -v
-1. sudo usermod -aG docker $USER
+1. sudo usermod -aG docker $USER  
+=> 再ログイン後に反映
 
 ### CentOS
 1. sudo yum remove docker docker-common docker-selinux docker-engine
