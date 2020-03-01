@@ -260,6 +260,8 @@ chmod +x /usr/local/bin/docker-compose
 
 * CentOS 7.5 のイメージを取得  
 docker pull centos:centos7.5.1804
+* **ホスト(Vagrant)のディレクトリをマウント**して**一時的な CentOS 7.5 のコンテナを作成**して bash を起動し、終わったら削除する  
+`docker run -it --rm -v /vagrant/:/mnt centos:centos7.5.1804 bash`
 
 ## Docker で NFSサーバー
 
