@@ -290,6 +290,9 @@ https://us.images.linuxcontainers.org/
 * ボリュームをデタッチ  
 `lxc storage volume detach <ストレージプール名> <ボリューム名> <コンテナ名>`
 
+* ホストのディレクトリをコンテナと共有  
+lxc config device add <コンテナ名> <共有名> disk source=<ホストのディレクトリ> path=<コンテナのディレクトリ>
+
 ## コンテナを別の LXD にコピー(エクスポート・インポート)
 ### エクスポート元
 1. lxc snapshot hoge
