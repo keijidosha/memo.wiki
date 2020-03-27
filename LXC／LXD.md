@@ -354,3 +354,9 @@ lxc network list-leases lxdbr0
   sudo mv /var/lib/lxd/images /data/
   sudo ln -s /data/images /var/lib/lxd/
   ```
+
+文字化け対策になるかも
+
+```
+localedef -vc -i ja_JP -f UTF-8 ja_JP.UTF-8
+```
