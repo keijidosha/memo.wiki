@@ -104,6 +104,10 @@ https://us.images.linuxcontainers.org/
   bash -c などを使う  
   `lxc exec <コンテナ名> -- bash -c "lsof | grep deleted"`  
   `lxc exec <コンテナ名> -- sh -c "lsof | vi -R -"`  
+* ホストのディレクトリをコンテナにマウント  
+`lxc config device add <コンテナ名> <デバイス名> disk source=<ホスト側マウント元ディレクトリ> path=<コンテナディレクトリ>`  
+(例)  
+`lxc config device add linuxcontainer vagrant disk source=/vagrant/ path=/vagrant/`
 
 ## ファイルアップロード/ダウンロード
 ### アップロード
