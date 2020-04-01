@@ -56,7 +56,7 @@ date +%Y%m%d%H%M%S
   date --date "20190720 90 days ago" +%y%m%d
   * 指定した日付から90日後  
   date --date "20190720 90 days" +%y%m%d
-  * UNIX時間を表示
+  * UNIX時間を表示  
   date +%s
 
 ### 日付(時刻)をファイル名にする
