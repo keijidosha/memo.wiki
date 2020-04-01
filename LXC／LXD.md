@@ -360,7 +360,7 @@ lxc network list-leases lxdbr0
   DEVICE=eth1
   BOOTPROTO=dhcp
   ONBOOT=yes
-  HOSTNAME=ash-state
+  HOSTNAME=mymchine
   NM_CONTROLLED=no
   TYPE=Ethernet
   MTU=
