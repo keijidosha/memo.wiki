@@ -176,7 +176,29 @@ https://us.images.linuxcontainers.org/
   ```  
   `sudo chmod 755 /etc/rc.local`
 
-あとはコンテナ起動時に DHCP サーバから IPアドレスを取得する設定をする
+あとはコンテナ起動時に DHCP サーバから IPアドレスを取得する設定をする  
+(例)  
+```
+DEVICE=eth0
+BOOTPROTO=dhcp
+ONBOOT=yes
+HOSTNAME=mycentos
+NM_CONTROLLED=no
+TYPE=Ethernet
+MTU=
+DHCP_HOSTNAME=mycentos
+```
+
+### 作成済みのコンテナに外部から接続可能な NIC を追加
+
+```
+lxc network attach <ホスト側のプロミスキャスなNIC> <コンテナ名> <コンテナに割り当てるNIC>
+```
+
+(例)  
+```
+lxc network attach eth0 mycentos eth1
+```
 
 ## ストレージプール
 ### ディスク容量が足りなくなったので、LVM を用意してストレージプールを作成
