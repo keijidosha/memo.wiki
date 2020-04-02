@@ -367,7 +367,16 @@ lxc network list-leases lxdbr0
   DHCP_HOSTNAME=`hostname`
   ```
 
+## Tips
 
+* `lxc exec <コンテナ名> bash` で接続した時に読み込まれる設定  
+.bash_profile は読み込まれない。  
+.bashrc に記述しておく。  
+(例)  
+  ```
+  # vi ~/.bashrc
+  export LANG=ja_JP.UTF-8
+  ```
 
 ## トラブルシューティング
 
