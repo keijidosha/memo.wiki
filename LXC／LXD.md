@@ -377,6 +377,7 @@ lxc network list-leases lxdbr0
   # vi ~/.bashrc
   export LANG=ja_JP.UTF-8
   ```
+  => /etc/bashrc の末尾にでも記述しておくと全ユーザーに反映する。
 
 ## トラブルシューティング
 
