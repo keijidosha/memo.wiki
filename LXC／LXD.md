@@ -349,7 +349,9 @@ lxc network attach lxdbr0 <コンテナ名> eth1
 * コンテナに割り当てるIPアドレスを設定  
 コンテナ自体は DHCP で IP アドレスを要求  
 それに対して、設定された IPアドレスを返す  
-lxc config device set <コンテナ名> eth1 ipv4.address 192.168.100.200
+lxc config device set <コンテナ名> eth1 ipv4.address 192.168.100.200  
+(コンテナに割り当てられたIPを表示)  
+lxc config device show <コンテナ名>
 * コンテナからネットワークデバイスを削除  
 lxc config device remove <コンテナ名> eth0 nic name=eth0
 * ネットワークデバイスの DHCPアドレスリース一覧を表示  
