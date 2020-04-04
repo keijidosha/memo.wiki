@@ -1,4 +1,4 @@
-## sudo を使って特定のユーザになる権限だけを与える。
+### sudo を使って特定のユーザになる権限だけを与える。
 1. su でユーザを切り替えるだけの shll script を作成。  
     ```
     cat /usr/local/bin/sufoo.sh
@@ -15,3 +15,7 @@
     ```
     %foousers  ALL=(root)      NOPASSWD: /usr/local/bin/sufoo.sh
     ```
+
+### sudo のタイムアウト時間を設定
+
+/etc/sudoers の timestamp_timeout にタイムアウトを分で設定
