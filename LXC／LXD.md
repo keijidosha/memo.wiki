@@ -398,3 +398,20 @@ lxc network list-leases lxdbr0
 ```
 localedef -vc -i ja_JP -f UTF-8 ja_JP.UTF-8
 ```
+
+### Vagrant でインストールした Ubuntu 18.04 で lxc のコマンド補完が効かない
+
+```
+sudo  cp -p /usr/share/bash-completion/completions/lxc /etc/bash_completion.d/
+```
+この状態で `. /etc/bash_completion.d/lxc` すると「-bash: _have: command not found」というエラーが発生する。  
+そこで sudo vi /etc/bash_completion.d/lxc して、先頭に次の行を追加して回避。
+```
+_have()
+{
+    # Completions for system administrator commands are installed as well in
+    # case completion is attempted via `sudo command ...'.
+    PATH=$PATH:/usr/sbin:/sbin:/usr/local/sbin type $1 &>/dev/null
+}
+```
+(参考) [v1.3.6 installed via Homebrew on macOS causes Bash `_have` error #500](https://github.com/Backblaze/B2_Command_Line_Tool/issues/500#issuecomment-450400179)
