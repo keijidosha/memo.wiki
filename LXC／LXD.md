@@ -340,6 +340,8 @@ lxc delete hoge/snap0
 
 * ネットワークデバイスの一覧を表示  
 lxc network list
+* ネットワークデバイスの IPアドレスを設定  
+lxc network set lxdbr0 ipv4.address 192.168.100.1/24
 * ネットワークデバイスに割り当てる DHCP の範囲を設定  
 lxc network set lxdbr0 ipv4.dhcp.ranges 192.168.100.10-192.168.100.99
 * ネットワークデバイスの詳細を表示(使用しているコンテナの一覧など)  
