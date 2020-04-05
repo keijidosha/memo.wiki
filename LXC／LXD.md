@@ -354,6 +354,10 @@ lxc network attach lxdbr0 <コンテナ名> eth1
 lxc config device set <コンテナ名> eth1 ipv4.address 192.168.100.200  
 (コンテナに割り当てられたIPを表示)  
 lxc config device show <コンテナ名>
+* コンテナの NIC に割り当てられた MACアドレスを表示  
+lxc config get container volatile.eth0.hwaddr
+* コンテナの NIC に MACアドレスを設定  
+lxc config set container volatile.eth0.hwaddr 00:11:22:33:44:55
 * コンテナからネットワークデバイスを削除  
 lxc config device remove <コンテナ名> eth0 nic name=eth0
 * ネットワークデバイスの DHCPアドレスリース一覧を表示  
