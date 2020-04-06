@@ -8,7 +8,7 @@
 * (正解) /var/log が /opt/log にコピーされます。  
 `rsync -auv /var/log /opt`
 
-## Mac で rsync する時の文字化け対策
+## Mac で rsync する時のパス文字化け対策
 Mac の UTF-8 が他のマシンと異なるところから、濁点、半濁点が正しく処理できない場合
 
 * バージョン3 の rsync をインストール  
