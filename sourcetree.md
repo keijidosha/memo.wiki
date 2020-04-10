@@ -6,3 +6,6 @@
   [log]
       follow = 1
   ```
+* SSH接続がうまくいかない場合は  
+~/.ssh/config で「Host bitbucket.org」の設定を確認。  
+指定されている秘密鍵に対応する公開鍵が BitBucket に登録されているかどうかなど。
