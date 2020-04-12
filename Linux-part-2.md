@@ -11,7 +11,8 @@
 1. echo -e '/usr/local/lib/faketime/libfaketime.so.1' > /etc/ld.so.preload
 1. export DONT_FAKE_MONOTONIC=1
 1. export FAKETIME_CACHE_DURATION=1
-1. export DONT_FAKE_MONOTONIC=1
+1. export DONT_FAKE_MONOTONIC=1  
+これを指定しておかないと Java でエラーが発生する?
 
 #### プログラムから見た日時を変更
 * 指定した日時にを変更する  
