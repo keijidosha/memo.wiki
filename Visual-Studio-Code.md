@@ -33,6 +33,7 @@
 |---|--------|
 |マークダウンプレビュー|command + shift + V|
 |サイドバーの表示/非表示|command + B|
+|エディター表示を分割|command + option + control + \\
 
 
 ### ファイル系
