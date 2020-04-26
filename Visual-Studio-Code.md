@@ -31,8 +31,9 @@
 ### 表示系
 |動作|キー操作|
 |---|--------|
-|マークダウンプレビュー|command + shift + V|
 |サイドバーの表示/非表示|command + B|
+|ファイル一覧を表示|command + shift + E|
+|マークダウンプレビュー|command + shift + V|
 |エディター表示を分割|command + option + control + \\
 
 
