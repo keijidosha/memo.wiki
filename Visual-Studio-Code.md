@@ -35,6 +35,7 @@
 |ファイル一覧を表示|command + shift + E|
 |マークダウンプレビュー|command + shift + V|
 |エディター表示を分割|command + option + control + \\
+|ファイルのタブを表示・非表示切り替え|command + control + w|
 
 
 ### ファイル系
