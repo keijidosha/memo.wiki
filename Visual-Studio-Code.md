@@ -80,4 +80,4 @@ https://marketplace.visualstudio.com/items?itemName=alefragnani.Bookmarks
 |---|---|
 |トグル|command + option + K|
 |前のブックマークへ|command + option + J|
-|次のブックマークへ|command + option + K|
+|次のブックマークへ|command + option + L|
