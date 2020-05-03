@@ -14,36 +14,7 @@ SourceTree から接続する時に指定するURL
 
 あとは接続時に指定したローカルディレクトリにファイルを置いていって、コミット、プッシュする
 
-## 削除
-* ファイル削除  
-  ```
-  git rm hoge.txt
-  ```
-* ローカルにファイルを残したまま管理対象から除外  
-  ```
-  git rm --cached hoge.txt
-  ```
-* ディレクトリ削除  
-  ```
-  git rm examples
-  ```
-
-## ブランチ
-### ブランチをし忘れてソースを編集してしまった
-コミット前であれば、-b で編集中のソースを残したまま、ブランチを作成してチェックアウトできる
-```
-git checkout -b <新規ブランチ名>
-```
-(参考) [ブランチを作り忘れた時](https://qiita.com/k6i/items/edc69a806095e4fc489c)
-
-## タグ
-pushするとエラーになり、「hint: Updates were rejected because the tag already exists in the remote.」というメッセージが出力される。  
-ターミナルから次のコマンドを実行。
-```
-git pull --tags
-```
-
-## その他
+## 環境設定
 ### Mac に git リポジトリを作成し、SourceTree から接続する
 
 ```
@@ -59,3 +30,41 @@ ssh://user@127.0.0.1/Users/hoge/git/repos/hogeproject
 あとは接続時に指定したローカルディレクトリにファイルを置いていって、コミット、プッシュする
 ```
 Mac で SSH 接続を許可するため、[システム環境設定] - [共有] - [リモートログイン] を許可しておく。
+
+## トラブルシューティング
+### 削除
+* ファイル削除  
+  ```
+  git rm hoge.txt
+  ```
+* ローカルにファイルを残したまま管理対象から除外  
+  ```
+  git rm --cached hoge.txt
+  ```
+* ディレクトリ削除  
+  ```
+  git rm examples
+  ```
+
+### ブランチ
+* ブランチをし忘れてソースを編集してしまった  
+コミット前であれば、-b で編集中のソースを残したまま、ブランチを作成してチェックアウトできる  
+  ```
+  git checkout -b <新規ブランチ名>
+  ```
+(参考) [ブランチを作り忘れた時](https://qiita.com/k6i/items/edc69a806095e4fc489c)
+
+### タグ
+* pushするとエラーになり、「hint: Updates were rejected because the tag already exists in the remote.」というメッセージが出力される。    
+ターミナルから次のコマンドを実行。  
+  ```
+  git pull --tags
+  ```
+
+### コミット
+* プッシュする前のコミットをなかったことによる  
+=> ブランチ内での HEAD を指定したコミットに移動する  
+  ```
+  git reset --hard <コミットID>
+  ```  
+(参考) [プッシュ前のローカルのコミットを取り消す方法](https://qiita.com/toohsk/items/d32a5820ca1a5eefc231)
