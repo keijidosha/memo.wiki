@@ -85,6 +85,15 @@
 "files.trimTrailingWhitespace": true
 ```
 
+## 設定変更
+### エディターの背景色変更
+~/Library/Application Support/Code/User/settings.json
+```
+"workbench.colorCustomizations": {
+    "editor.background": "#000020",
+},
+```
+
 ## Plugins
 ### Bookmarks
 
@@ -95,3 +104,4 @@ https://marketplace.visualstudio.com/items?itemName=alefragnani.Bookmarks
 |トグル|command + option + K|
 |前のブックマークへ|command + option + J|
 |次のブックマークへ|command + option + L|
+
