@@ -129,3 +129,12 @@ https://marketplace.visualstudio.com/items?itemName=alefragnani.Bookmarks
 |前のブックマークへ|command + option + J|
 |次のブックマークへ|command + option + L|
 
+### vscode-input-sequence
+|項目|内容|
+|---|---|
+|開始|範囲選択して、command + option + 0 で開始|
+|指定|開始値 [ステップ [[符号]ステップ][ : 桁数]|
+|例1|1 : 2|
+|例2|1 1 : 2|
+|例3|1 10 : 3|
+|例4|10 -1 : 2|
