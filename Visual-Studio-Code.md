@@ -102,7 +102,8 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 "workbench.colorCustomizations": {
     "editor.background": "#000020",
 },
-```
+```  
+(参考) [Visual Studio Codeの設定](https://www.atmarkit.co.jp/ait/articles/1709/15/news027_4.html)
 
 ### markdownファイル編集時に行末をトリムしない
 ~/Library/Application Support/Code/User/settings.json が次のようになっているところを
