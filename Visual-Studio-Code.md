@@ -95,7 +95,15 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 |一番左のエディタにフォーカスを移動|command + 1|
 |ウィンドウの一覧を表示して切り替え|control + w|
 
-## Tips
+## 設定変更
+### エディターの背景色変更
+~/Library/Application Support/Code/User/settings.json
+```
+"workbench.colorCustomizations": {
+    "editor.background": "#000020",
+},
+```
+
 ### markdownファイル編集時に行末をトリムしない
 ~/Library/Application Support/Code/User/settings.json が次のようになっているところを
 ```
@@ -107,15 +115,6 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
     "files.trimTrailingWhitespace": false
 },
 "files.trimTrailingWhitespace": true
-```
-
-## 設定変更
-### エディターの背景色変更
-~/Library/Application Support/Code/User/settings.json
-```
-"workbench.colorCustomizations": {
-    "editor.background": "#000020",
-},
 ```
 
 ## Plugins
