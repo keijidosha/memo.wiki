@@ -104,7 +104,9 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
     "editor.background": "#000020",
 },
 ```  
-(参考) [Visual Studio Codeの設定](https://www.atmarkit.co.jp/ait/articles/1709/15/news027_4.html)
+(参考)  
+[Visual Studio Codeの設定](https://www.atmarkit.co.jp/ait/articles/1709/15/news027_4.html)  
+[Visual Studio Code Theme Color](https://code.visualstudio.com/api/references/theme-color)
 
 ### markdownファイル編集時に行末をトリムしない
 ~/Library/Application Support/Code/User/settings.json が次のようになっているところを
