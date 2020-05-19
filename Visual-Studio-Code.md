@@ -90,6 +90,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 |動作|キー操作|
 |---|--------|
 |タブ(ファイル一覧)表示,切替え|control + TAB|
+|他のタブを閉じる|command + option + T|
 |サイドバーにフォーカスを移動|command + 0|
 |ワークスペースでカーソル位置にあるファイルを開く|command + ↓|
 |一番左のエディタにフォーカスを移動|command + 1|
