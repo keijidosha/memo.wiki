@@ -7,6 +7,7 @@ Table of Contents
    * [編集系](#編集系)
    * [検索](#検索)
    * [置換](#置換)
+   * [対象選択系](#対象選択系)
    * [表示系](#表示系)
    * [ファイル系](#ファイル系)
    * [比較系](#比較系)
@@ -58,6 +59,10 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 |置換開始|command + option + F|
 |一括置換|command + option + Enter|
 
+### 対象選択系
+|動作|キー操作|
+|---|--------|
+|エディタ内のシンボルの一覧を表示|command + shift + O|
 
 ### 表示系
 |動作|キー操作|
