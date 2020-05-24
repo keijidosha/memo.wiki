@@ -50,7 +50,13 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 |動作|キー操作|
 |---|--------|
 |検索|command + F|
+|単語検索|command + option + W|
+|正規表現|command + option + R|
+|大文字・小文字区別|command + option + C|
 |フォーカスをエディタに残したまま、検索ボックスを表示?|command + E|
+|置換|command + option + F|
+|grep|command + shift + F|
+|grep オプション表示|command + shift + J|
 
 
 ### 置換
