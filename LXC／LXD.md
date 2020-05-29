@@ -189,7 +189,7 @@ MTU=
 DHCP_HOSTNAME=mycentos
 ```
 
-### 作成済みのコンテナに外部から接続可能な NIC を追加
+### ★作成済みのコンテナに外部から接続可能な NIC を追加
 
 ```
 lxc network attach <ホスト側のプロミスキャスなNIC> <コンテナ名> <コンテナに割り当てるNIC>
