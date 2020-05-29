@@ -53,11 +53,13 @@ date +%Y%m%d%H%M%S
   * 今月末日  
   date --date "`date --date "next month last day" +%Y%m01` last day" +%Y%m%d
   * 指定した日付から90日前  
-  date --date "20190720 90 days ago" +%y%m%d
+  date --date "20190720 90 days ago" +%Y%m%d
   * 指定した日付から90日後  
-  date --date "20190720 90 days" +%y%m%d
+  date --date "20190720 90 days" +%Y%m%d
   * UNIX時間を表示  
   date +%s
+  * 指定した日時の UNIX時間を表示  
+  date --date "2019-07-20 09:15:30" +%s
 
 ### 日付(時刻)をファイル名にする
     today=`date +%Y%m%d.txt`
