@@ -9,16 +9,27 @@ Table of Contents
 # CentOS 7 で変わったコマンド
 ## ネットワーク系
 * IPアドレス表示(ifconfig -a)  
-ip address show, ip a s, ip a  
+ip address show  
+ip a s  
+ip a  
 ip a s enp1s0  
 * ネットワークデバイスの MACアドレス一覧  
-ip link, ip l  
+ip link  
+ip l  
 * ルーティングテーブル表示(netstat -rn)  
-ip route, ip r  
+ip route  
+ip r  
 * デフォルトゲートウェイをルーティングテーブルに追加  
 ip route add default via 192.168.1.254  
+ip r add default via 192.168.1.254  
 * デフォルトゲートウェイのルーティング削除  
 ip route del default, ip r del default
+* スタティックルーティングの追加  
+sudo ip route add 192.168.2.0/24 via 192.168.1.254 dev eth0  
+sudo ip route add 192.168.2.100/32 via 192.168.1.254 dev eth0  
+* スタティックルーティングの削除  
+sudo ip route del 192.168.2.0/24  
+sudo ip route del 192.168.2.100/32  
 * ネットワークデバイスごとの送受信バイト/パケット数など一覧  
 ip -s l (統計情報)  
 * ARP一覧(arp -an)  
@@ -32,6 +43,10 @@ ss -tun
 ss -tunp  
 ss -tn state established  
 ss -tan | grep ESTAB  
+* TCP の状態  
+ss -ant
+* UDP の状態  
+ss -anu
 * nmcli系  
 デバイス一覧: nmcli d  
 デバイスの詳細情報: nmcli d sh enp1s0  
