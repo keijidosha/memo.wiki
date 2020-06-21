@@ -316,8 +316,10 @@ lxc network attach eth0 mycentos eth1
 * ボリュームをデタッチ  
 `lxc storage volume detach <ストレージプール名> <ボリューム名> <コンテナ名>`
 
-* ホストのディレクトリをコンテナと共有  
-lxc config device add <コンテナ名> <共有名> disk source=<ホストのディレクトリ> path=<コンテナのディレクトリ>
+* ★ホストのディレクトリをコンテナと共有  
+`lxc config device add <コンテナ名> <共有名> disk source=<ホストのディレクトリ> path=<コンテナのディレクトリ>`  
+コンテナが起動中でも、即反映される  
+コンテナのディレクトリは作成しておかなくても OK
 
 ## コンテナを別の LXD にコピー(エクスポート・インポート)
 ### エクスポート元
