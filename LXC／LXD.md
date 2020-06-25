@@ -401,10 +401,18 @@ lxc network list-leases lxdbr0
   sudo ln -s /data/images /var/lib/lxd/
   ```
 
-文字化け対策になるかも
+### 文字化け対策になるかも
 
 ```
 localedef -vc -i ja_JP -f UTF-8 ja_JP.UTF-8
+```
+
+### vi で日本語が文字化けする
+```
+vi ~/.vimrc
+:set encoding=utf-8
+:set fileencodings=iso-2022-jp,euc-jp,sjis,utf-8
+:set fileformats=unix,dos,mac
 ```
 
 ### Vagrant でインストールした Ubuntu 18.04 で lxc のコマンド補完が効かない
