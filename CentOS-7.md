@@ -5,6 +5,7 @@ Table of Contents
   * [firewall系](#firewall系)
   * [サービス系](#サービス系)
   * [サービスを作成](#サービスを作成)
+  * [その他設定](#その他設定)
 
 # CentOS 7 で変わったコマンド
 ## ネットワーク系
@@ -160,3 +161,12 @@ journalctl -xe
 systemctl list-dependencies --after hoge.service
 * 依存されているサービスを表示  
 systemctl list-dependencies --before hoge.service
+
+## その他設定
+
+* タイムゾーン設定  
+`timedatectl set-timezone Asia/Tokyo`
+* ロケール設定  
+`localectl set-locale LANG=ja_JP.utf8`
+
+
