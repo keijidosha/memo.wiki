@@ -68,7 +68,7 @@ docker inspect <コンテナID>
 * コンテナ内でシステム時刻を変更できる権限を追加して起動する  
 `docker run -it --cap-add=SYS_TIME ubuntu /bin/bash`  
 (参考) [Docker privileged オプションについて](https://qiita.com/muddydixon/items/d2982ab0846002bf3ea8)
-* バックグラウンドで実行しているコンテナに接続する  
+* **バックグラウンドで実行しているコンテナに接続する**  
 docker exec -it (コンテナ名|コンテナID) <コマンド>  
 (例) `docker exec -it alpine-container /bin/bash`
 * バックグラウンドで起動しているコンテナを停止  
