@@ -183,6 +183,7 @@ docker-compose rm
 * コンテナとネットワークを削除  
 docker-compose down
 * 実行中のコンテナに接続してコマンドを実行  
+docker-compose.yml があるディレクトリに移動  
 docker-compose exec <コンテナ名> <コマンド>  
 (例)  
 `docker-compose exec web /bin/bash`
