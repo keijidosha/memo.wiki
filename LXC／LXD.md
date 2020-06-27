@@ -415,7 +415,9 @@ vi ~/.vimrc
 sudo  cp -p /usr/share/bash-completion/completions/lxc /etc/bash_completion.d/
 ```
 この状態で `. /etc/bash_completion.d/lxc` すると「-bash: _have: command not found」というエラーが発生する。  
-そこで sudo vi /etc/bash_completion.d/lxc して、先頭に次の行を追加して回避。
+`sudo apt install bash-completion` するのが正しそう  
+
+~~そこで sudo vi /etc/bash_completion.d/lxc して、先頭に次の行を追加して回避。~~
 ```
 _have()
 {
