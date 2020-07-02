@@ -70,8 +70,8 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 `lxc list`
 * コンテナの情報を表示  
 `lxc info <コンテナ名>`
-* CentOS7 のコンテナを作成  
-**lxc launch images:centos/7/amd64 <コンテナ名>**  
+* **★CentOS7 のコンテナを作成**  
+`lxc launch images:centos/7/amd64 <コンテナ名>`  
 * 使用可能なイメージの一覧  
 `lxc image list images:`  
 または   
