@@ -31,6 +31,8 @@ Table of Contents
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
+## よく使うコマンド
+
 ## 準備
 
 * パッケージを最新に更新  
@@ -388,6 +390,10 @@ lxc network list-leases lxdbr0
   export LANG=ja_JP.UTF-8
   ```
   => /etc/bashrc の末尾にでも記述しておくと全ユーザーに反映する。
+
+* vagrant 上の Linux で実行しているコンテナから、VirtualBox の共有フォルダに書き込めるようにする  
+コンテナ内で uid 1000 のユーザーを作成する。  
+共有フォルダのオーナーが uid 1000 になっているので。
 
 ## トラブルシューティング
 
