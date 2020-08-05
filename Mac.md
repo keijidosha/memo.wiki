@@ -2,6 +2,10 @@
 * 拡張子での絞り込みは「ファイル名:*.txt」
 * FreeMind ファイル検索時は「種類:ディベロッパ」
 * そのファイルの場所を開くには、「command + R」キーを押します
+* ターミナルからの検索例  
+mdfind -onlyin ~ "kMDItemDisplayName='\*.txt'"  
+mdfind -onlyin ~ "kMDItemTextContent=='\*検索文字列\*'"  
+mdfind -onlyin ~ "kMDItemDisplayName='\*.txt' && "kMDItemTextContent=='\*検索文字列\*'"  
 
 ## Tips
 
