@@ -433,3 +433,38 @@ _have()
 }
 ```
 (参考) [v1.3.6 installed via Homebrew on macOS causes Bash `_have` error #500](https://github.com/Backblaze/B2_Command_Line_Tool/issues/500#issuecomment-450400179)
+
+## よく使うパターン
+
+```
+lxc launch images:centos/7/amd64 <コンテナ名>
+lxc stop <コンテナ名>
+lxc network attach lxdbr0 <コンテナ名> eth0
+# 外部からの接続が必要な場合だけ NIC を追加
+------------------------------------------------------------
+lxc config device set <コンテナ名> eth0 ipv4.address 192.168.xxx.xxx
+lxc network attach eth1 <コンテナ名> eth1
+------------------------------------------------------------
+lxc config device add <コンテナ名> vagrant disk source=/vagrant path=/vagrant
+lxc start <コンテナ名>
+lxc exec <コンテナ名> bash
+timedatectl set-timezone Asia/Tokyo
+localectl set-locale LANG=ja_JP.utf8
+# 外部からの接続が必要な場合だけ NIC を設定
+cp -p /etc/sysconfig/network-scripts/ifcfg-eth{0,1}
+vi /etc/sysconfig/network-scripts/ifcfg-eth1
+------------------------------------------------------------
+DEVICE=eth1
+BOOTPROTO=dhcp
+ONBOOT=yes
+HOSTNAME=<コンテナ名>
+NM_CONTROLLED=no
+TYPE=Ethernet
+MTU=
+DHCP_HOSTNAME=<コンテナ名>
+------------------------------------------------------------
+exit
+lxc stop containername
+lxc start containername
+lxc exec containername bash
+```
