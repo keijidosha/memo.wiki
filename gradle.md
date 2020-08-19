@@ -25,3 +25,11 @@ gradle run
             +-- kotlin
             +-- resources
 ```
+
+## トラブル対応
+
+* build ができない(IDLE 状態で止まる)  
+ESET をインストールしている場合は、ファイアウォール設定を対話型に変更して、Java から外部への接続を適切に許可する。
+* Gradle のキャッシュがおかしくなった  
+`./gradlew clean build --refresh-dependencies`
+
