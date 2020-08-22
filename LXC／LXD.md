@@ -403,6 +403,23 @@ lxc network list-leases lxdbr0
 
 ## トラブルシューティング
 
+### btrfs で作成されたストレージプール(ここでは default プール)の拡張
+```
+$ df -h
+(略)
+/dev/loop2     34G   33G   24M 100% /var/lib/lxd/storage-pools/default
+/dev/loop2     34G   33G   24M 100% /var/lib/lxd/devices/ash2-asr/disk.ash-vol.mnt-nfs
+
+$ sudo truncate -s +15G /var/lib/lxd/disks/default.img
+$ sudo losetup -c /dev/loop2
+$ sudo ls /var/lib/lxd/storage-pools/
+
+$ df -h
+(略)
+/dev/loop2     49G   33G   16G  69% /var/lib/lxd/storage-pools/default
+/dev/loop2     49G   33G   16G  69% /var/lib/lxd/devices/ash2-asr/disk.ash-vol.mnt-nfs
+```
+
 ### publish
 * publish しようとすると「Error: Failed to copy file content: write /var/lib/lxd/images/lxd_build_xxx: no space left on device」というメッセージが出力される  
 原因: /var/lib/lxd/images(があるバーティション)の残り容量が少ない  
