@@ -459,6 +459,15 @@ timedatectl set-timezone Asia/Tokyo
 localectl set-locale LANG=ja_JP.utf8
 # 外部からの接続が必要な場合だけ NIC を設定
 cp -p /etc/sysconfig/network-scripts/ifcfg-eth{0,1}
+
+# Wi-Fi 接続時など、eth1 経由で外に出ていけない場合は、eth0 をデフォルトゲートウェイに設定する。
+vi /etc/sysconfig/network
+------------------------------------------------------------
+# eth0 側のデフォルトゲートウェイを指定
+GATEWAY=xxx.xxx.xxx.xxx
+------------------------------------------------------------
+
+# eth1 の DHCP 設定を作成
 vi /etc/sysconfig/network-scripts/ifcfg-eth1
 ------------------------------------------------------------
 DEVICE=eth1
@@ -469,6 +478,8 @@ NM_CONTROLLED=no
 TYPE=Ethernet
 MTU=
 DHCP_HOSTNAME=<コンテナ名>
+# DHCP で resolv.conf を更新させたくない場合は、この設定を有効にする。
+#PEERDNS=no
 ------------------------------------------------------------
 exit
 lxc stop containername
