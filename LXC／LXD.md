@@ -452,6 +452,8 @@ lxc config device set <コンテナ名> eth0 ipv4.address 192.168.xxx.xxx
 ------------------------------------------------------------
 lxc network attach eth1 <コンテナ名> eth1
 ------------------------------------------------------------
+# 特定の MACアドレスを割り当てる場合
+lxc config set <コンテナ名> volatile.eth0.hwaddr 12:34:56:78:90:ab
 lxc config device add <コンテナ名> vagrant disk source=/vagrant path=/vagrant
 lxc start <コンテナ名>
 lxc exec <コンテナ名> bash
