@@ -53,8 +53,8 @@ ss -anu
 デバイスの詳細情報: nmcli d sh enp1s0  
 接続一覧: nmcli c  
 * ネットワークデバイスの up/down(ifconfig up/down)  
-enp1s0 を up: nmcli c up enp1s0  
-enp1s0 を down: nmcli c down enp1s0  
+enp1s0 を up: ip l set enp1s0 up  
+enp1s0 を down: ip l set enp1s0 down  
 * ホスト情報(ホスト名、OSバージョン、カーネル情報など)  
 hostnamectl  
 * ホスト名変更  
