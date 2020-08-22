@@ -474,4 +474,6 @@ exit
 lxc stop containername
 lxc start containername
 lxc exec containername bash
+# IPアドレス割り当てを確認(eth1 は DHCPアドレス取得に少し時間がかかることがある)
+ip a
 ```
