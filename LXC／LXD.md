@@ -466,17 +466,21 @@ lxc stop <コンテナ名>
 lxc network attach lxdbr0 <コンテナ名> eth0
 # DHCPで割り当てられるIPアドレスが変わらないようにする
 lxc config device set <コンテナ名> eth0 ipv4.address 192.168.xxx.xxx
+
 # 外部からの接続が必要な場合だけ NIC を追加
 ------------------------------------------------------------
 lxc network attach eth1 <コンテナ名> eth1
 ------------------------------------------------------------
+
 # 特定の MACアドレスを割り当てる場合
 lxc config set <コンテナ名> volatile.eth0.hwaddr 12:34:56:78:90:ab
+
 lxc config device add <コンテナ名> vagrant disk source=/vagrant path=/vagrant
 lxc start <コンテナ名>
 lxc exec <コンテナ名> bash
 timedatectl set-timezone Asia/Tokyo
 localectl set-locale LANG=ja_JP.utf8
+
 # 外部からの接続が必要な場合だけ NIC を設定
 cp -p /etc/sysconfig/network-scripts/ifcfg-eth{0,1}
 
@@ -505,6 +509,7 @@ exit
 lxc stop containername
 lxc start containername
 lxc exec containername bash
+
 # IPアドレス割り当てを確認(eth1 は DHCPアドレス取得に少し時間がかかることがある)
 ip a
 ```
