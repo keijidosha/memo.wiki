@@ -464,6 +464,7 @@ _have()
 lxc launch images:centos/7/amd64 <コンテナ名>
 lxc stop <コンテナ名>
 lxc network attach lxdbr0 <コンテナ名> eth0
+
 # DHCPで割り当てられるIPアドレスが変わらないようにする
 lxc config device set <コンテナ名> eth0 ipv4.address 192.168.xxx.xxx
 
