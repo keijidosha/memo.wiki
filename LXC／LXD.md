@@ -506,6 +506,16 @@ DHCP_HOSTNAME=<コンテナ名>
 # DHCP で resolv.conf を更新させたくない場合は、この設定を有効にする。
 #PEERDNS=no
 ------------------------------------------------------------
+Wi-Fi 経由でインターネットに接続する場合は、さらに lxdbr0 のネットワークをデフォルトゲートウェイに設定する
+(例) lxdbr0 のネットワークが 172.16.0.0/16 の場合
+[とりあえず]
+ip r del default
+ip r add default via  172.16.0.1
+[設定]
+/etc/sysconfig/network-scripts/ifcfg-eth0
+GATEWAY=172.16.0.1
+さらに /etc/resolv.conf に DNS を設定(eth1 経由で DHCP で取得した DNS の IP ではなく)
+
 exit
 # DHCP 設定を反映させるためにいったん停止して起動
 lxc stop <コンテナ名>
