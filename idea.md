@@ -8,6 +8,8 @@ Table of Contents
 * [検索系](#検索系)
 * [その他](#その他)
 
+## ショートカット
+
 ### 移動系
 |動作|キー操作|
 |---|-------|
@@ -93,3 +95,9 @@ Table of Contents
 
 * カーソル位置にある変数の使用箇所を強調表示する色の設定を変更  
 [Preference] - [Editor] - [Color Scheme] - [General] の identifier under caret の色を変更する
+
+## トラブルシューティング
+
+* Gradle プロジェクトで `Cannot resolve symbol` というエラーが出る  
+定義されているクラスの解決ができない  
+メニューから File > `Invalidate Caches / Restart...` を選択して実行
