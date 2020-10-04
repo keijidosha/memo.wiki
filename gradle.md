@@ -15,6 +15,8 @@ gradle run
 `gradle compileTestJava`  
 * JARファイル作成  
 `gradle build`
+  * テストをスキップ  
+    `gradle build -x test`
 
 ***
 ディレクトリ構造
