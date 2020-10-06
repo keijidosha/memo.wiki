@@ -108,3 +108,5 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 * Gradle プロジェクトで `Cannot resolve symbol` というエラーが出る  
 定義されているクラスの解決ができない  
 メニューから File > `Invalidate Caches / Restart...` を選択して実行
+* Gradle プロジェクトで外部参照しているプロジェクトのソースが更新されても反映されない  
+参照しているプロジェクトで `gradle build -x test` してみる。
