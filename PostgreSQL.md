@@ -8,3 +8,9 @@
 `select currval('シーケンス名');`
 * シーケンスの状態を確認する  
 `\d シーケンス名`
+
+## ログ
+
+* 発行した SQL をログ出力する  
+postgresqlconf に次の指定をする  
+`log_statement='all'`
