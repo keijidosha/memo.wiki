@@ -25,6 +25,9 @@ mdfind -onlyin ~ "kMDItemDisplayName='\*.txt' && "kMDItemTextContent=='\*検索�
 デフォルトに戻す場合は  
 `defaults delete com.apple.screencapture location; killall SystemUIServer`  
 (参考) [Mac - スクリーンショットで撮影した画像の保存場所を変更](https://pc-karuma.net/mac-customize-screencapture-location/)
+* tar で圧縮する時、._ で始まる隠しファイルが含まれないようにする。  
+COPYFILE_DISABLE=1 を付けて実行する。  
+(例) `COPYFILE_DISABLE=1 tar zcvf hoge.tar.gz hoge/`
 
 ## pmset
 
