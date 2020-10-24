@@ -28,6 +28,9 @@ mdfind -onlyin ~ "kMDItemDisplayName='\*.txt' && "kMDItemTextContent=='\*検索�
 * tar で圧縮する時、._ で始まる隠しファイルが含まれないようにする。  
 COPYFILE_DISABLE=1 を付けて実行する。  
 (例) `COPYFILE_DISABLE=1 tar zcvf hoge.tar.gz hoge/`
+* アカウント切り替え時に、Tunnelblick が起動しないようにする(二重起動を防ぐ)  
+Tunnelblick を起動させたくないアカウント配下の、次のファイルを別の場所に移動、または削除。  
+`~/Library/LaunchAgents/net.tunnelblick.tunnelblick.LaunchAtLogin.plist`
 
 ## pmset
 
