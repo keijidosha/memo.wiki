@@ -42,7 +42,10 @@ Tunnelblick を起動させたくないアカウント配下の、次のファ�
 |ttyskeepawake|リモートログイン中は - 1:スリープしない, 0:する|
 |hibernatemode|0:sleep, 3:safe sleep, 25:deep sleep|
 
-
 * pmset sleepnow  
 今すぐスリープする
 
+## トラブルシューティング
+
+* Touch Bar のある Mac で、日本語変換をキャンセルするのに、ESCキーを 2度押ししないと戻れない。  
+[システム環境設定] - [キーボード] - [ユーザー辞書] で [Touch Barに入力候補を表示] のチェックを外すと解消する。
