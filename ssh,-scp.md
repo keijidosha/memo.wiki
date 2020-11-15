@@ -1,4 +1,10 @@
 ## Tips
+### キーペア作成
+```
+ssh-keygen -t ed25519 -P "" -f hoge.pem
+```
+(参考) [2017年版 SSH公開鍵認証で使用する秘密鍵ペアの作り方](https://qiita.com/wnoguchi/items/a72a042bb8159c35d056#%E5%9C%A7%E5%80%92%E7%9A%84%E3%81%AB%E6%84%8F%E8%AD%98%E9%AB%98%E3%81%84-ed25519)
+
 ### 一定時間経過すると自動的にログアウトする。
 環境変数 TMOUT を設定。  
 (例) /etc/profile に
