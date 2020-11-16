@@ -7,7 +7,9 @@
 * シーケンスの値を確認する  
 `select currval('シーケンス名');`
 * シーケンスの状態を確認する  
-`\d シーケンス名`
+`\d シーケンス名`  
+currval of sequence "xxx" is not yet defined in this session というエラーが出る場合は  
+`select last_value from <シーケンス名>;`
 
 ## ログ
 
