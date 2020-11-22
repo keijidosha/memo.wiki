@@ -10,7 +10,7 @@ Table of Contents
    * [変数](#変数)
       * [型](#型)
          * [型変換](#型変換)
-            * [interface{} からの型変換](#interface-からの型変換type-assertion)
+            * [interface{} からの型変換(type assertion)](#interface-からの型変換type-assertion)
       * [使用](#使用)
    * [制御](#制御)
       * [for](#for)
