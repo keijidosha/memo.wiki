@@ -37,6 +37,13 @@ RPM ファイルに含まれているファイルの一覧を表示する場合�
 `rpm -V <パッケージ名>`
 * RPM に含まれるファイルを展開する  
 `rpm2cpio <RPMファイル名> | cpio -id`
+* RPM に含まれるファイルの一覧を表示する  
+`rpm2cpio <RPMファイル名> | cpio -t`
+* RPM に含まれるファイル名を指定して取り出す  
+`rpm2cpio <RPMファイル名> | cpio -id ./tmp/hoge.txt`
+* RPM に含まれるディレクトリ名を指定して取り出す  
+`rpm2cpio <RPMファイル名> | cpio -id ./tmp/*`
+
 
 ## パッケージ作成
 
