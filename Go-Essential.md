@@ -159,7 +159,7 @@ export PATH=$PATH:/usr/local/go/bin
 
 #### 型変換
 
-##### interface{} からの型変換
+##### interface{} からの型変換(type assertion)
 
 interface{} はそのまま型付きの変数に代入できない。
 ```golang
