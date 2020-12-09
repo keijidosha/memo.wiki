@@ -78,6 +78,18 @@ Vagrant でインストールした CentOS は、タイムゾーンが UTC に�
 - Ubuntu  
   sudo timedatectl set-timezone Asia/Tokyo
 
+## スナップショット
+
+* スナップショットをとる  
+vagrant snapshort save <スナップショット名>
+* スナップショット一覧  
+vagrant snapshort list
+* スナップショットをとる  
+vagrant snapshort restore <スナップショット名>
+* スナップショットを削除  
+vagrant snapshort delete <スナップショット名>
+
+
 ## ゲストOS削除
 `vagrant destroy`
 * Vagrantファイルのあるディレクトリで実行
