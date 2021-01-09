@@ -18,3 +18,5 @@ curl --basic --user user:password -http://192.168.1.1/index.html
 curl -I -http://192.168.1.1/index.html
 * HTTPヘッダーとボディの両方を表示  
 curl -i -http://192.168.1.1/index.html
+* リダイレクトに追従する  
+curl -L -http://192.168.1.1/
