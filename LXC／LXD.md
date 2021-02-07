@@ -96,6 +96,8 @@ https://us.images.linuxcontainers.org/
 `lxc exec <コンテナ名> bash`
 * コンテナのスナップショットをとる  
 `lxc snapshot <コンテナ名> <スナップショット名>`
+* コンテナのスナップショット一覧表示  
+`lxc info <コンテナ名>`
 * コンテナにスナップショットを復元する  
 `lxc restore <コンテナ名> <スナップショット名>`
 * スナップショットを削除する  
