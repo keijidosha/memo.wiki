@@ -118,6 +118,9 @@ https://us.images.linuxcontainers.org/
 (例)  
 `lxc config device add linuxcontainer vagrant disk source=/vagrant/ path=/vagrant/`
 
+## コンテナのコピー  
+`lxc copy --container-only <コピー元コンテナ> <コピー先コンテナ>`
+
 ## ファイルアップロード/ダウンロード
 ### アップロード
 * ホストからコンテナにファイルコピー  
