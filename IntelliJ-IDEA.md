@@ -112,4 +112,5 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 参照しているプロジェクトで `gradle build -x test` してみる。
 * Gradle プロジェクトで、依存 JAR ファイルが参照できないエラーが発生している。  
 build.gradle があるディレクトリで、`gradle build -x test` してみる。
-
+* Gradle プロジェクトで「Task 'wrapper' not found in project」というエラーが発生する。  
+[Preferences] - [Build, Execution, Deployment] - [Gradle] - [Use Gradle from] で [Sepecified location] を選択し、Gradle のインストールディレクトリを指定する。
