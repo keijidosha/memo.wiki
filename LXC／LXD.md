@@ -459,7 +459,9 @@ echo "export LANG=C" >> /etc/locale.conf
 exit
 * LXCイメージを圧縮してインポート  
 tar zcvf /tmp/centos75.tgz metadata.yaml rootfs
-lxc image import centos75.tgz
+lxc image import centos75.tgz --alias centos7.5  
+※alias を付け忘れた場合は、次のようにしてインポート済みのイメージに alias を設定。  
+`lxc image alias create centos7.5 <fingerprint>`
 
 (参考) [LXC 向け base image を作る](https://qiita.com/summer/items/7fb35a3a6bf03dc63729)
 
