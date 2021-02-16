@@ -434,7 +434,7 @@ vi centos75.conf
   ```
 * rootfs ディレクトリを作成  
 mkdir -p /tmp/centos75/rootfs
-* Core パッケージをダウンロード  
+* base パッケージから Core をインストール  
 yum -c /tmp/centos75.conf --disablerepo="*" --enablerepo="base" --installroot=/tmp/centos75/rootfs -y groupinstall Core
 * LXCイメージファイルの設定ファイルを作成  
 vi /tmp/centos75/metadata.yaml  
