@@ -408,6 +408,61 @@ lxc network list-leases lxdbr0
 コンテナ内で uid 1000 のユーザーを作成する。  
 共有フォルダのオーナーが uid 1000 になっているので。
 
+## CentOS 7.5 のイメージを作成
+
+今回は root で実行
+
+* tmp ディレクトリに yum 設定ファイルを作成  
+cd /tmp  
+vi centos75.conf  
+  ```
+  [main]
+  keepcache=0
+  exactarch=1
+  obsoletes=1
+  gpgcheck=0
+  plugins=1
+  
+  [base]
+  name=CentOS-7.5 - Base
+  baseurl=http://ftp.jaist.ac.jp/pub/Linux/CentOS-vault/7.5.1804/os/x86_64/
+  
+  [update]
+  name=CentOS-7.5 - Update
+  baseurl=http://ftp.jaist.ac.jp/pub/Linux/CentOS-vault/7.5.1804/updates/x86_64/
+  ```
+* rootfs ディレクトリを作成  
+mkdir -p /tmp/centos75/rootfs
+* Core パッケージをダウンロード  
+yum -c /tmp/centos75.conf --disablerepo="*" --enablerepo="base" --installroot=/tmp/centos75/rootfs -y groupinstall Core
+* LXCイメージファイルの設定ファイルを作成  
+vi /tmp/centos75/metadata.yaml  
+  ```
+  {
+      "architecture": "x86_64",
+      "creation_date": 1556402782,
+      "properties": {
+          "architecture": "x86_64",
+          "description": "Centos 7.5(x86_64)",
+          "name": "centos-7.5-x86_64",
+          "os": "centos",
+          "release": "7.5",
+          "variant": "default"
+      }
+  }
+  ```
+* 設定ファイル編集  
+cd /tmp/centos75
+chroot rootfs/
+echo "export LANG=C" >> /root/.bashrc
+echo "export LANG=C" >> /etc/locale.conf
+exit
+* LXCイメージを圧縮してインポート  
+tar zcvf /tmp/centos75.tgz metadata.yaml rootfs
+lxc image import centos75.tgz
+
+(参考) [LXC 向け base image を作る](https://qiita.com/summer/items/7fb35a3a6bf03dc63729)
+
 ## トラブルシューティング
 
 ### btrfs で作成されたストレージプール(ここでは default プール)の拡張
