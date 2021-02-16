@@ -462,7 +462,9 @@ exit
 tar zcvf /tmp/centos75.tgz metadata.yaml rootfs
 lxc image import centos75.tgz --alias centos7.5  
 ※alias を付け忘れた場合は、次のようにしてインポート済みのイメージに alias を設定。  
-`lxc image alias create centos7.5 <fingerprint>`
+`lxc image alias create centos7.5 <fingerprint>`  
+あとは alias を指定してコンテナを作成。  
+`lxc launch centos7.5 c75`
 
 (参考) [LXC 向け base image を作る](https://qiita.com/summer/items/7fb35a3a6bf03dc63729)
 
