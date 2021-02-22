@@ -22,7 +22,7 @@ SourceTree から接続する時に指定するURL
   * リモートも含めたブランチの一覧  
     `git branch -a`
 * ブランチを切り替え  
-`git clone <ブランチ名>`
+`git checkout <ブランチ名>`
 * ブランチ名を変更  
 `git branch -m <旧ブランチ名> <新ブランチ名>`
 
