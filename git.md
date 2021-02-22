@@ -65,7 +65,15 @@ Mac で SSH 接続を許可するため、[システム環境設定] - [共有] 
   ```
   git checkout -b <新規ブランチ名>
   ```
-(参考) [ブランチを作り忘れた時](https://qiita.com/k6i/items/edc69a806095e4fc489c)
+  (参考) [ブランチを作り忘れた時](https://qiita.com/k6i/items/edc69a806095e4fc489c)
+* リモートブランチが表示されない(チェックアウトできない)  
+`git branch -a` しても、リモートにあるブランチが表示されない。  
+`git remote show origin` を実行して、ブランチの状態を表示。  
+次のように表示される。  
+  ```
+  <ブランチ名>    new (next fetch will store in remotes/origin)
+  ```
+  そこで `git fetch --all` を実行して、最新の情報を取得する。
 
 ### タグ
 * pushするとエラーになり、「hint: Updates were rejected because the tag already exists in the remote.」というメッセージが出力される。    
