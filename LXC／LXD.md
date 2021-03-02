@@ -453,14 +453,18 @@ vi /tmp/centos75/metadata.yaml
   }
   ```
 * 設定ファイル編集  
-cd /tmp/centos75
-chroot rootfs/
-echo "export LANG=C" >> /root/.bashrc
-echo "export LANG=C" >> /etc/locale.conf
-exit
+  ```
+  cd /tmp/centos75
+  chroot rootfs/
+  echo "export LANG=C" >> /root/.bashrc
+  echo "export LANG=C" >> /etc/locale.conf
+  exit
+  ```
 * LXCイメージを圧縮してインポート  
-tar zcvf /tmp/centos75.tgz metadata.yaml rootfs
-lxc image import centos75.tgz --alias centos7.5  
+  ```
+  tar zcvf /tmp/centos75.tgz metadata.yaml rootfs
+  lxc image import centos75.tgz --alias centos7.5  
+  ```
 ※alias を付け忘れた場合は、次のようにしてインポート済みのイメージに alias を設定。  
 `lxc image alias create centos7.5 <fingerprint>`  
 あとは alias を指定してコンテナを作成。  
