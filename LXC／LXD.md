@@ -470,6 +470,19 @@ vi /tmp/centos75/metadata.yaml
 あとは alias を指定してコンテナを作成。  
 `lxc launch centos7.5 c75`
 
+* 一時ディレクトリを削除しようとして machines ディレクトリが削除できない場合  
+  ```
+  rm -rf centos75
+  rm: cannot remove 'centos75/rootfs/var/lib/machines': Operation not permitted
+  ```
+  btrfs コマンドで machines を削除してから、rm コマンドで全体を削除。  
+  ```
+  btrfs subvolume delete centos75/rootfs/var/lib/machines/
+  Delete subvolume (no-commit): '/tmp/centos75/rootfs/var/lib/machines'
+  rm -rf centos75/rootfs/var/lib/
+  ```
+
+
 (参考) [LXC 向け base image を作る](https://qiita.com/summer/items/7fb35a3a6bf03dc63729)
 
 ## トラブルシューティング
