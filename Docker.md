@@ -152,6 +152,8 @@ docker run --volumes-from <ボリューム・コンテナ名> -v <ホストの�
 docker run --volumes-from <ボリューム・コンテナ名> -v <ホストのバックアップディレクトリ>:<バックアップディレクトリのマウント先> <イメージ名> tar xvf <バックアップディレクトリのマウント先>/<バックアップファイル名> -C /  
 (例)  
 `docker run --volumes-from volume-container -v ~/backup/:/backup/ busybox tar xvf /backup/volume-backup.tar -C /`
+* とりあえずボリューム内のファイルを操作するのに一時的なコンテナを作成してマウントする  
+`docker run -it --rm --mount source=<Volume>,target=<MountPoint> alpine sh`
 
 ## ビルド
 
