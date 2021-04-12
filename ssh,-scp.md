@@ -87,6 +87,7 @@ ssh-add <秘密鍵のパス>
 ## トラブルシューティング
 
 ### Too many authentication failures でログインできない
-コマンドラインパラメーターに「-o PreferredAuthentications=password」を追加する。  
+1.  コマンドラインパラメーターに「-o PreferredAuthentications=password」を追加する。  
 (例)  
-ssh -o PreferredAuthentications=password 192.168.1.1
+ssh -o PreferredAuthentications=password 192.168.1.1  
+1. ssh-add -D を実行してみる。 
