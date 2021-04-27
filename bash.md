@@ -15,7 +15,7 @@ Table of Contents
 * [正規表現](#正規表現)
 * [ループ](#ループ)
 * [その他](#その他)
-      * [shell script samples](#shell-script-samples)
+   * [shell script samples](#shell-script-samples)
 * [Java](#java)
 
 ## 日付
