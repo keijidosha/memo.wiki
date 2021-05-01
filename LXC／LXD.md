@@ -484,8 +484,69 @@ vi /tmp/centos75/metadata.yaml
   rm -rf centos75/rootfs/var/lib/
   ```
 
-
 (参考) [LXC 向け base image を作る](https://qiita.com/summer/items/7fb35a3a6bf03dc63729)
+
+## Oracle Linux 8.2 のイメージを作成
+
+root で実行
+
+* tmp ディレクトリに yum 設定ファイルを作成  
+cd /tmp  
+vi ol82.conf  
+  ```
+  [main]
+  keepcache=0
+  exactarch=1
+  obsoletes=1
+  gpgcheck=0
+  plugins=1
+  
+  [ol8_baseos]
+  name=Oracle Linux 8 BaseOS Latest ($basearch)
+  baseurl=https://yum.oracle.com/repo/OracleLinux/OL8/2/baseos/base/x86_64/
+  
+  [ol8_appstream]
+  name=Oracle Linux 8 Application Stream ($basearch)
+  baseurl=https://yum.oracle.com/repo/OracleLinux/OL8/appstream/x86_64/
+  ```
+* rootfs ディレクトリを作成  
+mkdir -p /tmp/ol82/rootfs
+* base パッケージから Core をインストール  
+yum -c /tmp/ol82.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" --installroot=/tmp/ol8/rootfs -y groupinstall Core
+* LXCイメージファイルの設定ファイルを作成  
+(参考) Unix 時間の取得  
+`date +%s`  
+vi /tmp/ol82/metadata.yaml  
+  ```
+  {
+      "architecture": "x86_64",
+      "creation_date": 1619875931,
+      "properties": {
+          "architecture": "x86_64",
+          "description": "Oralce Linux 8.2(x86_64)",
+          "name": "oraclelinux-8.2-x86_64",
+          "os": "oraclelinux",
+          "release": "8.2",
+          "variant": "default"
+      }
+  }
+  ```
+* 設定ファイル編集  
+  ```
+  cd /tmp/ol82
+  chroot rootfs/
+  echo "export LANG=C" >> /root/.bashrc
+  echo "export LANG=C" >> /etc/locale.conf
+  exit
+  ```
+* LXCイメージを圧縮してインポート  
+  ```
+  tar zcvf /tmp/ol82.tgz metadata.yaml rootfs
+  lxc image import ol82.tgz --alias oraclelinux8.2  
+  ```
+
+(注意) eth0 に DHCP アドレスを割り当てるため、Oracle Linux 8.2 のコンテナ起動後、次のコマンド実行が必要。  
+`nmcli c modify eth0 ipv4.method auto`
 
 ## トラブルシューティング
 
