@@ -437,6 +437,8 @@ mkdir -p /tmp/centos75/rootfs
 * base パッケージから Core をインストール  
 yum -c /tmp/centos75.conf --disablerepo="*" --enablerepo="base" --installroot=/tmp/centos75/rootfs -y groupinstall Core
 * LXCイメージファイルの設定ファイルを作成  
+(参考) Unix 時間の取得  
+`date +%s`  
 vi /tmp/centos75/metadata.yaml  
   ```
   {
