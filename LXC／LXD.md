@@ -545,7 +545,7 @@ vi /tmp/ol82/metadata.yaml
   lxc image import ol82.tgz --alias oraclelinux8.2  
   ```
 
-(注意) eth0 に DHCP アドレスを割り当てるため、Oracle Linux 8.2 のコンテナ起動後、次のコマンド実行が必要。  
+(注意) eth0 に DHCP アドレスを割り当てるため、Oracle Linux 8.2 のコンテナ起動後、次のコマンド実行が必要?  
 `nmcli c modify eth0 ipv4.method auto`
 
 ## トラブルシューティング
