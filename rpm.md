@@ -29,6 +29,8 @@ RPM ファイルに含まれているファイルの一覧を表示する場合�
 (例) bash が依存するパッケージを表示  
 `rpm -q --requires bash | while read line; do echo -n "$line:  "; echo $line | cut -d ' ' -f 1 | xargs rpm -q --whatprovides; done`  
 依存するファイルを提供するパッケージが 2個以上インストールされている場合、改行して(複数行に渡って)表示される。  
+* RPM が提供するファイルに依存しているパッケージを表示  
+`rpm -q --provides xxx | cut -d ' ' -f 1 | xargs rpm -q --whatrequires | sort | uniq`
 * 依存性を無視してインストール  
 `rpm -ivh --nodeps <RPMファイル名>`  
 * 強制上書きインストール(のテスト)  
