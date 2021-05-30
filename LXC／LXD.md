@@ -558,7 +558,7 @@ $ df -h
 
 $ sudo truncate -s +15G /var/lib/lxd/disks/default.img
 $ sudo losetup -c /dev/loop2
-$ sudo ls /var/lib/lxd/storage-pools/
+$ sudo btrfs filesystem resize max /var/lib/lxd/storage-pools/default/
 
 $ df -h
 (略)
