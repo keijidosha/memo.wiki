@@ -555,7 +555,6 @@ vi /tmp/ol82/metadata.yaml
 $ df -h
 (略)
 /dev/loop2     34G   33G   24M 100% /var/lib/lxd/storage-pools/default
-/dev/loop2     34G   33G   24M 100% /var/lib/lxd/devices/ash2-asr/disk.ash-vol.mnt-nfs
 
 $ sudo truncate -s +15G /var/lib/lxd/disks/default.img
 $ sudo losetup -c /dev/loop2
@@ -564,7 +563,6 @@ $ sudo ls /var/lib/lxd/storage-pools/
 $ df -h
 (略)
 /dev/loop2     49G   33G   16G  69% /var/lib/lxd/storage-pools/default
-/dev/loop2     49G   33G   16G  69% /var/lib/lxd/devices/ash2-asr/disk.ash-vol.mnt-nfs
 ```
 
 ### publish
