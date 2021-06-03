@@ -547,6 +547,10 @@ vi /tmp/ol82/metadata.yaml
 
 (注意) eth0 に DHCP アドレスを割り当てるため、Oracle Linux 8.2 のコンテナ起動後、次のコマンド実行が必要?  
 `nmcli c modify eth0 ipv4.method auto`
+* 作成したイメージを使ってコンテナを作成  
+  ```
+  lxc launch oraclelinux8.2 ol82
+  ```
 
 ## トラブルシューティング
 
