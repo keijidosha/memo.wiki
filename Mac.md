@@ -32,7 +32,10 @@ COPYFILE_DISABLE=1 を付けて実行する。
 Tunnelblick を起動させたくないアカウント配下の、次のファイルを別の場所に移動、または削除。  
 `~/Library/LaunchAgents/net.tunnelblick.tunnelblick.LaunchAtLogin.plist`
 * ISO イメージをマウント  
-`hdiutil attach xxx.iso`
+`hdiutil attach xxx.iso`  
+アンマウント  
+`hdiutil detach /Volumes/xxx`  
+
 
 ## pmset
 
