@@ -1,0 +1,24 @@
+
+# EBS
+* EBS パーティション拡張
+  1. EBSパーティションを選択して、メニュー[アクション] - [ボリュームの変更] を選択。
+  1. [サイズ] に変更後の新しいサイズを指定して、[変更] をクリック。
+  1. ブロックデバイスを一覧表示。  
+    `lsblk`
+  1. 次のように表示された場合は、nvme0n1 を拡張。  
+      ```
+      nvme0n1     259:0    0   5G  0 disk 
+      └─nvme0n1p1 259:1    0   3G  0 part /
+      ```
+  1. nvme0n1 を拡張。  
+    `sudo growpart /dev/nvme0n1 1`
+  1. パーティション一覧を表示。
+    `df -hT`
+  1. 次のように xfs パーティションの場合は、xfs_growfs コマンドで拡張。  
+      ```
+      Filesystem     Type      Size  Used Avail Use% Mounted on
+      /dev/nvme0n1p1 xfs       3.0G  2.3G  745M  76% /
+      ```
+      xfs_growfs がインストールされていない場合は、xfsprogs をインストール。
+  1. xfs のルートパーティションを拡張。  
+    `sudo xfs_growfs -d /`
