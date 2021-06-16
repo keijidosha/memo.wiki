@@ -132,6 +132,11 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 "files.trimTrailingWhitespace": true
 ```
 
+## Tips
+* JSON を書式化して表示  
+  * command + k, m で書式の一覧を表示して JSON を選択。
+  * 右クリックして「Format Document」を選択。
+
 ## Plugins
 ### Bookmarks
 
