@@ -168,5 +168,13 @@ systemctl list-dependencies --before hoge.service
 `timedatectl set-timezone Asia/Tokyo`
 * ロケール設定  
 `localectl set-locale LANG=ja_JP.utf8`
+* /etc/yum.repos.d/CentOS-Base.repo に指定するむ CentOS 7.5 の baseurl 例  
+  ```
+  http://ftp.riken.jp/Linux/centos-vault/7.5.1804/os/x86_64/
+  http://ftp.riken.jp/Linux/centos-vault/7.5.1804/updates/x86_64/
+  http://ftp.riken.jp/Linux/centos-vault/7.5.1804/extras/x86_64/
+  http://ftp.riken.jp/Linux/centos-vault/7.5.1804/centosplus/x86_64/
+  ```
+
 
 
