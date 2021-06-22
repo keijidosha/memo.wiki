@@ -13,3 +13,8 @@
 yum clean all
 rm -rf /var/cache/yum/
 ```
+RHEL 8.x 系は
+```
+yum clean all
+rm -rf /var/cache/dnf/
+```
