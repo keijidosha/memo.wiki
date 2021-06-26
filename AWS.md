@@ -21,4 +21,5 @@
       ```
       xfs_growfs がインストールされていない場合は、xfsprogs をインストール。
   1. xfs のルートパーティションを拡張。  
-    `sudo xfs_growfs -d /`
+    `sudo xfs_growfs -d /`  
+※2回拡張すると、次は 6時間ほど拡張できなくなるようなので注意が必要。
