@@ -56,7 +56,7 @@ Mac で SSH 接続を許可するため、[システム環境設定] - [共有] 
   ```
 * ディレクトリ削除  
   ```
-  git rm examples
+  git rm -r examples
   ```
 
 ### ブランチ
