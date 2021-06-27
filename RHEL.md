@@ -17,5 +17,6 @@ https://access.redhat.com/management/subscriptions
 * サブスクリプションを解除  
 `subscription-manager remove --all`
 
-(参考)
+(参考)  
 [Red Hat Developer Subscriptionを取得して、RHELをサブスクリプション登録・登録解除する方法](https://tech-mmmm.blogspot.com/2021/02/red-hat-developer-subscriptionrhel.html)
+[RHELの開発者用サブスクリプションを取得する方法](https://qiita.com/SkyLaptor/items/31eb7b506339718455d4)
