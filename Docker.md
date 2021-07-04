@@ -322,6 +322,11 @@ docker run -it --rm --net host --privileged nfs-server1
 
 (参考) [Dockerコンテナ同士のNFSのサーバ・クライアント疎通サンプル](http://otiai10.hatenablog.com/entry/2018/03/22/175016)
 
+## Tips
+* タイムゾーンを JST に設定  
+~/.bash_profile に次の行を追加  
+`export TZ=Asia/Tokyo`
+
 ## その他
 
 * Docker で使われているストレージドライバーを確認する  
