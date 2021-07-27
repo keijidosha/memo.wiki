@@ -488,7 +488,9 @@ vi /tmp/centos75/metadata.yaml
 
 ## Oracle Linux 8.2 のイメージを作成
 
-root で実行
+root で実行  
+次のように docker で実行  
+`docker run -it --rm -v /vagrant:/vagrant --name lxcbuild oraclelinux:8.4 /bin/bash`
 
 * tmp ディレクトリに yum 設定ファイルを作成  
 cd /tmp  
