@@ -512,7 +512,7 @@ vi ol82.conf
 * rootfs ディレクトリを作成  
 mkdir -p /tmp/ol82/rootfs
 * base パッケージから Core をインストール  
-yum -c /tmp/ol82.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" --installroot=/tmp/ol8/rootfs -y groupinstall Core
+yum -c /tmp/ol82.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" --installroot=/tmp/ol82/rootfs -y groupinstall Core
 * LXCイメージファイルの設定ファイルを作成  
 (参考) Unix 時間の取得  
 `date +%s`  
