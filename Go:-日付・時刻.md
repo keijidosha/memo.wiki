@@ -38,4 +38,12 @@ fmt.Println(now.Format("2006-01-02T15:04:05.999Z"))
    import "time"
    parsedTime, err := time.Parse("15:04:05.00000", "09:30:25.123456")
    ```
+* スリープする時など、文字列から time.Duration に変換  
+  ```
+  sleepTime, err := strconv.Atoi("1000")
+  if err != nil {
+    log.Fatal(err)
+  }
+  time.Sleep(time.Duration(sleepTime) * time.Millisecond)
+  ```
 
