@@ -31,6 +31,11 @@
   ```
 * 分割  
   `strings.Split("p1=111,p2=222,p3=333", ",")`
+* 結合  
+  ```
+  stringList := []string{"hoge", "fuga")
+  str := strings.Join(stringList, ",")
+  ```
 
 ## 文字列置換
 
