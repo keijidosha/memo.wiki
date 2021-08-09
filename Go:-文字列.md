@@ -23,12 +23,14 @@
   ```
   strings.HasPrefix(str, "xxx")
   ```
-* 文字列を分割  
+* substring  
   ```
   str[3:6]  // 0 origin で 3から5バイトまでの 3文字
   str[3:]   // 0 origin で 3バイト目から末尾まで
   str[:6]
   ```
+* 分割  
+  `strings.Split("p1=111,p2=222,p3=333", ",")`
 
 ## 文字列置換
 
