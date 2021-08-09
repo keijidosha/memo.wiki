@@ -17,6 +17,15 @@
   fmt.Println(strconv.Itoa(123))
   ```
 
+## 文字列操作
+
+* 文字列が xxx で始まるかチェック  
+  ```
+  strings.HasPrefix(str, "xxx")
+  ```
+* 文字列を分割  
+
+
 ## 文字列置換
 
   ```go
