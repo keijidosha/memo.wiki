@@ -542,9 +542,13 @@ vi /tmp/ol84/metadata.yaml
   exit
   ```
 * LXCイメージを圧縮してインポート  
+Docker コンテナ内で実行
   ```
-  tar zcvf /tmp/ol84.tgz metadata.yaml rootfs
-  lxc image import ol84.tgz --alias oraclelinux8.4  
+  tar zcvf /vagrant/lxc/ol84.tgz metadata.yaml rootfs
+  ```
+  ホスト側で実行
+  ```
+  lxc image import /vagrant/lxc/ol84.tgz --alias oraclelinux8.4  
   ```
 
 (注意) eth0 に DHCP アドレスを割り当てるため、Oracle Linux 8.4 のコンテナ起動後、次のコマンド実行が必要?  
