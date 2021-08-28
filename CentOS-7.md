@@ -14,6 +14,8 @@ ip address show
 ip a s  
 ip a  
 ip a s enp1s0  
+* IP アドレス設定  
+ip a add 192.168.1.1/24 dev eth0
 * ネットワークデバイスの MACアドレス一覧  
 ip link  
 ip l  
