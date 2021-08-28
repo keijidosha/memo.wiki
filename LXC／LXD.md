@@ -526,7 +526,7 @@ vi /tmp/ol84/metadata.yaml
       "properties": {
           "architecture": "x86_64",
           "description": "Oralce Linux 8.4(x86_64)",
-          "name": "oraclelinux-8.2-x86_64",
+          "name": "oraclelinux-8.4-x86_64",
           "os": "oraclelinux",
           "release": "8.4",
           "variant": "default"
