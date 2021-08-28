@@ -551,11 +551,27 @@ Docker コンテナ内で実行
   lxc image import /vagrant/lxc/ol84.tgz --alias oraclelinux8.4  
   ```
 
-(注意) eth0 に DHCP アドレスを割り当てるため、Oracle Linux 8.4 のコンテナ起動後、次のコマンド実行が必要?  
-`nmcli c modify eth0 ipv4.method auto`
 * 作成したイメージを使ってコンテナを作成  
   ```
   lxc launch oraclelinux8.4 ol84
+  ```
+(注意)  
+eth0 に DHCP アドレスを割り当てるため、Oracle Linux 8.4 のコンテナ起動後、次のコマンド実行が必要?  
+`nmcli c modify eth0 ipv4.method auto`
+
+それでもだめな場合は、起動時にコマンド実行して固定IP を割り当てる。  
+* /etc/rc.d/rc.local に次の行を追記  
+  ```
+  ip a add 192.168.1.1/24 dev eth0
+  ip r add default via 192.168.1.254
+  ```
+* /etc/rc.d/rc.local に実行属性を追加  
+  ```
+  chmod 755 /etc/rc.d/rc.local
+  ```
+* /etc/resolv.conf に次の行を追記  
+  ```
+  nameserver 192.168.1.254
   ```
 
 ## トラブルシューティング
