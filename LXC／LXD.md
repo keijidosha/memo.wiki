@@ -505,7 +505,7 @@ vi ol84.conf
   
   [ol8_baseos]
   name=Oracle Linux 8 BaseOS Latest ($basearch)
-  baseurl=https://yum.oracle.com/repo/OracleLinux/OL8/2/baseos/base/x86_64/
+  baseurl=https://yum.oracle.com/repo/OracleLinux/OL8/4/baseos/base/x86_64/
   
   [ol8_appstream]
   name=Oracle Linux 8 Application Stream ($basearch)
