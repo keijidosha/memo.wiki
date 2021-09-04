@@ -31,6 +31,7 @@ Table of Contents
       * [ネットワークデバイス](#ネットワークデバイス)
       * [Tips](#tips)
       * [CentOS 7.5 のイメージを作成](#centos-75-のイメージを作成)
+      * [Oracle Linux 8.4 のイメージを作成](#oracle-linux-84-のイメージを作成)
       * [トラブルシューティング](#トラブルシューティング)
          * [btrfs で作成されたストレージプール(ここでは default プール)の拡張](#btrfs-で作成されたストレージプールここでは-default-プールの拡張)
          * [publish](#publish)
