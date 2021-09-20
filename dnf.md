@@ -6,3 +6,5 @@
 `dnf module list nginx`
 * AppStream からインストールするモジュールのバージョンを設定  
 `dnf module enable nginx:1.18`
+* モジュールのバージョン設定をリセット
+`dnf module reset nginx`
