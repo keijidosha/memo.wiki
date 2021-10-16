@@ -328,6 +328,14 @@ docker run -it --rm --net host --privileged nfs-server1
 
 (参考) [Dockerコンテナ同士のNFSのサーバ・クライアント疎通サンプル](http://otiai10.hatenablog.com/entry/2018/03/22/175016)
 
+## 各OSのコンテナ起動
+* Oracle Linux 8.4  
+docker run -it --rm -v /vagrant:/vagrant --name ol8 oraclelinux:8.4 /bin/bash
+* RHEL 8.4  
+docker run -it --rm -v /vagrant:/vagrant --name rh8 registry.access.redhat.com/ubi8/ubi:8.4 /bin/bash
+* RHEL 8系最新  
+docker run -it --rm -v /vagrant:/vagrant --name rh8 registry.access.redhat.com/ubi8/ubi:latest /bin/bash
+
 ## Tips
 * タイムゾーンを JST に設定  
 ~/.bash_profile に次の行を追加  
