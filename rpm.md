@@ -45,6 +45,8 @@ RPM ファイルに含まれているファイルの一覧を表示する場合�
 `rpm2cpio <RPMファイル名> | cpio -id ./tmp/hoge.txt`
 * RPM に含まれるディレクトリ名を指定して取り出す  
 `rpm2cpio <RPMファイル名> | cpio -id ./tmp/*`
+* GPG KEY の一覧を表示  
+`rpm -q gpg-pubkey --qf '%{name}-%{version}-%{release} --> %{summary}\n'`
 
 
 ## パッケージ作成
