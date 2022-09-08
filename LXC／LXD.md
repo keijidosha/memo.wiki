@@ -87,7 +87,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 * 使用可能なイメージの一覧  
 `lxc image list images:`  
 または   
-https://us.images.linuxcontainers.org/
+https://images.linuxcontainers.org/
 * コンテナを開始  
 `lxc start <コンテナ名>`
 * コンテナを終了  
