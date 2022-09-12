@@ -516,6 +516,8 @@ vi ol84.conf
 mkdir -p /tmp/ol84/rootfs
 * base パッケージから Core をインストール  
 yum -c /tmp/ol84.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" --installroot=/tmp/ol84/rootfs -y groupinstall Core
+* 後で tar 圧縮する時、tar コマンドが必要になるのでインストール(Oracle Linux にはデフォルトで tar がイントールされていない)  
+yum -c /tmp/ol84.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" -y install tar
 * LXCイメージファイルの設定ファイルを作成  
 (参考) Unix 時間の取得  
 `date +%s`  
@@ -557,6 +559,24 @@ Docker コンテナ内で実行
   lxc launch oraclelinux8.4 ol84
   ```
 (注意)  
+eth0, eth1(lxc network attach eth0 <コンテナ名> eth1 で追加後) に DHCP アドレスを割り当てがうまくいかない現象の対応  
+1. /etc/sysconfig/network-scripts/ifcfg-eth0 と ifcfg-eth1 を作成  
+  (例)  
+    ```
+    DEVICE=eth0
+    BOOTPROTO=dhcp
+    ONBOOT=yes
+    HOSTNAME=`cat /proc/sys/kernel/hostname`
+    TYPE=Ethernet
+    MTU=
+    DHCP_HOSTNAME=`cat /proc/sys/kernel/hostname`
+    ```
+2. vi /etc/rc.local  
+次の行を追記  
+`dhclient eth0 eth1`  
+3. コンテナ再起動  
+
+⬇︎ この方法はうまくいかなかった
 eth0 に DHCP アドレスを割り当てるため、Oracle Linux 8.4 のコンテナ起動後、次のコマンド実行が必要?  
 `nmcli c modify eth0 ipv4.method auto`
 
