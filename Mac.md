@@ -35,6 +35,10 @@ Tunnelblick を起動させたくないアカウント配下の、次のファ�
 `hdiutil attach xxx.iso`  
 アンマウント  
 `hdiutil detach /Volumes/xxx`  
+* sudo で入力するパスワードのタイムアウト時間を変更  
+(例) 1時間に設定する場合  
+sudo visudo  
+`Defaults    timestamp_timeout=3600`
 
 
 ## pmset
