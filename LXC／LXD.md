@@ -515,7 +515,7 @@ vi ol84.conf
 * rootfs ディレクトリを作成  
 mkdir -p /tmp/ol84/rootfs
 * base パッケージから Core をインストール。さらに dhclient もインストール。  
-yum -c /tmp/ol84.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" --installroot=/tmp/ol84/rootfs -y groupinstall Core  
+yum -c /tmp/ol84.conf --disablerepo="\*" --enablerepo="ol8_baseos,ol8_appstream" --installroot=/tmp/ol84/rootfs -y groupinstall Core  
 yum -c /tmp/ol84.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" --installroot=/tmp/ol84/rootfs -y install dhclient  
 * 後で tar 圧縮する時、tar コマンドが必要になるのでインストール(Oracle Linux にはデフォルトで tar がイントールされていない)  
 yum -c /tmp/ol84.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" -y install tar
