@@ -561,6 +561,11 @@ Docker コンテナ内で実行
   ```
 (注意)  
 eth0, eth1(lxc network attach eth0 <コンテナ名> eth1 で追加後) に DHCP アドレスを割り当てがうまくいかない現象の対応  
+
+1. ホスト側のプロミスキャスなNIC を コンテナに割り当て  
+lxc network attach <ホスト側のプロミスキャスなNIC> <コンテナ名> <コンテナに割り当てるNIC>  
+(例)  
+`lxc network attach eth1 <コンテナ名> eth1`
 1. /etc/sysconfig/network-scripts/ifcfg-eth0 と ifcfg-eth1 を作成  
   (例)  
     ```
@@ -572,10 +577,15 @@ eth0, eth1(lxc network attach eth0 <コンテナ名> eth1 で追加後) に DHCP
     MTU=
     DHCP_HOSTNAME=`cat /proc/sys/kernel/hostname`
     ```
-2. vi /etc/rc.local  
+1. vi /etc/rc.local  
 次の行を追記  
 `dhclient eth0 eth1`  
-3. コンテナ再起動  
+1. 実行属性を追加  
+`chmod 755 /etc/rc.local`  
+実体が別にあれば実体の方を変更(シンボリックリンクされている場合)  
+`chmod 755 /etc/rc.d/rc.local`  
+1. コンテナ再起動  
+`lxc restart <コンテナ名>`  
 
 ⬇︎ この方法はうまくいかなかった
 eth0 に DHCP アドレスを割り当てるため、Oracle Linux 8.4 のコンテナ起動後、次のコマンド実行が必要?  
