@@ -491,7 +491,9 @@ vi /tmp/centos75/metadata.yaml
 
 root で実行  
 次のように docker で実行  
-`docker run -it --rm -v /vagrant:/vagrant --name lxcbuild oraclelinux:8.4 /bin/bash`
+```
+docker run -it --rm -v /vagrant:/vagrant --name lxcbuild oraclelinux:8.4 /bin/bash
+```
 
 * tmp ディレクトリに yum 設定ファイルを作成  
 cd /tmp  
@@ -513,12 +515,20 @@ vi ol84.conf
   baseurl=https://yum.oracle.com/repo/OracleLinux/OL8/appstream/x86_64/
   ```
 * rootfs ディレクトリを作成  
-mkdir -p /tmp/ol84/rootfs
+  ```
+  mkdir -p /tmp/ol84/rootfs
+  ```
 * base パッケージから Core をインストール。さらに dhclient もインストール。  
-yum -c /tmp/ol84.conf --disablerepo="\*" --enablerepo="ol8_baseos,ol8_appstream" --installroot=/tmp/ol84/rootfs -y groupinstall Core  
-yum -c /tmp/ol84.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" --installroot=/tmp/ol84/rootfs -y install dhclient  
-* 後で tar 圧縮する時、tar コマンドが必要になるのでインストール(Oracle Linux にはデフォルトで tar がイントールされていない)  
-yum -c /tmp/ol84.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" -y install tar
+  ```
+  yum -c /tmp/ol84.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" --installroot=/tmp/ol84/rootfs -y groupinstall Core
+  ```
+  ```
+  yum -c /tmp/ol84.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" --installroot=/tmp/ol84/rootfs -y install dhclient
+  ```
+* 後で Docker 側で tar 圧縮する時、tar コマンドが必要になるので Docker 環境にインストール(Oracle Linux にはデフォルトで tar がイントールされていない)  
+  ```
+  yum -c /tmp/ol84.conf --disablerepo="*" --enablerepo="ol8_baseos,ol8_appstream" -y install tar
+  ```
 * LXCイメージファイルの設定ファイルを作成  
 (参考) Unix 時間の取得  
 `date +%s`  
@@ -538,13 +548,15 @@ vi /tmp/ol84/metadata.yaml
   }
   ```
 * 設定ファイル編集  
+`cd /tmp/ol84`  
+`chroot rootfs/`  
   ```
-  cd /tmp/ol84
-  chroot rootfs/
   echo "export LANG=C" >> /root/.bashrc
-  echo "export LANG=C" >> /etc/locale.conf
-  exit
   ```
+  ```
+  echo "export LANG=C" >> /etc/locale.conf
+  ```
+  `exit`  
 * LXCイメージを圧縮してインポート  
 Docker コンテナ内で実行
   ```
