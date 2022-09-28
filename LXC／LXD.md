@@ -350,9 +350,10 @@ lxc network attach eth0 mycentos eth1
 `lxc image export hoge_exp`  
 TARBALL が作成される
 
-* publish したイメージの削除  
+* 後片付け
+  1. publish したイメージの削除  
 lxc image delete hoge_exp
-* スナップショットの削除  
+  1.  スナップショットの削除  
 lxc delete hoge/snap0
 
 ### インポート先
