@@ -626,6 +626,38 @@ eth0 に DHCP アドレスを割り当てるため、Oracle Linux 8.4 のコン�
 ## トラブルシューティング
 
 ### btrfs で作成されたストレージプール(ここでは default プール)の拡張
+
+[LXC 5.0]
+```
+# btrfs の使用状況を確認
+$ lxc storage info default
+info:
+(略)
+  space used: 5.41GiB
+  total space: 5.59GiB
+
+# btrfsイメージファイルのパスとデバイス名を確認
+$ losetup
+NAME       SIZELIMIT OFFSET AUTOCLEAR RO BACK-FILE                                  DIO LOG-SEC
+(略)
+/dev/loop4         0      0         1  0 /var/snap/lxd/common/lxd/disks/default.img   1     512
+
+$ sudo truncate -s +10G /var/snap/lxd/common/lxd/disks/default.img
+$ sudo losetup -c /dev/loop4
+$ sudo mount /dev/loop4 /mnt
+$ sudo btrfs filesystem resize max /mnt
+Resize device id 1 (/dev/loop4) from 5.59GiB to max
+$ sudo btrfs filesystem show
+Label: 'default'  uuid: 20355e24-9d32-4424-ab34-1ac359613a9a
+	Total devices 1 FS bytes used 5.24GiB
+	devid    1 size 15.59GiB used 6.59GiB path /dev/loop4
+$ lxc storage info default
+info:
+  space used: 5.41GiB
+  total space: 15.59GiB
+```
+
+[LXC 3.0]
 ```
 $ df -h
 (略)
