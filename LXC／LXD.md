@@ -340,10 +340,14 @@ lxc network attach eth0 mycentos eth1
 
 ## コンテナを別の LXD にコピー(エクスポート・インポート)
 ### エクスポート元
-1. lxc snapshot hoge
-1. lxc info --verbose hoge
-1. lxc publish hoge/snap0 --alias hoge_exp
-1. lxc image export hoge_exp  
+1. スナップショットを作成  
+`lxc snapshot hoge`
+1. スナップショット一覧に表示されている、作成されたスナップショットの名前を確認  
+`lxc info --verbose hoge`
+1. スナップショットに名前を付ける  
+`lxc publish hoge/snap0 --alias hoge_exp`
+1. スナップショットをイメージとしてエクスポート  
+`lxc image export hoge_exp`  
 TARBALL が作成される
 
 * publish したイメージの削除  
