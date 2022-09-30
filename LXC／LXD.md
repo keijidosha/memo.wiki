@@ -698,6 +698,8 @@ vi ~/.vimrc
 sudo ln -s /snap/lxd/current/etc/bash_completion.d/snap.lxd.lxc /etc/bash_completion.d/lxc
 ```
 
+(参考) [[LXD 4.7] Autocompletion on ubuntu 20.04](https://discuss.linuxcontainers.org/t/lxd-4-7-autocompletion-on-ubuntu-20-04/9480)
+
 [LXC 3.0]
 
 ```
