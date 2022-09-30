@@ -48,6 +48,7 @@ https://app.vagrantup.com/bento
     config.vm.provider "virtualbox" do |v|
       v.linked_clone = true
       v.memory = "1024"
+      v.cpus = 2
     end
   
   end
