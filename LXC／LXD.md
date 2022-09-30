@@ -692,6 +692,14 @@ vi ~/.vimrc
 
 ### Vagrant でインストールした Ubuntu 18.04 で lxc のコマンド補完が効かない
 
+[LXC 5.0]
+
+```
+sudo ln -s /snap/lxd/current/etc/bash_completion.d/snap.lxd.lxc /etc/bash_completion.d/lxc
+```
+
+[LXC 3.0]
+
 ```
 sudo  cp -p /usr/share/bash-completion/completions/lxc /etc/bash_completion.d/
 ```
