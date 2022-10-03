@@ -166,6 +166,25 @@ docker run --volumes-from <ボリューム・コンテナ名> -v <ホストの�
 docker build -t <イメージ名> .  
 -t: '名前:タグ' 形式で名前とオプションのタグを指定
 
+## コンテナの移行
+
+### 移行元
+
+* コンテナをイメージ化  
+`docker commit <コンテナID・コンテナ名> <イメージ名>:<タグ>`
+* イメージの ID を確認  
+`docker images`
+* イメージをファイルに出力  
+`docker save -o <出力ファイル名>.tar <イメージID>`
+
+### 移行先
+* イメージファイルをロード  
+`sudo docker load -i <ファイル名>.tar`
+* ロードしたイメージの ID を確認  
+`sudo docker images`
+* イメージ名とタグを割り当て  
+`sudo docker image tag <イメージID>:<タグ>`
+
 ## ネットワーク
 
 * ネットワークを作成  
