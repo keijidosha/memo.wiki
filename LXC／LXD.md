@@ -37,6 +37,7 @@ Table of Contents
          * [publish](#publish)
          * [vi で日本語が文字化けする](#vi-で日本語が文字化けする)
          * [Vagrant でインストールした Ubuntu 18.04 で lxc のコマンド補完が効かない](#vagrant-でインストールした-ubuntu-1804-で-lxc-のコマンド補完が効かない)
+         * [LXC 5.0 で CentOS7 のコンテナを実行すると「The image used by this instance requires a CGroupV1 host system」や「Failed to get D-Bus connection」といったエラーが発生する](#lxc-50-で-centos7-のコンテナを実行するとthe-image-used-by-this-instance-requires-a-cgroupv1-host-systemやfailed-to-get-d-bus-connectionといったエラーが発生する)
       * [よく使うパターン](#よく使うパターン)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
