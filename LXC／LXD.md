@@ -719,6 +719,26 @@ _have()
 ```
 (参考) [v1.3.6 installed via Homebrew on macOS causes Bash `_have` error #500](https://github.com/Backblaze/B2_Command_Line_Tool/issues/500#issuecomment-450400179)
 
+### LXC 5.0 で CentOS7 のコンテナを実行すると「The image used by this instance requires a CGroupV1 host system」や「Failed to get D-Bus connection」といったエラーが発生する  
+
+* 新規で CentOS7 のコンテナを作成した場合: The image used by this instance requires a CGroupV1 host system  
+* LXC 3.0 で作成した CentOS7 のコンテナを LXC 5.0 に移行した場合: Failed to get D-Bus connection
+
+LXC 5.0 ではデフォルトで CGroupV2 が使われるが、この現象を回避するためには(モダンなホストで古いコンテナを動かす場合は)CGroupV1 を使う。  
+具体的にはカーネルブートパラメーターに「systemd.unified_cgroup_hierarchy=false」を追加。
+
+1. /etc/default/grub に次のように指定  
+`GRUB_CMDLINE_LINUX_DEFAULT="systemd.unified_cgroup_hierarchy=false"`
+1. grub を更新  
+`sudo update-grub`
+1. OS 再起動
+1. 次のコマンドを実行して、カーネルブートパラメーターが追加されているか確認  
+`cat /proc/cmdline`  
+(実行例)  
+`BOOT_IMAGE=/vmlinuz-5.15.0-48-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro net.ifnames=0 biosdevname=0 systemd.unified_cgroup_hierarchy=false`
+
+(参考) [Error: The image used by this instance requires a CGroupV1 host system when using clustering](https://discuss.linuxcontainers.org/t/error-the-image-used-by-this-instance-requires-a-cgroupv1-host-system-when-using-clustering/13885)
+
 ## よく使うパターン
 
 ```
