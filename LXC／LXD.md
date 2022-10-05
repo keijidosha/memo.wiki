@@ -740,6 +740,13 @@ LXC 5.0 ではデフォルトで CGroupV2 が使われるが、この現象を�
 
 (参考) [Error: The image used by this instance requires a CGroupV1 host system when using clustering](https://discuss.linuxcontainers.org/t/error-the-image-used-by-this-instance-requires-a-cgroupv1-host-system-when-using-clustering/13885)
 
+### LXC 5.0 で nice level を変更するプログラムを実行すると「Failed to set up process scheduling priority (nice level): Permission denied」というエラーが発生
+
+* コンテナに特権を追加  
+`lxc config set <コンテナ名> security.privileged true`  
+確認  
+`lxc config show <コンテナ名>`
+
 ## よく使うパターン
 
 ```
