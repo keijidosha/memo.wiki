@@ -563,6 +563,13 @@ vi /tmp/ol84/metadata.yaml
   ```
   echo "export LANG=C" >> /etc/locale.conf
   ```
+  `vi /etc/rc.local`  
+  ```
+  #!/bin/bash
+  
+  touch /var/lock/subsys/local
+  ```
+  `chmod 755 /etc/rc.local`  
   `exit`  
 * LXCイメージを圧縮してインポート  
 Docker コンテナ内で実行
