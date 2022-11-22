@@ -79,6 +79,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 |エディター表示を分割|command + option + control + \\
 |ファイルのタブを表示・非表示切り替え|command + control + W|
 |問題ビューの表示・非表示|command + shift + M|
+|ターミナルを表示/非表示|command + J または control + shift + @|
 
 
 ### ファイル系
@@ -91,11 +92,6 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 |動作|キー操作|
 |---|--------|
 |diff|command + shift + P, Compare Active File With ...|
-
-### 実行系
-|動作|キー操作|
-|---|--------|
-|ターミナルを表示|control + shift + @|
 
 ### その他
 |動作|キー操作|
