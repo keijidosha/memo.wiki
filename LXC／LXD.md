@@ -822,3 +822,34 @@ lxc exec <コンテナ名> bash
 # IPアドレス割り当てを確認(eth1 は DHCPアドレス取得に少し時間がかかることがある)
 ip a
 ```
+
+VirtualBox + Vagrant + Ubuntu 22.04 での環境構築
+
+```
+vagrant up
+vagrant ssh
+sudo apt update
+sudo apt upgrade
+exit
+vagrant halt
+VirtualBox で ブリッジアダプターのプロミスキャスモードを「すべて許可」する
+vagrant up
+vagrant ssh
+sudo gpasswd -a $USER lxd
+lxd init
+sudo /sbin/ip link set eth1 promisc on
+sudo vi /etc/rc.local
+#!/bin/sh
+
+/sbin/ip link set eth1 promisc on
+
+sudo chmod 755 /etc/rc.local
+
+vi ~/.vimrc
+:set encoding=utf-8
+:set fileencodings=iso-2022-jp,euc-jp,sjis,utf-8
+:set fileformats=unix,dos,mac
+
+sudo apt install bash-completion
+sudo ln -s /snap/lxd/current/etc/bash_completion.d/snap.lxd.lxc /etc/bash_completion.d/lxc
+```
