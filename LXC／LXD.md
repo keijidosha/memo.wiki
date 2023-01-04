@@ -699,7 +699,7 @@ vi ~/.vimrc
 :set fileformats=unix,dos,mac
 ```
 
-### Vagrant でインストールした Ubuntu 18.04 で lxc のコマンド補完が効かない
+### Vagrant でインストールした Ubuntu で lxc のコマンド補完が効かない
 
 [LXC 5.0]
 
