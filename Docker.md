@@ -185,7 +185,7 @@ docker build -t <イメージ名> .
 * ロードしたイメージの ID を確認  
 `sudo docker images`
 * イメージ名とタグを割り当て  
-`sudo docker image tag <イメージID>:<タグ>`
+`sudo docker image tag <イメージID> <イメージ名>[:タグ]`
 
 ## ネットワーク
 
