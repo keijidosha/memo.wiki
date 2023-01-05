@@ -823,33 +823,37 @@ lxc exec <コンテナ名> bash
 ip a
 ```
 
-VirtualBox + Vagrant + Ubuntu 22.04 での環境構築
+## VirtualBox + Vagrant + Ubuntu 22.04 での環境構築
 
-```
-vagrant up
-vagrant ssh
-sudo apt update
-sudo apt upgrade
-exit
-vagrant halt
-VirtualBox で ブリッジアダプターのプロミスキャスモードを「すべて許可」する
-vagrant up
-vagrant ssh
-sudo gpasswd -a $USER lxd
-lxd init
-sudo /sbin/ip link set eth1 promisc on
-sudo vi /etc/rc.local
-#!/bin/sh
+* vagrant up
+* vagrant ssh  
+ゲスト環境に入る
+* sudo apt update
+* sudo apt upgrade
+* exit  
+カーネルが更新されるのでいったんリブート
+* vagrant halt
+* VirtualBox で ブリッジアダプターのプロミスキャスモードを「すべて許可」する
+* vagrant up
+* vagrant ssh
+* sudo gpasswd -a $USER lxd
+* lxd init
+* sudo /sbin/ip link set eth1 promisc on
+* sudo vi /etc/rc.local  
+LAN側から接続できるようにするための設定
+  ```
+  #!/bin/sh
 
-/sbin/ip link set eth1 promisc on
-
-sudo chmod 755 /etc/rc.local
-
-vi ~/.vimrc
-:set encoding=utf-8
-:set fileencodings=iso-2022-jp,euc-jp,sjis,utf-8
-:set fileformats=unix,dos,mac
-
-sudo apt install bash-completion
-sudo ln -s /snap/lxd/current/etc/bash_completion.d/snap.lxd.lxc /etc/bash_completion.d/lxc
-```
+  /sbin/ip link set eth1 promisc on
+  ```
+* sudo chmod 755 /etc/rc.local
+* vi ~/.vimrc  
+日本語の文字化け対策
+  ```
+  :set encoding=utf-8
+  :set fileencodings=iso-2022-jp,euc-jp,sjis,utf-8
+  :set fileformats=unix,dos,mac
+  ```
+* sudo apt install bash-completion  
+コマンド補完するための設定
+* sudo ln -s /snap/lxd/current/etc/bash_completion.d/snap.lxd.lxc /etc/bash_completion.d/lxc
