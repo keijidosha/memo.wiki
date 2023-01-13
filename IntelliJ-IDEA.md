@@ -115,3 +115,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 build.gradle があるディレクトリで、`gradle build -x test` してみる。
 * Gradle プロジェクトで「Task 'wrapper' not found in project」というエラーが発生する。  
 [Preferences] - [Build, Execution, Deployment] - [Gradle] - [Use Gradle from] で [Sepecified location] を選択し、Gradle のインストールディレクトリを指定する。
+* [Spring initializer](https://start.spring.io) で作成した Kotlin + Gradle プロジェクトを IDEA にインポートして開くと、「import org.jetbrains.kotlin.gradle.tasks.KotlinCompile」の行で "jetbrains" が「cannot resolve」というメッセージとともに赤く表示される。  
+Preferenes(Command + ,) - [Build, Execution, Deployment] - [Build Tools] - [Gradle] で [Gradle user home] に Gradle 7.6 のパスを指定する。  
+=> /Users/xxx/.gradle/wrapper/dists/gradle-7.6-bin/9l9tetv7ltxvx3i8an4pb86ye/gradle-7.6/  
+(元は 6.6 の指定になっていた。)
