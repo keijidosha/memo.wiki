@@ -35,4 +35,4 @@ RestTemplate を使うために `spring-boot-starter-web` を依存すると、�
 # Trouble Shooting
 
 ### @Controller で @XxxMapping に指定した URL にアクセスすると 404 Not Found になる。
-Main クラス配下でないパッケージにコントローラーのクラスを作成していた。
+Main クラス配下でない(外側の)パッケージにコントローラーのクラスを作成していた。
