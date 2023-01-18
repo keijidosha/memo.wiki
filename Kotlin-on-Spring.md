@@ -25,6 +25,43 @@ data class Person(
 )
 ```
 
+#### モデルにPKなど自動採番するフィールドがあり、データ追加時に次のようにコンストラクタにパラメータ指定できない場合
+
+```
+var person = Person()
+person.name = "太郎"
+repository.save(person)
+```
+
+(案1) プライマリコンストラクタには普通にフィールドを宣言し、引数なしのセカンダリコンストラクタを用意してプライマリコンストラクタに null を渡す。
+```
+@Entity
+data class Person(
+    @field: Id
+    @field: GeneratedValue
+    var id: Long?,
+    @field: NotBlank
+    @field: Size(max = 16)
+    var name: String?
+) {
+    constructor(): this(null, null)
+}
+```
+
+(案2) data class をあきらめ、普通のクラスを用意する。
+```
+@Entity
+class Person {
+    @Id
+    @GeneratedValue
+    var id: Long? = null
+
+    @NotBlank
+    @Size(max = 40)
+    var name: String? = null
+}
+```
+
 #### Model.addAttribute() を map への代入のように書く。
 Java で次のように書くところを
 ```
