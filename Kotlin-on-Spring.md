@@ -1,7 +1,7 @@
 
 #### コンストラクター・インジェクション
 普通にプライマリ・コンストラクターに必要なクラスをパラメーター指定すればよさそう。  
-@Component を指定しておくと、自動的に @AutoWired してくれる?
+@Component を指定しておくと、自動的に AutoWired してくれる?
 ```
 import org.springframework.stereotype.Component
 
