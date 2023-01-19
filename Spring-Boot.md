@@ -32,7 +32,8 @@ RestTemplate を使うために `spring-boot-starter-web` を依存すると、�
 これを抑止したい場合、application.properties に次の設定を追加。  
 `spring.main.web-application-type=none`
 
-#### ブラウザーからH2コンソールへのアクセスを許可する(例: http://localhost:8080/h2-console)
+#### ブラウザーからH2コンソールへのアクセスを許可する
+(例: http://localhost:8080/h2-console)  
 application.properties に設定を追記
 ```
 spring.h2.console.enabled=true
