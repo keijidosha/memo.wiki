@@ -1,4 +1,4 @@
-
+### Tips
 #### コンストラクタ・インジェクション
 普通にプライマリ・コンストラクタに必要なクラスをパラメータ指定すればよさそう。  
 @Component を指定しておくと、自動的に AutoWired してくれる?
@@ -76,3 +76,56 @@ model["comments"] = repository.findAll()
 import org.springframework.ui.set
 ```
 
+### Trouble Shooting
+#### data class のコンストラクターに指定したパラメーターが @OneToMany、@ManyToOne で Entity を相互参照していると、無限ループで Stack Overflow が発生する。
+Department.kt
+```
+@Entity
+data class Department(
+    @field: Id
+    @field: GeneratedValue(strategy = GenerationType.IDENTITY)
+    val id: Long?,
+    @field: NotBlank
+    @field: Size(max = 40)
+    val name: String?,
+    @field: OneToMany(mappedBy = "department")
+    val employees: List<Employee>?,
+)
+```
+
+Employee.kt
+```
+@Entity
+data class Employee(
+    @field: Id
+    @field: GeneratedValue(strategy = GenerationType.IDENTITY)
+    val id: Long?,
+    @field: NotBlank
+    @field: Size(max = 40)
+    val name: String?,
+    @field: ManyToOne
+    var department: Department?
+)
+```
+
+回避策 => @ManyToOne しているフィールドを data class のコンストラクタのパラメーターからはずす。
+```
+@Entity
+data class Employee(
+    @field: Id
+    @field: GeneratedValue(strategy = GenerationType.IDENTITY)
+    val id: Long?,
+    @field: NotBlank
+    @field: Size(max = 40)
+    val name: String?,
+) {
+    @ManyToOne
+    var department: Department? = null
+}
+```
+これにより、Kotlin コンパイラーが自動的に getter を生成しなくなり、無限ループが回避される?  
+(参考)  
+[Spring Data JPAのEntityの相互参照とその注意点](https://qiita.com/frost_star/items/855e7fb52dca9de7566e#循環参照の無限展開回避)  
+[@OneToManyで相互参照したEntityをThymeleafを使ってJavaScript内で呼び出すとStackOverFlowする件](https://qawsedrftgyhujiko.hatenablog.com/entry/2015/09/26/005935)  
+[One to Many / Many to one relationship isn't saved in Kotlin, while it is in Java](https://stackoverflow.com/questions/73415885/one-to-many-many-to-one-relationship-isnt-saved-in-kotlin-while-it-is-in-jav)  
+[Kotlin - Data class entity throws StackOverflowError](https://stackoverflow.com/questions/48926704/kotlin-data-class-entity-throws-stackoverflowerror)
