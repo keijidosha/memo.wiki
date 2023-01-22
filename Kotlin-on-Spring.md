@@ -137,6 +137,21 @@ data class Employee(
 }
 ```
 これにより、Kotlin コンパイラーが自動的に getter を生成しなくなり、無限ループが回避される?  
+または data class を諦め、普通の class にする?
+```
+@Entity
+class Employee {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    var id: Long? = null
+    @NotBlank
+    @Size(max = 40)
+    var name: String? = null
+    @ManyToOne
+    var department: Department? = null
+}
+```
+
 (参考)  
 [Spring Data JPAのEntityの相互参照とその注意点](https://qiita.com/frost_star/items/855e7fb52dca9de7566e#循環参照の無限展開回避)  
 [@OneToManyで相互参照したEntityをThymeleafを使ってJavaScript内で呼び出すとStackOverFlowする件](https://qawsedrftgyhujiko.hatenablog.com/entry/2015/09/26/005935)  
