@@ -137,7 +137,7 @@ data class Employee(
 }
 ```
 これにより、Kotlin コンパイラーが自動的に getter を生成しなくなり、無限ループが回避される?  
-または data class を諦め、普通の class にする?
+いっそ data class を諦め、普通の class にした方がよい?
 ```
 @Entity
 class Employee {
