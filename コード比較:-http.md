@@ -78,7 +78,6 @@ import (
 )
 
 func main() {
-    // url := "https://www.keiji.net/wiki/doku.php?id=start&do=index"
     url := "http://www.yahoo.co.jp/"
     res, _ := http.Get( url )
     defer res.Body.Close()
