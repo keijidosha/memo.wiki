@@ -45,6 +45,8 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 |---|--------|
 |行複製|option + shift + ↑↓|
 |行移動|option + ↑↓|
+|ソート(昇順)|1. 範囲選択<br>2. command + P<br>3. Sort Lines Ascending|
+|ソート(降順)|1. 範囲選択<br>2. command + P<br>3. Sort Lines Descending|
 
 ### 検索
 |動作|キー操作|
